@@ -1,0 +1,67 @@
+{
+  "manifest_version": "0.2",
+  "name": "discord-mcp",
+  "display_name": "Discord",
+  "version": "1.0.0",
+  "description": "Create and manage a Discord server from an LLM: channels, roles, messages, members, moderation, events and more.",
+  "author": {
+    "name": "Arylite",
+    "url": "https://github.com/Arylite"
+  },
+  "license": "MIT",
+  "keywords": ["discord", "community", "moderation", "bot"],
+  "server": {
+    "type": "node",
+    "entry_point": "bundle/discord-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bundle/discord-mcp.mjs"],
+      "env": {
+        "DISCORD_TOKEN": "${user_config.discord_token}",
+        "DISCORD_GUILD_ID": "${user_config.guild_id}",
+        "DISCORD_READ_ONLY": "${user_config.read_only}",
+        "DISCORD_TOOLSETS": "${user_config.toolsets}"
+      }
+    }
+  },
+  "user_config": {
+    "discord_token": {
+      "type": "string",
+      "title": "Bot token",
+      "description": "Token of your Discord bot (Developer Portal > Bot > Reset Token).",
+      "sensitive": true,
+      "required": true
+    },
+    "guild_id": {
+      "type": "string",
+      "title": "Default server id",
+      "description": "Optional. Used when a tool call does not name a server.",
+      "required": false,
+      "default": ""
+    },
+    "toolsets": {
+      "type": "string",
+      "title": "Toolsets",
+      "description": "Comma-separated toolsets or presets (core, moderation, community, all). Fewer toolsets means a shorter tool list.",
+      "required": false,
+      "default": "all"
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only mode",
+      "description": "Only expose tools that never change anything.",
+      "required": false,
+      "default": false
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "homepage": "https://github.com/Arylite/discord-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Arylite/discord-mcp.git"
+  }
+}

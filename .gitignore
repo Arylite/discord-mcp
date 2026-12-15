@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+*.mcpb
+*.log
+# bundle/ is committed on purpose: plugin stores and MCPB packages need it without a build step.

@@ -1,0 +1,28 @@
+{
+  "name": "discord",
+  "version": "1.0.0",
+  "description": "Create and manage a Discord server from Claude Code: channels, roles, messages, members, moderation, events and more.",
+  "license": "MIT",
+  "keywords": ["discord", "mcp", "community", "moderation", "bot"],
+  "mcpServers": {
+    "discord": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bundle/discord-mcp.mjs"],
+      "env": {
+        "DISCORD_TOKEN": "${DISCORD_TOKEN}",
+        "DISCORD_GUILD_ID": "${DISCORD_GUILD_ID:-}",
+        "DISCORD_READ_ONLY": "${DISCORD_READ_ONLY:-false}",
+        "DISCORD_TOOLSETS": "${DISCORD_TOOLSETS:-all}",
+        "DISCORD_PRIVILEGED_INTENTS": "${DISCORD_PRIVILEGED_INTENTS:-true}",
+        "DISCORD_CACHE_TTL_SECONDS": "${DISCORD_CACHE_TTL_SECONDS:-30}",
+        "DISCORD_MAX_OUTPUT_CHARS": "${DISCORD_MAX_OUTPUT_CHARS:-50000}"
+      }
+    }
+  },
+  "author": {
+    "name": "Arylite",
+    "url": "https://github.com/Arylite"
+  },
+  "homepage": "https://github.com/Arylite/discord-mcp",
+  "repository": "https://github.com/Arylite/discord-mcp"
+}

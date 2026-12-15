@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "discord": {
+      "command": "node",
+      "args": ["C:\\path\\to\\discord-mcp\\bundle\\discord-mcp.mjs"],
+      "env": {
+        "DISCORD_TOKEN": "${DISCORD_TOKEN}",
+        "DISCORD_GUILD_ID": "${DISCORD_GUILD_ID:-}"
+      }
+    }
+  }
+}

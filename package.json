@@ -1,0 +1,77 @@
+{
+  "name": "discord-mcp",
+  "version": "1.0.0",
+  "description": "MCP server to create and manage a Discord server from an LLM",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "discord-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "bundle",
+    "scripts/setup.mjs",
+    "skills",
+    "examples",
+    ".claude-plugin",
+    "manifest.json",
+    "server.json",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "bundle": "node scripts/bundle.mjs",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run bundle",
+    "setup:claude": "node scripts/setup.mjs claude",
+    "setup:codex": "node scripts/setup.mjs codex",
+    "test": "npm run build && node --test test/",
+    "coverage": "npm run build && node scripts/coverage.mjs",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run coverage && npm run docs",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "docs": "npm run build && node scripts/docs.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "discord",
+    "claude-code",
+    "codex"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "discord.js": "^14.28.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "author": "Arylite",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arylite/discord-mcp.git"
+  },
+  "homepage": "https://github.com/Arylite/discord-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Arylite/discord-mcp/issues"
+  },
+  "mcpName": "io.github.Arylite/discord-mcp",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

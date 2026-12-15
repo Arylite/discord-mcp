@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Arylite/discord-mcp",
+  "description": "Create and manage a Discord server from an LLM: channels, roles, messages, members, moderation, events and more.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "discord-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DISCORD_TOKEN",
+          "description": "Discord bot token (Developer Portal > Bot).",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "DISCORD_GUILD_ID",
+          "description": "Default guild id for tools that take guild_id.",
+          "isRequired": false
+        },
+        {
+          "name": "DISCORD_READ_ONLY",
+          "description": "true to expose only read-only tools.",
+          "isRequired": false
+        },
+        {
+          "name": "DISCORD_TOOLSETS",
+          "description": "Comma-separated toolsets or presets (core, moderation, community) to expose (default: all).",
+          "isRequired": false
+        },
+        {
+          "name": "DISCORD_CACHE_TTL_SECONDS",
+          "description": "Lifetime of cached reads in seconds, 0 to disable (default: 30).",
+          "isRequired": false
+        },
+        {
+          "name": "DISCORD_MAX_OUTPUT_CHARS",
+          "description": "Maximum size of a tool result before truncation (default: 50000).",
+          "isRequired": false
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/Arylite/discord-mcp",
+    "source": "github"
+  }
+}

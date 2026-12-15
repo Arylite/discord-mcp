@@ -1,0 +1,3 @@
+* text=auto eol=lf
+bundle/discord-mcp.mjs -diff linguist-generated
+package-lock.json -diff
