@@ -105856,12 +105856,29 @@ async function connectDiscord(config2) {
     rest: { timeout: 2e4, retries: 3 }
   });
   const ready = once(client, import_discord.Events.ClientReady);
-  await client.login(config2.token);
-  await ready;
+  try {
+    await client.login(config2.token);
+    await ready;
+  } catch (error62) {
+    void client.destroy();
+    throw explainLoginError(error62);
+  }
   if (!client.isReady()) {
     throw new Error("Discord client failed to become ready");
   }
   return client;
+}
+function explainLoginError(error62) {
+  const code = error62?.code;
+  if (code === import_discord.DiscordjsErrorCodes.DisallowedIntents) {
+    return new Error(
+      "Discord refused the privileged intents. Enable Server Members Intent and Message Content Intent in the developer portal (Bot > Privileged Gateway Intents), or set DISCORD_PRIVILEGED_INTENTS=false."
+    );
+  }
+  if (code === import_discord.DiscordjsErrorCodes.TokenInvalid) {
+    return new Error("Discord rejected the bot token. Check DISCORD_TOKEN (Bot > Reset Token).");
+  }
+  return error62 instanceof Error ? error62 : new Error(String(error62));
 }
 
 // src/invalidation.ts

@@ -1,5 +1,5 @@
 import { once } from "node:events";
-import { Client, Events, GatewayIntentBits, Options } from "discord.js";
+import { Client, DiscordjsErrorCodes, Events, GatewayIntentBits, Options } from "discord.js";
 import type { Config } from "./config.js";
 
 export async function connectDiscord(config: Config): Promise<Client<true>> {
@@ -31,11 +31,30 @@ export async function connectDiscord(config: Config): Promise<Client<true>> {
     rest: { timeout: 20_000, retries: 3 },
   });
   const ready = once(client, Events.ClientReady);
-  await client.login(config.token);
-  await ready;
+  try {
+    await client.login(config.token);
+    await ready;
+  } catch (error) {
+    void client.destroy();
+    throw explainLoginError(error);
+  }
 
   if (!client.isReady()) {
     throw new Error("Discord client failed to become ready");
   }
   return client;
+}
+
+function explainLoginError(error: unknown): Error {
+  const code = (error as { code?: unknown } | null)?.code;
+  if (code === DiscordjsErrorCodes.DisallowedIntents) {
+    return new Error(
+      "Discord refused the privileged intents. Enable Server Members Intent and Message Content Intent " +
+        "in the developer portal (Bot > Privileged Gateway Intents), or set DISCORD_PRIVILEGED_INTENTS=false.",
+    );
+  }
+  if (code === DiscordjsErrorCodes.TokenInvalid) {
+    return new Error("Discord rejected the bot token. Check DISCORD_TOKEN (Bot > Reset Token).");
+  }
+  return error instanceof Error ? error : new Error(String(error));
 }
