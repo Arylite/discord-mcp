@@ -76,8 +76,9 @@ try {
   });
 
   await step("list_channels sees the new channel", async () => {
-    const channels = await call("list_channels");
-    if (!channels.some((channel) => channel.id === channelId)) throw new Error("new channel missing (stale cache?)");
+    const { categories, uncategorized } = await call("list_channels");
+    const all = [...categories.flatMap((category) => category.channels), ...uncategorized];
+    if (!all.some((channel) => channel.id === channelId)) throw new Error("new channel missing (stale cache?)");
   });
 
   await step("create_role and list_roles", async () => {
