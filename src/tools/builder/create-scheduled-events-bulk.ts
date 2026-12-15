@@ -1,6 +1,7 @@
 import { GuildScheduledEventPrivacyLevel } from "discord.js";
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { removeNewestFirst, rolledBack } from "../../rollback.js";
 import { channelRef, guildIdField, reasonField } from "../../schemas.js";
 import { serializeEvent } from "../../serializers.js";
 import { defineTool, ToolError } from "../../tooling.js";
@@ -94,16 +95,8 @@ export const createScheduledEventsBulkTool = ({ resolve }: ToolContext) =>
           );
         }
       } catch (error) {
-        let removed = 0;
-        for (const event of created)
-          removed += await guild.scheduledEvents.delete(event.id).then(
-            () => 1,
-            () => 0,
-          );
-        const message = error instanceof Error ? error.message : String(error);
-        throw new ToolError(
-          `Creation failed: ${message}. Removed ${removed} of ${created.length} events created before the failure.`,
-        );
+        const removed = await removeNewestFirst(created, (event) => guild.scheduledEvents.delete(event.id));
+        throw rolledBack(error, removed, created.length, "events");
       }
       return created.map(serializeEvent);
     },

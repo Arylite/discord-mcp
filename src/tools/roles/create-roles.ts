@@ -2,6 +2,7 @@ import type { Role } from "discord.js";
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
 import { urlToDataUri } from "../../media.js";
+import { removeNewestFirst, rolledBack } from "../../rollback.js";
 import {
   guildIdField,
   hexColor,
@@ -12,8 +13,8 @@ import {
   verboseField,
 } from "../../schemas.js";
 import { serializeRole, serializeRoleBrief } from "../../serializers.js";
-import { defineTool, ToolError } from "../../tooling.js";
-import { arrangeRolesBelow } from "./arrange-roles-below.js";
+import { defineTool } from "../../tooling.js";
+import { arrangeRolesBelow, assertRoomBelow } from "./arrange-roles-below.js";
 import { roleStyle } from "./shared.js";
 
 export const createRolesTool = ({ resolve }: ToolContext) =>
@@ -48,6 +49,8 @@ export const createRolesTool = ({ resolve }: ToolContext) =>
     },
     handler: async ({ guild_id, roles, arrange, below_role_id, dry_run, verbose, reason }) => {
       const guild = resolve.guild(guild_id);
+      const below = below_role_id ? await resolve.role(below_role_id, guild_id) : guild.members.me?.roles.highest;
+      if (arrange && below) assertRoomBelow(roles.length, below.position, `role ${below.name}`);
       const taken = roles.filter((role) => guild.roles.cache.some((existing) => existing.name === role.name));
       if (dry_run) {
         return {
@@ -56,7 +59,6 @@ export const createRolesTool = ({ resolve }: ToolContext) =>
           already_existing_names: taken.map((role) => role.name),
         };
       }
-      const below = below_role_id ? await resolve.role(below_role_id, guild_id) : guild.members.me?.roles.highest;
       const created: Role[] = [];
       try {
         for (const { color, icon_url, unicode_emoji, ...role } of roles) {
@@ -78,16 +80,8 @@ export const createRolesTool = ({ resolve }: ToolContext) =>
           );
         }
       } catch (error) {
-        let removed = 0;
-        for (const role of created)
-          removed += await role.delete(reason).then(
-            () => 1,
-            () => 0,
-          );
-        const message = error instanceof Error ? error.message : String(error);
-        throw new ToolError(
-          `Creation failed: ${message}. Removed ${removed} of ${created.length} roles created before the failure.`,
-        );
+        const removed = await removeNewestFirst(created, (role) => role.delete(reason));
+        throw rolledBack(error, removed, created.length, "roles");
       }
       const current = created.map((role) => guild.roles.cache.get(role.id) ?? role);
       return current.map(verbose ? serializeRole : serializeRoleBrief);

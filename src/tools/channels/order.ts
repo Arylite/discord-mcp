@@ -1,6 +1,7 @@
 import { ChannelType, type Guild } from "discord.js";
 import type { Resolvers } from "../../resolvers.js";
 import { ToolError } from "../../tooling.js";
+import { channelGroup } from "./channel-group.js";
 
 interface Group {
   category: string | null;
@@ -39,10 +40,16 @@ async function planPlacements(
     if (parent && parent.type !== ChannelType.GuildCategory) {
       throw new ToolError(`"${group.category}" is not a category. Nothing was moved.`);
     }
-    for (const [index, ref] of group.channels.entries()) {
+    const counters = { category: 0, text: 0, voice: 0 };
+    for (const ref of group.channels) {
       const channel = await resolve.channel(ref, guild.id);
       claim(channel.id, channel.name);
-      placements.push({ channel: channel.id, position: index, parent: parent?.id ?? null });
+      // Positions count text-like and voice-like channels separately, as Discord does.
+      placements.push({
+        channel: channel.id,
+        position: counters[channelGroup(channel.type)]++,
+        parent: parent?.id ?? null,
+      });
     }
   }
   return placements;
@@ -66,9 +73,7 @@ export async function applyChannelOrder(
     if (!channel) return [];
     const siblings = [...fresh.values()]
       .filter(
-        (other) =>
-          other?.parentId === channel.parentId &&
-          (other.type === ChannelType.GuildCategory) === (channel.type === ChannelType.GuildCategory),
+        (other) => other?.parentId === channel.parentId && channelGroup(other.type) === channelGroup(channel.type),
       )
       .sort((a, b) => (a?.position ?? 0) - (b?.position ?? 0));
     const actual = siblings.findIndex((other) => other?.id === channel.id);

@@ -37,6 +37,7 @@ function fakeGuild(channels, { features = [], roles = [] } = {}) {
   const guild = {
     id: id(1),
     features,
+    members: {},
     channels: { cache: new Collection(channels.map((c) => [c.id, c])) },
     roles: {
       everyone: { id: id(1), name: "@everyone" },
@@ -229,4 +230,58 @@ test("the toolsets setting still limits what can be found", async () => {
   const mcp = await connectTo(lazyServer({ toolsets: ["roles"] }).server);
   const found = await search(mcp, { query: "channel message ban role", limit: 20, load: false });
   assert.ok(found.matches.length > 0 && found.matches.every((match) => match.toolset === "roles"));
+});
+
+test("a channel id outside the allowlist is not readable, even from the cache", async () => {
+  const guild = fakeGuild([fakeChannel(30, ChannelType.GuildText)]);
+  const channel = guild.channels.cache.get(id(30));
+  channel.guildId = guild.id;
+  channel.isDMBased = () => false;
+  const client = { guilds: { cache: new Map([[guild.id, guild]]) }, channels: { fetch: async () => channel } };
+  const allowed = { has: (value) => value === id(99) };
+  await assert.rejects(() => new Resolvers(client, undefined, allowed).channel(channel.id), /not found/);
+  assert.equal((await new Resolvers(client, undefined).channel(channel.id)).id, channel.id);
+  await assert.rejects(() => new Resolvers(client, undefined).channel(channel.id, id(2)), /does not belong to guild/);
+});
+
+test("a dry run goes through even when confirmation is required", async () => {
+  const context = {
+    client: { application: { id: "0" }, user: { id: "0" }, guilds: { cache: new Map() }, rest: {} },
+    config: { readOnly: false, maxOutputChars: 50_000, requireConfirm: true },
+    resolve: {},
+    cache: new ResultCache(0),
+    logger: createLogger("silent"),
+    metrics: new Metrics(),
+  };
+  const mcp = await connectTo(createServer(context).server);
+  const dry = await mcp.callTool({ name: "ban_members_bulk", arguments: { user_ids: [id(7)], dry_run: true } });
+  assert.match(dry.content[0].text, /would_ban/);
+  const real = await mcp.callTool({ name: "ban_members_bulk", arguments: { user_ids: [id(7)] } });
+  assert.match(real.content[0].text, /Confirmation required/);
+});
+
+test("searching for permissions finds the tool that sets them", async () => {
+  const mcp = await connectTo(lazyServer().server);
+  const names = (await search(mcp, { query: "permissions", load: false })).matches.map((match) => match.name);
+  assert.ok(names.includes("set_channel_permissions"));
+  const forum = (await search(mcp, { query: "forum tags", load: false })).matches.map((match) => match.name);
+  assert.ok(forum.slice(0, 2).every((name) => name.includes("forum")));
+  assert.ok(!forum.includes("edit_stage_instance"));
+});
+
+test("a failed batch keeps Discord's details and says what was undone", async () => {
+  const { rolledBack, partiallyApplied } = await import("../dist/rollback.js");
+  const rejected = new DiscordAPIError(
+    { code: 50035, message: "Invalid Form Body", errors: { name: { _errors: [{ message: "Too long." }] } } },
+    50035,
+    400,
+    "POST",
+    "https://discord.com/api/v10/guilds/1/channels",
+    {},
+  );
+  assert.match(rolledBack(rejected, 2, 3, "channels").message, /name: Too long[\s\S]*removed 2 of 3 channels/);
+  assert.match(
+    partiallyApplied(rejected, "3 channels created", "Nothing was rolled back.").message,
+    /Already applied and kept: 3 channels created/,
+  );
 });

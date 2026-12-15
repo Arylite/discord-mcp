@@ -2,6 +2,7 @@ import type { Guild } from "discord.js";
 import { ToolError } from "../../../tooling.js";
 import { COMMUNITY_ONLY_KINDS } from "../../channels/channel-kinds.js";
 import { hasCommunity } from "../../guilds/has-community.js";
+import { assertRoomBelow } from "../../roles/arrange-roles-below.js";
 import type { ApplyOptions, CategorySpec, ChannelSpec, Layout, RoleSpec } from "./schema.js";
 
 export interface Plan {
@@ -26,6 +27,9 @@ export function planLayout(guild: Guild, layout: Layout, options: ApplyOptions):
     categories,
     new Set([...existingRoles.keys(), ...newRoles.map((r) => r.name.toLowerCase())]),
   );
+  assertWithinLimits(guild, categories, newRoles.length);
+  const botTop = guild.members.me?.roles.highest.position;
+  if (newRoles.length > 0 && botTop) assertRoomBelow(newRoles.length, botTop, "the bot's highest role");
   return { categories, newRoles, reusedRoles, existingRoles, downgraded };
 }
 
@@ -58,5 +62,19 @@ function assertOverwriteRolesExist(categories: CategorySpec[], knownRoles: Set<s
         );
       }
     }
+  }
+}
+
+const MAX_CHANNELS = 500;
+const MAX_ROLES = 250;
+
+/** Discord's per-guild limits, checked up front so an oversized layout fails before anything is created. */
+function assertWithinLimits(guild: Guild, categories: CategorySpec[], newRoles: number): void {
+  const newChannels = categories.reduce((sum, category) => sum + category.channels.length + (category.name ? 1 : 0), 0);
+  if (guild.channels.cache.filter((channel) => !channel.isThread()).size + newChannels > MAX_CHANNELS) {
+    throw new ToolError(`The layout would exceed Discord's limit of ${MAX_CHANNELS} channels. Nothing was created.`);
+  }
+  if (guild.roles.cache.size + newRoles > MAX_ROLES) {
+    throw new ToolError(`The layout would exceed Discord's limit of ${MAX_ROLES} roles. Nothing was created.`);
   }
 }

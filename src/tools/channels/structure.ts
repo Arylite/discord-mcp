@@ -1,4 +1,5 @@
 import { ChannelType, type ForumChannel, type Guild, type GuildBasedChannel } from "discord.js";
+import { removeNewestFirst, rolledBack } from "../../rollback.js";
 import { serializeChannel } from "../../serializers.js";
 import { ToolError } from "../../tooling.js";
 import { CHANNEL_KINDS, type ChannelKind } from "./channel-kinds.js";
@@ -109,13 +110,6 @@ async function buildChannel(
 
 /** Deletes what a failed request created (newest first) and reports how much could be removed. */
 export async function rollBackStructure(guild: Guild, created: string[], error: unknown, reason: string | undefined) {
-  let removed = 0;
-  for (const id of [...created].reverse()) {
-    removed += await guild.channels.delete(id, reason).then(
-      () => 1,
-      () => 0,
-    );
-  }
-  const message = error instanceof Error ? error.message : String(error);
-  throw new ToolError(`Creation failed: ${message}. Rolled back ${removed} of ${created.length} created channels.`);
+  const removed = await removeNewestFirst(created, (id) => guild.channels.delete(id, reason));
+  throw rolledBack(error, removed, created.length, "channels");
 }

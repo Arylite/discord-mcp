@@ -2,7 +2,8 @@ import type { APIEmbed, PermissionsString } from "discord.js";
 import { PermissionFlagsBits } from "discord.js";
 import { z } from "zod";
 
-export const snowflake = z.string().regex(/^\d{17,20}$/, "must be a Discord id (17-20 digits)");
+// A refinement rather than a regex: the pattern would be repeated in the schema of every tool.
+export const snowflake = z.string().refine((value) => /^\d{17,20}$/.test(value), "must be a Discord id (17-20 digits)");
 
 export const guildIdField = snowflake
   .optional()

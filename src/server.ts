@@ -38,7 +38,10 @@ export function createServer(
   options: ServerOptions = {},
 ): { server: McpServer; toolNames: string[] } {
   const lazy = options.lazy === true;
-  const server = new McpServer({ name: "discord-mcp", version: "1.1.0" }, lazy ? { instructions: INSTRUCTIONS } : {});
+  const server = new McpServer(
+    { name: "discord-mcp", version: "1.1.0" },
+    lazy ? { instructions: INSTRUCTIONS, debouncedNotificationMethods: ["notifications/tools/list_changed"] } : {},
+  );
   const { config } = base;
   const runtime: ToolRuntime = {
     cache: base.cache,

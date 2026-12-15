@@ -25,7 +25,14 @@ export const editChannelTool = ({ resolve }: ToolContext) =>
       topic: z.string().max(1024).nullable().optional(),
       nsfw: z.boolean().optional(),
       parent_id: snowflake.nullable().optional(),
-      position: z.number().int().min(0).optional().describe("Position among the channels of its category (0 = first)."),
+      position: z
+        .number()
+        .int()
+        .min(0)
+        .optional()
+        .describe(
+          "Position among the channels of the same kind in its category (text-like and voice-like channels are numbered separately; 0 = first).",
+        ),
       slowmode_seconds: z.number().int().min(0).max(21600).optional(),
       user_limit: z.number().int().min(0).max(99).optional().describe("Voice and stage channels (0 = unlimited)."),
       bitrate: z.number().int().min(8000).optional().describe("Voice channels, in bits per second."),

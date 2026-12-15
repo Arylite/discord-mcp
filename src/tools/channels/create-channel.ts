@@ -1,6 +1,7 @@
 import { ChannelType, type ForumChannel } from "discord.js";
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { partiallyApplied } from "../../rollback.js";
 import { guildIdField, reasonField, snowflake } from "../../schemas.js";
 import { serializeChannel } from "../../serializers.js";
 import { defineTool, ToolError } from "../../tooling.js";
@@ -42,7 +43,15 @@ export const createChannelTool = ({ resolve }: ToolContext) =>
         permissionOverwrites: resolveOverwrites(guild, permissions),
       });
       if (channel.type !== ChannelType.GuildForum) return serializeChannel(channel);
-      const setup = await applyForumSettings(guild, channel as ForumChannel, forum ?? {}, rest.reason);
+      const setup = await applyForumSettings(guild, channel as ForumChannel, forum ?? {}, rest.reason).catch(
+        (error) => {
+          throw partiallyApplied(
+            error,
+            `forum channel #${channel.name} (${channel.id}) created`,
+            "Fix the forum settings with edit_channel (forum).",
+          );
+        },
+      );
       return { ...serializeChannel(channel), forum_setup: describeSetup(setup) };
     },
   });

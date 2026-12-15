@@ -1,11 +1,17 @@
-import { ChannelType, GuildExplicitContentFilter, GuildVerificationLevel, type PermissionsBitField } from "discord.js";
+import {
+  ChannelType,
+  GuildExplicitContentFilter,
+  GuildVerificationLevel,
+  type PermissionsBitField,
+  Routes,
+} from "discord.js";
 import type { ToolContext } from "../../context.js";
 import { guildIdField } from "../../schemas.js";
 import { defineTool } from "../../tooling.js";
 import { hasCommunity } from "../guilds/has-community.js";
 import { POWERFUL_PERMISSIONS } from "./shared.js";
 
-export const getServerHealthTool = ({ resolve }: ToolContext) =>
+export const getServerHealthTool = ({ client, resolve }: ToolContext) =>
   defineTool({
     name: "get_server_health",
     title: "Get server review facts",
@@ -19,15 +25,11 @@ export const getServerHealthTool = ({ resolve }: ToolContext) =>
       const botTop = me?.roles.highest.position ?? 0;
       const roles = [...guild.roles.cache.values()].filter((role) => role.id !== guild.id);
 
-      let memberSource = "gateway cache";
-      try {
-        if (guild.memberCount <= 10_000) {
-          await guild.members.fetch();
-          memberSource = "fetched";
-        }
-      } catch {
-        memberSource = "gateway cache (members could not be fetched)";
-      }
+      // One request instead of fetching every member; works without the Server Members intent.
+      const counts = await client.rest.get(Routes.guildRoleMemberCounts(guild.id)).then(
+        (found) => found as Record<string, number>,
+        () => undefined,
+      );
       const powerful = (permissions: PermissionsBitField) =>
         POWERFUL_PERMISSIONS.filter((name) => permissions.has(name));
       const channels = [...guild.channels.cache.values()].filter((channel) => !channel.isThread());
@@ -51,17 +53,16 @@ export const getServerHealthTool = ({ resolve }: ToolContext) =>
           .map((role) => ({
             id: role.id,
             name: role.name,
-            members: role.members.size,
+            members: counts?.[role.id] ?? null,
             permissions: powerful(role.permissions),
           }))
           .filter((role) => role.permissions.length > 0),
         roles_at_or_above_bot: roles
           .filter((role) => !role.managed && role.position >= botTop)
           .map((role) => ({ id: role.id, name: role.name })),
-        roles_without_members: roles
-          .filter((role) => !role.managed && role.members.size === 0)
-          .map((role) => ({ id: role.id, name: role.name })),
-        member_data: memberSource,
+        roles_without_members: counts
+          ? roles.filter((role) => !role.managed && !counts[role.id]).map((role) => ({ id: role.id, name: role.name }))
+          : "unknown: member counts could not be read",
         channels_without_topic: channels
           .filter((channel) =>
             [ChannelType.GuildText, ChannelType.GuildAnnouncement, ChannelType.GuildForum].includes(channel.type),

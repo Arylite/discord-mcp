@@ -48,8 +48,12 @@ export class Resolvers {
   async channel(ref: string, guildId?: string): Promise<GuildBasedChannel> {
     if (!SNOWFLAKE.test(ref)) return this.channelByName(ref, guildId);
     const channel = await this.client.channels.fetch(ref);
-    if (!channel || channel.isDMBased()) {
+    // The REST guard cannot see this: a cached channel is returned without any request.
+    if (!channel || channel.isDMBased() || (this.allowlist && !this.allowlist.has(channel.guildId))) {
       throw new ToolError(`Guild channel ${ref} not found.`);
+    }
+    if (guildId && channel.guildId !== guildId) {
+      throw new ToolError(`Channel ${ref} does not belong to guild ${guildId}.`);
     }
     return channel;
   }

@@ -11,7 +11,8 @@ import {
   Routes,
 } from "discord.js";
 import type { Resolvers } from "../../resolvers.js";
-import { ToolError } from "../../tooling.js";
+import { removeNewestFirst } from "../../rollback.js";
+import { describeError, ToolError } from "../../tooling.js";
 import { isMutableFeature, VERIFICATION_ORDER } from "./shared.js";
 
 export interface CommunityChannels {
@@ -99,16 +100,9 @@ export async function enableCommunity(
     });
     return { enabled: true, applied: plan, rules_channel_id: rules.id, updates_channel_id: updates.id };
   } catch (error) {
-    let removed = 0;
-    for (const id of created) {
-      removed += await guild.channels.delete(id, options.reason).then(
-        () => 1,
-        () => 0,
-      );
-    }
-    const message = error instanceof Error ? error.message : String(error);
+    const removed = await removeNewestFirst(created, (id) => guild.channels.delete(id, options.reason));
     throw new ToolError(
-      `Community mode was NOT enabled: ${message}. Removed ${removed} of ${created.length} channels created for it.`,
+      `Community mode was NOT enabled: ${describeError(error, "read")}\nRemoved ${removed} of ${created.length} channels created for it.`,
     );
   }
 }

@@ -9,7 +9,7 @@ export const reorderChannelsTool = ({ resolve }: ToolContext) =>
     name: "reorder_channels",
     title: "Reorder channels",
     description:
-      "Set the order of channels by listing them: each group names a category (or null for channels without one) and the channels it should contain, first = top. Channels are moved into the category if needed. category_order optionally orders the categories themselves. Channels and categories can be given by id or name. The reply reports the order Discord actually applied and any channel that is not where you asked.",
+      "Set the order of channels by listing them: each group names a category (or null for channels without one) and the channels it should contain, first = top. Channels are moved into the category if needed; Discord always shows text-like channels before voice-like ones, so each kind is numbered separately. category_order optionally orders the categories themselves. Channels and categories can be given by id or name. The reply reports the order Discord actually applied and any channel that is not where you asked.",
     access: "write",
     input: {
       guild_id: guildIdField,

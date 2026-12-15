@@ -1,5 +1,6 @@
 import { ChannelType, type Guild, type NonThreadGuildBasedChannel } from "discord.js";
 import { serializeChannel } from "../../serializers.js";
+import { channelGroup } from "./channel-group.js";
 
 function channelsOf(guild: Guild): NonThreadGuildBasedChannel[] {
   return [...guild.channels.cache.values()]
@@ -19,6 +20,12 @@ const brief = (channel: NonThreadGuildBasedChannel) => ({
   topic: "topic" in channel ? channel.topic : null,
 });
 
+/** Text-like channels first, then voice-like ones, each group by position (how Discord shows a category). */
+function inDisplayOrder(channels: NonThreadGuildBasedChannel[]): NonThreadGuildBasedChannel[] {
+  const voice = (channel: NonThreadGuildBasedChannel) => (channelGroup(channel.type) === "voice" ? 1 : 0);
+  return [...channels].sort((a, b) => voice(a) - voice(b) || a.rawPosition - b.rawPosition);
+}
+
 /** Categories in order, each with its channels in display order, then the channels without a category. */
 export function channelTree(guild: Guild) {
   const channels = channelsOf(guild);
@@ -26,7 +33,7 @@ export function channelTree(guild: Guild) {
   return {
     categories: categories.map((category) => ({
       ...brief(category),
-      channels: channels.filter((channel) => channel.parentId === category.id).map(brief),
+      channels: inDisplayOrder(channels.filter((channel) => channel.parentId === category.id)).map(brief),
     })),
     uncategorized: channels
       .filter((channel) => channel.type !== ChannelType.GuildCategory && !channel.parentId)

@@ -95,8 +95,10 @@ export function defineTool<Shape extends z.ZodRawShape>(spec: ToolSpec<Shape>): 
         (rawArgs) => {
           const { confirm, ...args } = rawArgs as Record<string, unknown> & { confirm?: boolean };
           const call = () => execute(spec, args as z.infer<z.ZodObject<Shape>>, runtime);
+          // A dry run changes nothing, so it never needs the confirmation.
+          const dryRun = (args as { dry_run?: unknown }).dry_run === true;
           const guarded =
-            needsConfirm && confirm !== true ? async () => new ConfirmationRequired(spec.name, args) : call;
+            needsConfirm && confirm !== true && !dryRun ? async () => new ConfirmationRequired(spec.name, args) : call;
           return runTool(spec, runtime, guarded);
         },
       );

@@ -9,7 +9,7 @@ export const importServerTool = ({ resolve }: ToolContext) =>
     name: "import_server",
     title: "Import server layout",
     description:
-      "Create the roles, categories and channels of a layout (as produced by export_server, or written by you): { roles?: [{name, color?, hoist?, mentionable?, permissions?}], categories: [{name?, permissions?, channels: [{name, kind, topic?, nsfw?, slowmode_seconds?, bitrate?, user_limit?, permissions?: [{role, allow?, deny?}], forum?}]}] }. Everything is validated first; if a step fails the items created so far are deleted again. Roles that already exist by name are reused. Community-only channel kinds fail unless downgrade_unavailable_kinds is true. Use dry_run to see the plan.",
+      "Create the roles, categories and channels of a layout in the format export_server returns (roles, then categories with their channels; permission overwrites name roles). Everything is validated first; if a step fails the items created so far are deleted again. Roles that exist by name are reused. Community-only kinds fail unless downgrade_unavailable_kinds is true. Use dry_run to see the plan.",
     access: "write",
     input: {
       guild_id: guildIdField,

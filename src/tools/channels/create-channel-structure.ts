@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { partiallyApplied } from "../../rollback.js";
 import { guildIdField, reasonField, snowflake } from "../../schemas.js";
 import { defineTool } from "../../tooling.js";
 import { channelKind } from "./channel-kinds.js";
@@ -49,7 +50,13 @@ export const createChannelStructureTool = ({ resolve }: ToolContext) =>
       try {
         return await buildStructure(guild, plan, created, reason);
       } catch (error) {
-        if (!rollback) throw error;
+        if (!rollback) {
+          throw partiallyApplied(
+            error,
+            `${created.length} channels created`,
+            "Nothing was rolled back (rollback is false).",
+          );
+        }
         return rollBackStructure(guild, created, error, reason);
       }
     },

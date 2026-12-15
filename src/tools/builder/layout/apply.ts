@@ -1,5 +1,5 @@
 import type { Guild } from "discord.js";
-import { ToolError } from "../../../tooling.js";
+import { partiallyApplied } from "../../../rollback.js";
 import { type Created, createChannels, createRoles } from "./create.js";
 import { planLayout } from "./plan.js";
 import { rollBack } from "./rollback.js";
@@ -24,8 +24,11 @@ export async function applyLayout(guild: Guild, layout: Layout, options: ApplyOp
     await createChannels(guild, plan.categories, roleIds, created, options.reason);
   } catch (error) {
     if (!options.rollback) {
-      const message = error instanceof Error ? error.message : String(error);
-      throw new ToolError(`Creation failed midway: ${message}. Nothing was rolled back.`);
+      throw partiallyApplied(
+        error,
+        `${created.channels.length} channels and ${created.roles.length} roles created`,
+        "Nothing was rolled back (rollback is false).",
+      );
     }
     return rollBack(guild, created, error, options.reason);
   }
