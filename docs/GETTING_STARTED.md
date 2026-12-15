@@ -16,34 +16,22 @@ From zero to a Discord server controlled by Claude Code, in about ten minutes.
 
 Start with a throwaway test server: the model can create and delete channels and roles.
 
-## 3. Give Claude Code the token
+## 3. Install the plugin and enter the token
 
-Claude Code reads `DISCORD_TOKEN` from its environment, so set it before it starts.
-
-Windows (PowerShell), saved for your user account:
-
-```powershell
-[Environment]::SetEnvironmentVariable("DISCORD_TOKEN", "paste-the-token-here", "User")
-```
-
-macOS or Linux, in `~/.zshrc` or `~/.bashrc`:
-
-```bash
-export DISCORD_TOKEN="paste-the-token-here"
-```
-
-Open a new terminal afterwards so the variable is picked up. Optional settings (`DISCORD_GUILD_ID`, `DISCORD_TOOLSETS`, `DISCORD_READ_ONLY`, ...) are listed in the [README](../README.md#configuration) and are read the same way.
-
-## 4. Install the plugin
-
-Node 20 or newer must be installed. Then, inside Claude Code:
+Node 20 or newer must be installed. Inside Claude Code:
 
 ```text
 /plugin marketplace add Arylite/discord-mcp
 /plugin install discord-mcp@arylite
 ```
 
-Restart Claude Code, then run `/mcp`: the `discord` server should be listed as connected. The plugin also installs two skills, `discord-server-admin` and `discord-moderation`, which Claude uses automatically for server setup and moderation.
+Claude Code then asks for the **bot token** (masked, kept in its credential store) and the optional settings: default server id, toolsets, read-only mode, allowed server ids, and confirmation of destructive actions. Fill in the token and keep the defaults for the rest. Restart Claude Code, then run `/mcp`: the plugin's `discord` server should be connected. To change the non-secret options later, use `/config`; to change the token, reinstall the plugin.
+
+The plugin also installs two skills, `discord-server-admin` and `discord-moderation`, which Claude uses automatically for server setup and moderation.
+
+## 4. Check that it works
+
+Run `/mcp` and look for the `discord` server of the plugin. If it shows an error, see the troubleshooting table below.
 
 ## 5. Try it
 
@@ -84,7 +72,7 @@ Restart the app afterwards. This file holds the token in plain text, so prefer t
 
 ## Other installs
 
-Install from a clone instead of the marketplace (also how to use it with Codex or without plugins):
+From a clone instead of the marketplace (also for Codex or setups without plugins). These read the token from the `DISCORD_TOKEN` environment variable. In PowerShell, `[Environment]::SetEnvironmentVariable("DISCORD_TOKEN", "paste-the-token-here", "User")` keeps it for your account (open a new terminal afterwards); on macOS or Linux export it in your shell profile.
 
 ```bash
 git clone https://github.com/Arylite/discord-mcp.git
@@ -108,6 +96,6 @@ node scripts/setup.mjs claude     # or: node scripts/setup.mjs codex
 | --- | --- |
 | `Discord refused the privileged intents` | Turn on the two intents in the portal (step 1) or set `DISCORD_PRIVILEGED_INTENTS=false`. |
 | `Discord rejected the bot token` | The token is wrong or was reset. Copy a new one. |
-| `DISCORD_TOKEN is required` | The variable is not visible to Claude Code. Open a new terminal and start Claude Code from it. |
+| `DISCORD_TOKEN is required` | The token was not entered. With the plugin, reinstall it and fill in the bot token. With a clone install, the `DISCORD_TOKEN` variable is not visible: open a new terminal. |
 | `guild_id is required` | The bot is in several servers: set `DISCORD_GUILD_ID` or name the server in your request. |
 | `Missing Permissions` from Discord | The bot lacks the permission, or its highest role is below the target's. Move the bot's role up in Server Settings > Roles. |

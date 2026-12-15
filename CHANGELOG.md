@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Claude Code plugin asks for the bot token and options when installed (`userConfig`), instead of requiring environment variables.
+- Unsubstituted `${...}` placeholders in settings are treated as unset.
+- Clear error messages for disallowed intents and invalid tokens.
+
 ## 1.0.0
 
 - Over 220 tools covering every Discord REST operation a bot token can call.

@@ -60,7 +60,10 @@ function parseGuildList(value: string | undefined): readonly string[] | undefine
 
 /** MCP clients often pass unset variables as empty strings; treat those as "not set". */
 function withoutEmptyValues(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  return Object.fromEntries(Object.entries(env).filter(([, value]) => value !== undefined && value.trim() !== ""));
+  // Also drops placeholders a client failed to substitute, such as "${user_config.guild_id}".
+  const isUnset = (value: string | undefined): boolean =>
+    value === undefined || value.trim() === "" || /^\$\{[^}]*\}$/.test(value.trim());
+  return Object.fromEntries(Object.entries(env).filter(([, value]) => !isUnset(value)));
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {

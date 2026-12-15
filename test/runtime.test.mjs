@@ -217,6 +217,8 @@ test("config treats empty variables as unset", () => {
   assert.equal(config.readOnly, false);
   assert.equal(config.toolsets, undefined);
   assert.equal(config.cacheTtlSeconds, 30);
+  const unresolved = loadConfig({ DISCORD_TOKEN: "abc", DISCORD_GUILD_ID: "\u0024{user_config.guild_id}" });
+  assert.equal(unresolved.defaultGuildId, undefined);
   assert.equal(loadConfig({ DISCORD_TOKEN: "abc", DISCORD_CACHE_TTL_SECONDS: "0" }).cacheTtlSeconds, 0);
   assert.throws(() => loadConfig({}), /DISCORD_TOKEN is required/);
   assert.throws(() => loadConfig({ DISCORD_TOKEN: "abc", DISCORD_GUILD_ID: "12" }), /snowflake/);

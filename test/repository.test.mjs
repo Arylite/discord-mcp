@@ -30,6 +30,26 @@ test("every manifest carries the same version", () => {
   for (const plugin of json(".claude-plugin/marketplace.json").plugins) assert.equal(plugin.version, version);
 });
 
+test("plugin and MCPB manifests only reference declared user options", () => {
+  const plugin = json(".claude-plugin/plugin.json");
+  const used = [...JSON.stringify(plugin.mcpServers).matchAll(/\$\{user_config\.(\w+)\}/g)].map((m) => m[1]);
+  assert.ok(used.length > 0);
+  for (const key of used) assert.ok(key in plugin.userConfig, `plugin.json: ${key} is not declared in userConfig`);
+  for (const [key, option] of Object.entries(plugin.userConfig)) {
+    assert.deepEqual(
+      Object.keys(option).filter(
+        (k) => !["type", "title", "description", "required", "default", "sensitive"].includes(k),
+      ),
+      [],
+      key,
+    );
+  }
+  const mcpb = json("manifest.json");
+  for (const [, key] of JSON.stringify(mcpb.server).matchAll(/\$\{user_config\.(\w+)\}/g)) {
+    assert.ok(key in mcpb.user_config, `manifest.json: ${key} is not declared in user_config`);
+  }
+});
+
 test("the bundle exists and is committed output of the current build entry", () => {
   assert.match(read("bundle/discord-mcp.mjs").slice(0, 400), /createRequire/);
 });

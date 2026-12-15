@@ -34,7 +34,7 @@ You need a bot first:
 /plugin install discord-mcp@arylite
 ```
 
-Set the token in your environment before starting Claude Code (`DISCORD_TOKEN`). The plugin also adds the `discord-server-admin` skill. The repository includes a prebuilt single-file bundle (`bundle/discord-mcp.mjs`), so no `npm install` is needed.
+Claude Code asks for the bot token (masked) and the optional settings when the plugin is installed. The plugin also adds the `discord-server-admin` and `discord-moderation` skills. The repository includes a prebuilt single-file bundle (`bundle/discord-mcp.mjs`), so no `npm install` is needed.
 
 ### Claude Code: manual
 

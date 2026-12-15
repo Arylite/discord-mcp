@@ -1,6 +1,6 @@
 {
   "name": "discord-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create and manage a Discord server from Claude Code: channels, roles, messages, members, moderation, events and more.",
   "license": "MIT",
   "keywords": ["discord", "mcp", "community", "moderation", "bot"],
@@ -9,13 +9,12 @@
       "command": "node",
       "args": ["${CLAUDE_PLUGIN_ROOT}/bundle/discord-mcp.mjs"],
       "env": {
-        "DISCORD_TOKEN": "${DISCORD_TOKEN}",
-        "DISCORD_GUILD_ID": "${DISCORD_GUILD_ID:-}",
-        "DISCORD_READ_ONLY": "${DISCORD_READ_ONLY:-false}",
-        "DISCORD_TOOLSETS": "${DISCORD_TOOLSETS:-all}",
-        "DISCORD_PRIVILEGED_INTENTS": "${DISCORD_PRIVILEGED_INTENTS:-true}",
-        "DISCORD_CACHE_TTL_SECONDS": "${DISCORD_CACHE_TTL_SECONDS:-30}",
-        "DISCORD_MAX_OUTPUT_CHARS": "${DISCORD_MAX_OUTPUT_CHARS:-50000}"
+        "DISCORD_TOKEN": "${user_config.discord_token}",
+        "DISCORD_GUILD_ID": "${user_config.guild_id}",
+        "DISCORD_TOOLSETS": "${user_config.toolsets}",
+        "DISCORD_READ_ONLY": "${user_config.read_only}",
+        "DISCORD_ALLOWED_GUILDS": "${user_config.allowed_guilds}",
+        "DISCORD_REQUIRE_CONFIRM": "${user_config.require_confirm}"
       }
     }
   },
@@ -24,5 +23,44 @@
     "url": "https://github.com/Arylite"
   },
   "homepage": "https://github.com/Arylite/discord-mcp",
-  "repository": "https://github.com/Arylite/discord-mcp"
+  "repository": "https://github.com/Arylite/discord-mcp",
+  "userConfig": {
+    "discord_token": {
+      "type": "string",
+      "title": "Bot token",
+      "description": "Token of your Discord bot (Developer Portal > Bot > Reset Token).",
+      "sensitive": true,
+      "required": true
+    },
+    "guild_id": {
+      "type": "string",
+      "title": "Default server id",
+      "description": "Optional. Used when a request does not name a server.",
+      "default": ""
+    },
+    "toolsets": {
+      "type": "string",
+      "title": "Toolsets",
+      "description": "Comma-separated toolsets or presets (core, moderation, community, all). Fewer toolsets means a shorter tool list.",
+      "default": "all"
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only mode",
+      "description": "Only expose tools that never change anything on Discord.",
+      "default": false
+    },
+    "allowed_guilds": {
+      "type": "string",
+      "title": "Allowed server ids",
+      "description": "Optional. Comma-separated server ids: the server refuses every other guild.",
+      "default": ""
+    },
+    "require_confirm": {
+      "type": "boolean",
+      "title": "Confirm destructive actions",
+      "description": "Destructive tools describe what they would do and wait for an explicit confirmation.",
+      "default": false
+    }
+  }
 }

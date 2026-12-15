@@ -105797,7 +105797,8 @@ function parseGuildList(value) {
   return ids.length === 0 ? void 0 : ids;
 }
 function withoutEmptyValues(env) {
-  return Object.fromEntries(Object.entries(env).filter(([, value]) => value !== void 0 && value.trim() !== ""));
+  const isUnset = (value) => value === void 0 || value.trim() === "" || /^\$\{[^}]*\}$/.test(value.trim());
+  return Object.fromEntries(Object.entries(env).filter(([, value]) => !isUnset(value)));
 }
 function loadConfig(env = process.env) {
   const parsed = envSchema.safeParse(withoutEmptyValues(env));
