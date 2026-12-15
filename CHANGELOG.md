@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Skill: new annex `references/discord-api-notes.md` with how Discord behaves underneath (overwrite syncing, role and channel positions, limits, intents, error codes), marked as documented, verified on a real server, or known.
+
 ## 1.2.1
 
 - Fixes found by testing on a real server: `reorder_channels` no longer fails when channels change category (Discord accepts one category change per request), and creating roles with `create_roles` or `import_server` reads the bot's role position from Discord instead of a stale cache, which could aim at position 0 and fail with Missing Permissions.

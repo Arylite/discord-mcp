@@ -77,3 +77,4 @@ Match the error against [references/limits-and-errors.md](references/limits-and-
 | AutoMod, verification, raid response, moderation workflow, mod-log | [references/moderation-and-safety.md](references/moderation-and-safety.md) |
 | Which tool(s) for a task, tool-specific limits and gotchas | [references/tool-cookbook.md](references/tool-cookbook.md) |
 | Documented limits, rate limits, error codes | [references/limits-and-errors.md](references/limits-and-errors.md) |
+| How Discord behaves underneath: overwrite syncing, role positions, channel order, intents, what was verified | [references/discord-api-notes.md](references/discord-api-notes.md) |
