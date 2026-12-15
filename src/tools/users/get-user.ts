@@ -8,6 +8,7 @@ export const getUserTool = ({ client }: ToolContext) =>
     title: "Get user",
     description: "Look up any Discord user by id.",
     access: "read",
+    untrusted: true,
     input: { user_id: snowflake },
     handler: async ({ user_id }) => {
       const user = await client.users.fetch(user_id, { force: true });

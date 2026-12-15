@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { urlToDataUri } from "../../media.js";
 import { guildIdField, reasonField, snowflake } from "../../schemas.js";
 import { defineTool } from "../../tooling.js";
 import { serializeEmoji } from "./shared.js";
@@ -19,6 +20,8 @@ export const createEmojiTool = ({ resolve }: ToolContext) =>
     },
     handler: async ({ guild_id, name, image_url, role_ids, reason }) =>
       serializeEmoji(
-        await resolve.guild(guild_id).emojis.create({ attachment: image_url, name, roles: role_ids, reason }),
+        await resolve
+          .guild(guild_id)
+          .emojis.create({ attachment: await urlToDataUri(image_url), name, roles: role_ids, reason }),
       ),
   });

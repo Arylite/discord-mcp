@@ -123,7 +123,7 @@ These apply automatically, no tool call needs to know about them:
 - `send_message` and webhooks never ping `@everyone` or `@here` unless `allow_everyone_mention` is set.
 - `prune_members` is a dry run unless `dry_run` is false.
 - Write tools accept `reason`, recorded in the Discord audit log.
-- Image and audio URLs given to tools are downloaded by the server: http(s) only, no redirects, no private or local addresses, 8 MB maximum.
+- Every URL given to a tool (images, audio, files, avatars) is downloaded by the server itself: http(s) only, no redirects, 8 MB maximum, and the address is checked when connecting, so private, local, carrier-grade NAT and IPv4-in-IPv6 addresses are refused even behind a DNS name.
 - The server never logs the token, and the config loader rejects invalid settings at startup.
 
 ## API coverage
@@ -155,7 +155,7 @@ npm run smoke        # manual end-to-end check on a throwaway server (needs a bo
 ```text
 src/
   index.ts          entry point: config, Discord login, cache, stdio transport
-  access.ts         guild allowlist enforced at the REST client
+  access.ts         guild allowlist enforced at the REST client (guild, channel, application command, leave and invite routes)
   logger.ts         leveled stderr logging
   metrics.ts        per-tool call statistics
   config.ts         environment parsing (zod); empty values are treated as unset

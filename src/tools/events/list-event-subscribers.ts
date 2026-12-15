@@ -9,6 +9,7 @@ export const listEventSubscribersTool = ({ resolve }: ToolContext) =>
     title: "List event subscribers",
     description: "List the users who marked themselves as interested in an event.",
     access: "read",
+    untrusted: true,
     input: { guild_id: guildIdField, event_id: snowflake, limit: z.number().int().min(1).max(100).default(50) },
     handler: async ({ guild_id, event_id, limit }) => {
       const event = await resolve.guild(guild_id).scheduledEvents.fetch(event_id);

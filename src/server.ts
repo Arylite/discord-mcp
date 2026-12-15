@@ -37,7 +37,7 @@ export function createServer(
 ): { server: McpServer; toolNames: string[] } {
   const lazy = options.lazy === true;
   const server = new McpServer(
-    { name: "discord-mcp", version: "1.2.1" },
+    { name: "discord-mcp", version: "1.2.2" },
     lazy ? { instructions: INSTRUCTIONS, debouncedNotificationMethods: ["notifications/tools/list_changed"] } : {},
   );
   const { config } = base;
@@ -107,6 +107,8 @@ export function createServer(
 }
 
 function firstSentence(text: string): string {
-  const sentence = text.split(/(?<=\.)\s/)[0] ?? text;
+  // A sentence ends at ". " before a capital letter, not inside "e.g." or "i.e.".
+  const end = /(?<!\b(?:e\.g|i\.e))\.\s+(?=[A-Z])/.exec(text);
+  const sentence = end ? text.slice(0, end.index + 1) : text;
   return sentence.length > 220 ? `${sentence.slice(0, 217)}...` : sentence;
 }

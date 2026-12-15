@@ -9,6 +9,7 @@ export const listRolesTool = ({ resolve }: ToolContext) =>
     title: "List roles",
     description: "List the roles of a guild, highest position first.",
     access: "read",
+    untrusted: true,
     input: { guild_id: guildIdField },
     handler: async ({ guild_id }) => {
       // The gateway keeps every role in cache, so this needs no API request.

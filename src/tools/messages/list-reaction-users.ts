@@ -10,6 +10,7 @@ export const listReactionUsersTool = ({ resolve }: ToolContext) =>
     title: "List reaction users",
     description: "List the users who reacted to a message with a given emoji.",
     access: "read",
+    untrusted: true,
     input: {
       channel_id: channelRef,
       message_id: snowflake,

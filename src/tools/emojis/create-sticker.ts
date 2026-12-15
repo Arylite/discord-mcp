@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { downloadPublicFile } from "../../media.js";
 import { guildIdField, reasonField } from "../../schemas.js";
 import { defineTool } from "../../tooling.js";
 import { serializeSticker } from "./shared.js";
@@ -20,6 +21,8 @@ export const createStickerTool = ({ resolve }: ToolContext) =>
     },
     handler: async ({ guild_id, name, image_url, tags, description, reason }) =>
       serializeSticker(
-        await resolve.guild(guild_id).stickers.create({ file: image_url, name, tags, description, reason }),
+        await resolve
+          .guild(guild_id)
+          .stickers.create({ file: (await downloadPublicFile(image_url)).bytes, name, tags, description, reason }),
       ),
   });

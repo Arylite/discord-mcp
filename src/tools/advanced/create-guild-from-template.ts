@@ -9,7 +9,7 @@ export const createGuildFromTemplateTool = ({ client }: ToolContext) =>
     name: "create_guild_from_template",
     title: "Create guild from template",
     description:
-      "Create a new guild owned by the bot from a template code (only while the bot is in fewer than 10 guilds).",
+      "Create a new guild owned by the bot from a template code (only while the bot is in fewer than 10 guilds). Discord restricts creating servers from bots; expect a refusal unless the bot is still allowed to.",
     access: "write",
     input: { code: z.string().min(1), name: z.string().min(2).max(100), icon_url: z.url().optional() },
     handler: async ({ code, name, icon_url }) =>

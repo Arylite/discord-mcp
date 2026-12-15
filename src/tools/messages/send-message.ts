@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { downloadPublicFile } from "../../media.js";
 import { channelRef, embedSchema, snowflake, toApiEmbed } from "../../schemas.js";
 import { serializeMessage } from "../../serializers.js";
 import { defineTool, ToolError } from "../../tooling.js";
@@ -27,10 +28,15 @@ export const sendMessageTool = ({ resolve }: ToolContext) =>
       const message = await channel.send({
         content,
         embeds: embeds?.map(toApiEmbed),
-        files: file_urls,
+        files: file_urls ? await Promise.all(file_urls.map(downloadAsAttachment)) : undefined,
         reply: reply_to_message_id ? { messageReference: reply_to_message_id } : undefined,
         allowedMentions: { parse: allow_everyone_mention ? ["users", "roles", "everyone"] : ["users", "roles"] },
       });
       return serializeMessage(message);
     },
   });
+
+async function downloadAsAttachment(url: string) {
+  const { bytes, name } = await downloadPublicFile(url);
+  return { attachment: bytes, name };
+}

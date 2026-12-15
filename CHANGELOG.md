@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.2.2
 
+- Security: every tool that takes a URL now downloads it through the guarded downloader. Before, discord.js fetched the URLs of emojis, stickers, event images, guild images, webhook avatars and message attachments itself, following redirects and reaching private addresses. The downloader also checks the address when connecting, which closes DNS names pointing to private ranges, and refuses IPv4 hidden in IPv6 and 100.64.0.0/10.
+- Security: `DISCORD_ALLOWED_GUILDS` now also covers application command routes, leaving a guild, and changing an invite (its guild is looked up first).
+- `list_role_members` reads members page by page over REST instead of a gateway request limited to one per 30 seconds per guild.
+- Results too large for `DISCORD_MAX_OUTPUT_CHARS` are cut inside their biggest list and stay valid JSON, with a `truncated` note.
+- Search results no longer cut descriptions at "e.g.". Tools that return user-written text carry the untrusted-content notice (roles, bans, reactions, event subscribers, users, channel permissions). The descriptions of the guild creation, deletion and MFA tools say that Discord restricts them for bots.
 - Skill: new annex `references/discord-api-notes.md` with how Discord behaves underneath (overwrite syncing, role and channel positions, limits, intents, error codes), marked as documented, verified on a real server, or known.
 
 ## 1.2.1

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { urlToDataUri } from "../../media.js";
 import { channelRef, reasonField } from "../../schemas.js";
 import { defineTool, ToolError } from "../../tooling.js";
 import { serializeWebhook } from "./shared.js";
@@ -26,6 +27,9 @@ export const createWebhookTool = ({ resolve }: ToolContext) =>
       if (!("createWebhook" in channel)) {
         throw new ToolError(`Channel ${channel.name} does not support webhooks.`);
       }
-      return serializeWebhook(await channel.createWebhook({ name, avatar: avatar_url, reason }), reveal_url);
+      return serializeWebhook(
+        await channel.createWebhook({ name, avatar: avatar_url ? await urlToDataUri(avatar_url) : undefined, reason }),
+        reveal_url,
+      );
     },
   });

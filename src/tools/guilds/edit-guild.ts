@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { urlToDataUri } from "../../media.js";
 import { guildIdField, reasonField, snowflake } from "../../schemas.js";
 import { serializeGuild } from "../../serializers.js";
 import { defineTool } from "../../tooling.js";
@@ -53,9 +54,9 @@ export const editGuildTool = ({ resolve }: ToolContext) =>
         safetyAlertsChannel: args.safety_alerts_channel_id,
         name: args.name,
         description: args.description,
-        icon: args.icon_url,
-        banner: args.banner_url,
-        splash: args.splash_url,
+        icon: await dataUriOrNull(args.icon_url),
+        banner: await dataUriOrNull(args.banner_url),
+        splash: await dataUriOrNull(args.splash_url),
         verificationLevel: args.verification_level && VERIFICATION_LEVELS[args.verification_level],
         defaultMessageNotifications: args.default_notifications && NOTIFICATION_LEVELS[args.default_notifications],
         explicitContentFilter: args.explicit_content_filter && CONTENT_FILTERS[args.explicit_content_filter],
@@ -70,3 +71,8 @@ export const editGuildTool = ({ resolve }: ToolContext) =>
       return serializeGuild(guild);
     },
   });
+
+/** A public URL as a data URI; null (remove the image) and undefined (leave it) pass through. */
+async function dataUriOrNull(url: string | null | undefined): Promise<string | null | undefined> {
+  return url ? urlToDataUri(url) : url;
+}

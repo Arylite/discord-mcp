@@ -10,6 +10,7 @@ export const listBansTool = ({ resolve }: ToolContext) =>
     title: "List bans",
     description: "List banned users.",
     access: "read",
+    untrusted: true,
     input: { guild_id: guildIdField, limit: z.number().int().min(1).max(1000).default(100) },
     handler: async ({ guild_id, limit }) => {
       const bans = await resolve.guild(guild_id).bans.fetch({ limit });

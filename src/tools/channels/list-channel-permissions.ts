@@ -12,6 +12,7 @@ export const listChannelPermissionsTool = ({ resolve }: ToolContext) =>
     description:
       "List the permission overwrites of a channel or category, with role names. For a channel it says whether it is synced with its category; for a category it lists which of its channels are synced (they follow the category) and which have their own overwrites.",
     access: "read",
+    untrusted: true,
     input: { channel_id: channelRef },
     handler: async ({ channel_id }) => {
       const channel = await resolve.channel(channel_id);

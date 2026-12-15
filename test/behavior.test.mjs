@@ -5,9 +5,12 @@ import { test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { ChannelType, Collection, DiscordAPIError, OverwriteType } from "discord.js";
+import { GuildAllowlist, guardRest } from "../dist/access.js";
 import { ResultCache } from "../dist/cache.js";
 import { createLogger } from "../dist/logger.js";
+import { isNonPublicAddress, urlToDataUri } from "../dist/media.js";
 import { Metrics } from "../dist/metrics.js";
+import { formatResult } from "../dist/output.js";
 import { Resolvers } from "../dist/resolvers.js";
 import { createServer } from "../dist/server.js";
 import { describeError } from "../dist/tooling.js";
@@ -444,4 +447,73 @@ test("reorder_channels sends at most one category change per request", async () 
   assert.equal(withParent.length, 2);
   assert.ok(withParent.every((list) => list.length === 1));
   assert.ok(requests.at(-1).every((entry) => entry.parent === undefined));
+});
+
+test("addresses that are not public are recognised, including hidden IPv4 forms", () => {
+  for (const address of [
+    "127.0.0.1",
+    "10.1.2.3",
+    "172.16.0.1",
+    "192.168.1.1",
+    "169.254.169.254",
+    "100.64.0.1",
+    "0.0.0.0",
+    "::1",
+    "::",
+    "fe80::1",
+    "fd00::1",
+    "::ffff:7f00:1",
+    "::ffff:10.0.0.1",
+    "64:ff9b::a00:1",
+    "2002:7f00:1::",
+    "224.0.0.1",
+  ]) {
+    assert.ok(isNonPublicAddress(address), address);
+  }
+  for (const address of ["8.8.8.8", "1.1.1.1", "93.184.216.34", "2606:4700:4700::1111", "::ffff:808:808"]) {
+    assert.ok(!isNonPublicAddress(address), address);
+  }
+});
+
+test("downloads refuse local and private URLs before connecting", async () => {
+  for (const url of [
+    "http://localhost/a.png",
+    "http://127.0.0.1/a.png",
+    "http://[::ffff:7f00:1]/a.png",
+    "http://100.64.0.1/a",
+    "ftp://example.com/a",
+    "http://intranet.local/a",
+  ]) {
+    await assert.rejects(() => urlToDataUri(url), /private|Only http/, url);
+  }
+});
+
+test("large objects are cut inside their biggest list and stay valid JSON", () => {
+  const value = {
+    name: "layout",
+    categories: Array.from({ length: 200 }, (_, n) => ({ name: `category-${n}`, channels: [] })),
+  };
+  const text = formatResult(value, 2000);
+  assert.ok(text.length <= 2000);
+  const parsed = JSON.parse(text);
+  assert.equal(parsed.name, "layout");
+  assert.ok(parsed.categories.length < 200 && parsed.categories.length > 0);
+  assert.match(parsed.truncated, /categories: showing \d+ of 200/);
+});
+
+test("the allowlist also covers application commands, leaving a guild and changing an invite", async () => {
+  const sent = [];
+  const rest = {
+    request: async (options) => {
+      sent.push(options);
+      return { guild: { id: id(5) } };
+    },
+  };
+  guardRest({ rest, channels: { cache: new Map() } }, new GuildAllowlist([id(2)]));
+  const call = (fullRoute, method = "GET") => rest.request({ fullRoute, method });
+  await assert.rejects(() => call(`/applications/${id(9)}/guilds/${id(5)}/commands`), /not allowed/);
+  await assert.rejects(() => call(`/users/@me/guilds/${id(5)}`, "DELETE"), /not allowed/);
+  await assert.rejects(() => call("/invites/abc123", "DELETE"), /not allowed/);
+  await call("/invites/abc123", "GET");
+  await call(`/applications/${id(9)}/guilds/${id(2)}/commands`);
 });

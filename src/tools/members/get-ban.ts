@@ -9,6 +9,7 @@ export const getBanTool = ({ resolve }: ToolContext) =>
     title: "Get ban",
     description: "Check whether a user is banned and why.",
     access: "read",
+    untrusted: true,
     input: { guild_id: guildIdField, user_id: snowflake },
     handler: async ({ guild_id, user_id }) => {
       const ban = await resolve

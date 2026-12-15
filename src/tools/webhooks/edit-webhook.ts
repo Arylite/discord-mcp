@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { urlToDataUri } from "../../media.js";
 import { guildIdField, reasonField, snowflake } from "../../schemas.js";
 import { defineTool } from "../../tooling.js";
 import { findWebhook, serializeWebhook } from "./shared.js";
@@ -20,6 +21,13 @@ export const editWebhookTool = ({ resolve }: ToolContext) =>
     },
     handler: async ({ guild_id, webhook_id, name, avatar_url, channel_id, reason }) => {
       const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
-      return serializeWebhook(await webhook.edit({ name, avatar: avatar_url, channel: channel_id, reason }));
+      return serializeWebhook(
+        await webhook.edit({
+          name,
+          avatar: avatar_url ? await urlToDataUri(avatar_url) : undefined,
+          channel: channel_id,
+          reason,
+        }),
+      );
     },
   });

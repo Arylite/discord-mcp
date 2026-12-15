@@ -1,6 +1,7 @@
 import { GuildScheduledEventPrivacyLevel } from "discord.js";
 import { z } from "zod";
 import type { ToolContext } from "../../context.js";
+import { urlToDataUri } from "../../media.js";
 import { guildIdField, reasonField, snowflake } from "../../schemas.js";
 import { serializeEvent } from "../../serializers.js";
 import { defineTool, ToolError } from "../../tooling.js";
@@ -40,7 +41,7 @@ export const createScheduledEventTool = ({ resolve }: ToolContext) =>
         entityType: ENTITY_TYPES[entity_type],
         channel: channel_id,
         entityMetadata: location ? { location } : undefined,
-        image: image_url,
+        image: image_url ? await urlToDataUri(image_url) : undefined,
       });
       return serializeEvent(event);
     },
