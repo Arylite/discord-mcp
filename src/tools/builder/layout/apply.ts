@@ -7,6 +7,7 @@ import type { ApplyOptions, ApplyResult, Layout } from "./schema.js";
 
 /** Validates a layout against the guild, then creates it. Nothing is created if validation fails. */
 export async function applyLayout(guild: Guild, layout: Layout, options: ApplyOptions): Promise<ApplyResult> {
+  await guild.roles.fetch(); // positions in the cache may be stale; the room check below depends on them
   const plan = planLayout(guild, layout, options);
   const summary: ApplyResult = {
     dry_run: options.dryRun,

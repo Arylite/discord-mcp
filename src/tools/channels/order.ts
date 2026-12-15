@@ -55,6 +55,25 @@ async function planPlacements(
   return placements;
 }
 
+/**
+ * Discord accepts only one parent change per request, and a parent sent unchanged counts as one.
+ * So each channel that really changes category is moved on its own, then the whole order is sent
+ * without parents.
+ */
+async function sendPlacements(guild: Guild, placements: readonly Placement[]): Promise<void> {
+  const current = await guild.channels.fetch();
+  const moving = placements.filter((placement) => {
+    const channel = current.get(placement.channel);
+    return channel && channel.type !== ChannelType.GuildCategory && (channel.parentId ?? null) !== placement.parent;
+  });
+  for (const placement of moving) {
+    await guild.channels.setPositions([
+      { channel: placement.channel, position: placement.position, parent: placement.parent },
+    ]);
+  }
+  await guild.channels.setPositions(placements.map(({ channel, position }) => ({ channel, position })));
+}
+
 /** Applies the order, then reads it back from Discord so the caller sees what really happened. */
 export async function applyChannelOrder(
   resolve: Resolvers,
@@ -65,7 +84,7 @@ export async function applyChannelOrder(
   const placements = await planPlacements(resolve, guild, order, categoryOrder);
   if (placements.length === 0) throw new ToolError("Give at least one group in order or a category_order.");
 
-  await guild.channels.setPositions(placements);
+  await sendPlacements(guild, placements);
   const fresh = await guild.channels.fetch();
 
   const misplaced = placements.flatMap((placement) => {

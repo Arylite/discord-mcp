@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.2.1
 
+- Fixes found by testing on a real server: `reorder_channels` no longer fails when channels change category (Discord accepts one category change per request), and creating roles with `create_roles` or `import_server` reads the bot's role position from Discord instead of a stale cache, which could aim at position 0 and fail with Missing Permissions.
 - `import_server` accepts role names written with a leading `@`, and `search_tools` lists the requested `names` that do not exist as `unknown_names`.
 
 ## 1.2.0

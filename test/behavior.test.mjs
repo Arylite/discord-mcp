@@ -12,6 +12,7 @@ import { Resolvers } from "../dist/resolvers.js";
 import { createServer } from "../dist/server.js";
 import { describeError } from "../dist/tooling.js";
 import { planLayout } from "../dist/tools/builder/layout/plan.js";
+import { applyChannelOrder } from "../dist/tools/channels/order.js";
 import { applyPermissionChanges } from "../dist/tools/channels/permission-changes.js";
 import { resolveOverwrites } from "../dist/tools/channels/shared.js";
 import { planStructure } from "../dist/tools/channels/structure.js";
@@ -413,4 +414,34 @@ test("a layout role written with a leading @ matches the role", async () => {
   assert.equal(roleKey("@Mods"), "mods");
   assert.equal(roleKey("@everyone"), "@everyone");
   assert.equal(roleKey("@Everyone"), "@everyone");
+});
+
+test("reorder_channels sends at most one category change per request", async () => {
+  const catA = fakeChannel(90, ChannelType.GuildCategory);
+  const catB = fakeChannel(91, ChannelType.GuildCategory);
+  const one = fakeChannel(92, ChannelType.GuildText, catA.id);
+  const two = fakeChannel(93, ChannelType.GuildText, catA.id);
+  const stay = fakeChannel(94, ChannelType.GuildText, catB.id);
+  const guild = fakeGuild([catA, catB, one, two, stay]);
+  const requests = [];
+  guild.channels.fetch = async () => guild.channels.cache;
+  for (const channel of guild.channels.cache.values()) {
+    channel.guildId = guild.id;
+    channel.isDMBased = () => false;
+  }
+  guild.channels.setPositions = async (list) => requests.push(list);
+  const client = {
+    guilds: { cache: new Map([[guild.id, guild]]) },
+    channels: { fetch: async (ref) => guild.channels.cache.get(ref) ?? null },
+  };
+  await applyChannelOrder(
+    new Resolvers(client, undefined),
+    guild,
+    [{ category: catB.id, channels: [stay.id, one.id, two.id] }],
+    undefined,
+  );
+  const withParent = requests.filter((list) => list.some((entry) => entry.parent !== undefined));
+  assert.equal(withParent.length, 2);
+  assert.ok(withParent.every((list) => list.length === 1));
+  assert.ok(requests.at(-1).every((entry) => entry.parent === undefined));
 });

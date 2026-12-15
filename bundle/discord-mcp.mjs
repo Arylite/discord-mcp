@@ -115883,8 +115883,8 @@ var getServerHealthTool = ({ client, resolve }) => defineTool({
   input: { guild_id: guildIdField },
   handler: async ({ guild_id }) => {
     const guild = resolve.guild(guild_id);
-    const me = guild.members.me;
-    const botTop = me?.roles.highest.position ?? 0;
+    await guild.roles.fetch();
+    const botTop = guild.members.me?.roles.highest.position ?? 0;
     const roles = [...guild.roles.cache.values()].filter((role) => role.id !== guild.id);
     const counts = await client.rest.get(import_discord44.Routes.guildRoleMemberCounts(guild.id)).then(
       (found) => found,
@@ -116043,9 +116043,15 @@ function assertRoomBelow(count, belowPosition, anchor2) {
     );
   }
 }
-async function arrangeRolesBelow(guild, roleIds, belowPosition) {
+async function botHighestRole(guild) {
   await guild.roles.fetch();
-  const top = belowPosition - 1;
+  const me = guild.members.me ?? await guild.members.fetchMe().catch(() => void 0);
+  return me?.roles.highest;
+}
+async function arrangeRolesBelow(guild, roleIds, belowRoleId) {
+  const below = (await guild.roles.fetch()).get(belowRoleId);
+  if (!below) throw new ToolError("The role the new roles should be placed under no longer exists.");
+  const top = below.position - 1;
   await guild.roles.setPositions(roleIds.map((role, index) => ({ role, position: top - index })));
   const placed = (await guild.roles.fetch()).filter((role) => roleIds.includes(role.id));
   const wrong = roleIds.filter((id, index) => placed.get(id)?.position !== top - index);
@@ -116075,8 +116081,8 @@ async function createRoles(guild, specs, existing, created, reason) {
     created.roles.push(role.id);
     roleIds.set(roleKey(spec.name), role.id);
   }
-  const botTop = guild.members.me?.roles.highest.position;
-  if (created.roles.length > 0 && botTop) await arrangeRolesBelow(guild, created.roles, botTop);
+  const botRole = created.roles.length > 0 ? await botHighestRole(guild) : void 0;
+  if (botRole) await arrangeRolesBelow(guild, created.roles, botRole.id);
   return roleIds;
 }
 async function createChannels(guild, categories, roleIds, created, reason) {
@@ -116211,6 +116217,7 @@ async function rollBack(guild, created, error62, reason) {
 
 // src/tools/builder/layout/apply.ts
 async function applyLayout(guild, layout, options) {
+  await guild.roles.fetch();
   const plan = planLayout(guild, layout, options);
   const summary = {
     dry_run: options.dryRun,
@@ -116988,10 +116995,23 @@ async function planPlacements(resolve, guild, order, categoryOrder) {
   }
   return placements;
 }
+async function sendPlacements(guild, placements) {
+  const current = await guild.channels.fetch();
+  const moving = placements.filter((placement) => {
+    const channel = current.get(placement.channel);
+    return channel && channel.type !== import_discord60.ChannelType.GuildCategory && (channel.parentId ?? null) !== placement.parent;
+  });
+  for (const placement of moving) {
+    await guild.channels.setPositions([
+      { channel: placement.channel, position: placement.position, parent: placement.parent }
+    ]);
+  }
+  await guild.channels.setPositions(placements.map(({ channel, position }) => ({ channel, position })));
+}
 async function applyChannelOrder(resolve, guild, order, categoryOrder) {
   const placements = await planPlacements(resolve, guild, order, categoryOrder);
   if (placements.length === 0) throw new ToolError("Give at least one group in order or a category_order.");
-  await guild.channels.setPositions(placements);
+  await sendPlacements(guild, placements);
   const fresh = await guild.channels.fetch();
   const misplaced = placements.flatMap((placement) => {
     const channel = fresh.get(placement.channel);
@@ -119845,7 +119865,7 @@ var createRolesTool = ({ resolve }) => defineTool({
   },
   handler: async ({ guild_id, roles, arrange, below_role_id, dry_run, verbose, reason }) => {
     const guild = resolve.guild(guild_id);
-    const below = below_role_id ? await resolve.role(below_role_id, guild_id) : guild.members.me?.roles.highest;
+    const below = below_role_id ? await resolve.role(below_role_id, guild_id) : await botHighestRole(guild);
     if (arrange && below) assertRoomBelow(roles.length, below.position, `role ${below.name}`);
     const taken = roles.filter((role) => guild.roles.cache.some((existing) => existing.name === role.name));
     if (dry_run) {
@@ -119872,7 +119892,7 @@ var createRolesTool = ({ resolve }) => defineTool({
         await arrangeRolesBelow(
           guild,
           created.map((role) => role.id),
-          below.position
+          below.id
         );
       }
     } catch (error62) {
@@ -120669,7 +120689,7 @@ var INSTRUCTIONS = 'Discord tools are loaded on demand to keep the tool list sho
 function createServer(base, options = {}) {
   const lazy2 = options.lazy === true;
   const server = new McpServer(
-    { name: "discord-mcp", version: "1.2.0" },
+    { name: "discord-mcp", version: "1.2.1" },
     lazy2 ? { instructions: INSTRUCTIONS, debouncedNotificationMethods: ["notifications/tools/list_changed"] } : {}
   );
   const { config: config2 } = base;

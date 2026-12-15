@@ -14,7 +14,7 @@ import {
 } from "../../schemas.js";
 import { serializeRole, serializeRoleBrief } from "../../serializers.js";
 import { defineTool } from "../../tooling.js";
-import { arrangeRolesBelow, assertRoomBelow } from "./arrange-roles-below.js";
+import { arrangeRolesBelow, assertRoomBelow, botHighestRole } from "./arrange-roles-below.js";
 import { roleStyle } from "./shared.js";
 
 export const createRolesTool = ({ resolve }: ToolContext) =>
@@ -49,7 +49,7 @@ export const createRolesTool = ({ resolve }: ToolContext) =>
     },
     handler: async ({ guild_id, roles, arrange, below_role_id, dry_run, verbose, reason }) => {
       const guild = resolve.guild(guild_id);
-      const below = below_role_id ? await resolve.role(below_role_id, guild_id) : guild.members.me?.roles.highest;
+      const below = below_role_id ? await resolve.role(below_role_id, guild_id) : await botHighestRole(guild);
       if (arrange && below) assertRoomBelow(roles.length, below.position, `role ${below.name}`);
       const taken = roles.filter((role) => guild.roles.cache.some((existing) => existing.name === role.name));
       if (dry_run) {
@@ -76,7 +76,7 @@ export const createRolesTool = ({ resolve }: ToolContext) =>
           await arrangeRolesBelow(
             guild,
             created.map((role) => role.id),
-            below.position,
+            below.id,
           );
         }
       } catch (error) {

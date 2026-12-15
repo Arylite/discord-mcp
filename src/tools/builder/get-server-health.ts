@@ -21,8 +21,8 @@ export const getServerHealthTool = ({ client, resolve }: ToolContext) =>
     input: { guild_id: guildIdField },
     handler: async ({ guild_id }) => {
       const guild = resolve.guild(guild_id);
-      const me = guild.members.me;
-      const botTop = me?.roles.highest.position ?? 0;
+      await guild.roles.fetch();
+      const botTop = guild.members.me?.roles.highest.position ?? 0;
       const roles = [...guild.roles.cache.values()].filter((role) => role.id !== guild.id);
 
       // One request instead of fetching every member; works without the Server Members intent.

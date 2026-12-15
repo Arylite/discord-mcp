@@ -10,7 +10,7 @@ import { parseHexColor } from "../../../schemas.js";
 import { ToolError } from "../../../tooling.js";
 import { CHANNEL_KINDS } from "../../channels/channel-kinds.js";
 import { applyForumSettings } from "../../channels/forum.js";
-import { arrangeRolesBelow } from "../../roles/arrange-roles-below.js";
+import { arrangeRolesBelow, botHighestRole } from "../../roles/arrange-roles-below.js";
 import type { Plan } from "./plan.js";
 import { roleKey } from "./role-key.js";
 import type { ChannelSpec, RoleSpec } from "./schema.js";
@@ -43,8 +43,8 @@ export async function createRoles(
     created.roles.push(role.id);
     roleIds.set(roleKey(spec.name), role.id);
   }
-  const botTop = guild.members.me?.roles.highest.position;
-  if (created.roles.length > 0 && botTop) await arrangeRolesBelow(guild, created.roles, botTop);
+  const botRole = created.roles.length > 0 ? await botHighestRole(guild) : undefined;
+  if (botRole) await arrangeRolesBelow(guild, created.roles, botRole.id);
   return roleIds;
 }
 
