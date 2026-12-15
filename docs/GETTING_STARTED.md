@@ -55,6 +55,33 @@ Ask Claude Code, for example:
 
 Read-only questions are a good first test. For writes, Claude Code asks before running tools that delete or ban.
 
+## Claude Desktop (the Claude app)
+
+The desktop app installs the server as an extension, no terminal needed (Node 20 or newer must still be installed):
+
+1. Download `discord-mcp.mcpb` from the [latest release](https://github.com/Arylite/discord-mcp/releases/latest).
+2. Open it (double-click), or go to **Settings > Extensions > Advanced settings > Install Extension**.
+3. The app asks for the **bot token** (stored in your system keychain), an optional default server id, the toolsets and read-only mode. Fill them in and enable the extension.
+4. Start a new chat and ask for something, for example "List my Discord servers".
+
+The skills are part of the Claude Code plugin only. In the app, describe what you want (a server layout, a moderation action) and the tools do the work.
+
+Without the extension, add the server by hand to `claude_desktop_config.json` (Settings > Developer > Edit Config), using the bundle from a clone of the repository:
+
+```json
+{
+  "mcpServers": {
+    "discord": {
+      "command": "node",
+      "args": ["C:\\path\\to\\discord-mcp\\bundle\\discord-mcp.mjs"],
+      "env": { "DISCORD_TOKEN": "paste-the-token-here", "DISCORD_TOOLSETS": "core" }
+    }
+  }
+}
+```
+
+Restart the app afterwards. This file holds the token in plain text, so prefer the extension.
+
 ## Other installs
 
 Install from a clone instead of the marketplace (also how to use it with Codex or without plugins):

@@ -56,7 +56,7 @@ or copy [examples/codex-config.toml](examples/codex-config.toml) into `~/.codex/
 
 ### Claude Desktop
 
-Pack the repository as an MCPB extension (`npx @anthropic-ai/mcpb pack`, uses [manifest.json](manifest.json)) and open the resulting file; Claude Desktop asks for the bot token and stores it securely. Or add it to `claude_desktop_config.json` like any stdio server (`command: node`, `args: [".../bundle/discord-mcp.mjs"]`, `env: { DISCORD_TOKEN }`).
+Download `discord-mcp.mcpb` from the [latest release](https://github.com/Arylite/discord-mcp/releases/latest) and open it; Claude Desktop asks for the bot token and stores it securely. To build the file yourself: `npx @anthropic-ai/mcpb pack` (uses [manifest.json](manifest.json)). Or add it to `claude_desktop_config.json` like any stdio server (`command: node`, `args: [".../bundle/discord-mcp.mjs"]`, `env: { DISCORD_TOKEN }`).
 
 ## Configuration
 
