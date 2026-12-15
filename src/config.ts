@@ -10,6 +10,7 @@ const envSchema = z.object({
   DISCORD_READ_ONLY: z.stringbool().default(false),
   DISCORD_PRIVILEGED_INTENTS: z.stringbool().default(true),
   DISCORD_TOOLSETS: z.string().optional(),
+  DISCORD_DYNAMIC_TOOLSETS: z.stringbool().default(false),
   DISCORD_CACHE_TTL_SECONDS: z.coerce.number().int().min(0).max(3600).default(30),
   DISCORD_ALLOWED_GUILDS: z.string().optional(),
   DISCORD_REQUIRE_CONFIRM: z.stringbool().default(false),
@@ -28,6 +29,8 @@ export interface Config {
   readonly privilegedIntents: boolean;
   /** Names of the tool modules or presets to expose; undefined means all of them. */
   readonly toolsets: readonly string[] | undefined;
+  /** Start with few toolsets and let the model enable more with enable_toolsets. */
+  readonly dynamicToolsets: boolean;
   /** Default lifetime of cached read results, in seconds. 0 disables the cache. */
   readonly cacheTtlSeconds: number;
   /** When set, the server only touches these guilds (best effort for archived threads and DMs). */
@@ -86,6 +89,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     readOnly: values.DISCORD_READ_ONLY,
     privilegedIntents: values.DISCORD_PRIVILEGED_INTENTS,
     toolsets: parseToolsets(values.DISCORD_TOOLSETS),
+    dynamicToolsets: values.DISCORD_DYNAMIC_TOOLSETS,
     cacheTtlSeconds: values.DISCORD_CACHE_TTL_SECONDS,
     maxOutputChars: values.DISCORD_MAX_OUTPUT_CHARS,
   };

@@ -175,11 +175,17 @@ test("cache policy tables only mention real tools", async () => {
   const fake = { application: { id: "0" }, user: { id: "0" }, guilds: { cache: new Map() }, rest: {} };
   const { toolNames } = createServer({
     client: fake,
-    config: { readOnly: false, toolsets: undefined, maxOutputChars: 1000 },
+    config: { readOnly: false, toolsets: undefined, dynamicToolsets: true, maxOutputChars: 1000 },
     resolve: {},
     cache: new ResultCache(0),
   });
-  const known = new Set(toolNames);
+  const everything = createServer({
+    client: fake,
+    config: { readOnly: false, toolsets: undefined, maxOutputChars: 1000 },
+    resolve: {},
+    cache: new ResultCache(0),
+  }).toolNames;
+  const known = new Set([...toolNames, ...everything]);
   for (const name of policyToolNames()) assert.ok(known.has(name), `unknown tool in cache policy: ${name}`);
   assert.equal(cacheTtlSeconds("read_messages", 30), 0);
   assert.equal(cacheTtlSeconds("list_roles", 30), 30);

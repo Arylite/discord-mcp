@@ -2,8 +2,14 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { ChannelType, Collection, DiscordAPIError } from "discord.js";
+import { ResultCache } from "../dist/cache.js";
+import { createLogger } from "../dist/logger.js";
+import { Metrics } from "../dist/metrics.js";
 import { Resolvers } from "../dist/resolvers.js";
+import { createServer } from "../dist/server.js";
 import { describeError } from "../dist/tooling.js";
 import { planLayout } from "../dist/tools/builder/layout/plan.js";
 import { planStructure } from "../dist/tools/channels/structure.js";
@@ -136,4 +142,54 @@ test("updating the plugin never asks for new mandatory settings", () => {
     required.map(([key]) => key),
     ["discord_token"],
   );
+});
+
+function dynamicServer(configOverrides = {}) {
+  const fake = { application: { id: "0" }, user: { id: "0" }, guilds: { cache: new Map() }, rest: {} };
+  return createServer({
+    client: fake,
+    config: { readOnly: false, toolsets: undefined, dynamicToolsets: true, maxOutputChars: 50_000, ...configOverrides },
+    resolve: {},
+    cache: new ResultCache(0),
+    logger: createLogger("silent"),
+    metrics: new Metrics(),
+  });
+}
+
+async function connectTo(server) {
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const mcp = new Client({ name: "t", version: "0" });
+  await Promise.all([server.connect(a), mcp.connect(b)]);
+  return mcp;
+}
+
+test("dynamic mode starts with the core tools and enables more on request", async () => {
+  const { server, toolNames } = dynamicServer();
+  assert.ok(toolNames.includes("send_message") && toolNames.includes("enable_toolsets"));
+  assert.ok(!toolNames.includes("create_scheduled_events_bulk"));
+  const mcp = await connectTo(server);
+  const before = (await mcp.listTools()).tools.length;
+  const result = await mcp.callTool({ name: "enable_toolsets", arguments: { names: ["builder"] } });
+  assert.match(result.content[0].text, /create_scheduled_events_bulk/);
+  assert.ok((await mcp.listTools()).tools.length > before);
+  const listed = JSON.parse((await mcp.callTool({ name: "list_toolsets", arguments: {} })).content[0].text);
+  assert.equal(listed.toolsets.find((set) => set.name === "builder").enabled, true);
+  const unknown = await mcp.callTool({ name: "enable_toolsets", arguments: { names: ["nope"] } });
+  assert.equal(unknown.isError, true);
+});
+
+test("dynamic mode still honours read-only mode and the guild allowlist", async () => {
+  const { server, toolNames } = dynamicServer({ readOnly: true, allowedGuilds: ["111111111111111111"] });
+  const mcp = await connectTo(server);
+  await mcp.callTool({ name: "enable_toolsets", arguments: { names: ["all".replace("all", "channels"), "raw"] } });
+  const names = (await mcp.listTools()).tools.map((tool) => tool.name);
+  assert.ok(names.includes("list_channels") && !names.includes("delete_channel"));
+  assert.ok(!names.includes("discord_api_get"));
+  assert.ok(toolNames.length > 0);
+});
+
+test("without dynamic mode the meta tools are absent and everything is exposed", () => {
+  const { toolNames } = dynamicServer({ dynamicToolsets: false });
+  assert.ok(!toolNames.includes("enable_toolsets"));
+  assert.ok(toolNames.includes("create_scheduled_events_bulk"));
 });

@@ -66,6 +66,7 @@ All settings are environment variables. Empty values count as unset.
 | --- | --- | --- |
 | `DISCORD_TOKEN` | required | Bot token. |
 | `DISCORD_GUILD_ID` | | Default guild for tools that take `guild_id`. If unset and the bot is in one guild, that guild is used. |
+| `DISCORD_DYNAMIC_TOOLSETS` | `false` | Start with the `core` preset (or `DISCORD_TOOLSETS`) plus `list_toolsets` and `enable_toolsets`; the model enables other groups when it needs them. Keeps the tool list, and the context it uses, short. Needs a client that refreshes tools when the list changes (Claude Code does). |
 | `DISCORD_READ_ONLY` | `false` | Expose only tools that never change Discord. |
 | `DISCORD_ALLOWED_GUILDS` | | Comma-separated guild ids. The server refuses every request that targets another guild and removes the raw API and guild-creation tools. |
 | `DISCORD_REQUIRE_CONFIRM` | `false` | Destructive tools only describe what they would do until called again with `confirm: true`. |

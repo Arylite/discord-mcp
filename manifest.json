@@ -20,7 +20,8 @@
         "DISCORD_TOKEN": "${user_config.discord_token}",
         "DISCORD_GUILD_ID": "${user_config.guild_id}",
         "DISCORD_READ_ONLY": "${user_config.read_only}",
-        "DISCORD_TOOLSETS": "${user_config.toolsets}"
+        "DISCORD_TOOLSETS": "${user_config.toolsets}",
+        "DISCORD_DYNAMIC_TOOLSETS": "${user_config.dynamic_toolsets}"
       }
     }
   },
@@ -45,6 +46,13 @@
       "description": "Comma-separated toolsets or presets (core, moderation, community, all). Fewer toolsets means a shorter tool list.",
       "required": false,
       "default": "all"
+    },
+    "dynamic_toolsets": {
+      "type": "boolean",
+      "title": "Load tools on demand",
+      "description": "Start with the core tools only; the model enables more groups when it needs them.",
+      "required": false,
+      "default": false
     },
     "read_only": {
       "type": "boolean",

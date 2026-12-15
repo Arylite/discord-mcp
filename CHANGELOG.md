@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `DISCORD_DYNAMIC_TOOLSETS` (plugin option "Load tools on demand"): start with the core tools and let the model enable other toolsets with `enable_toolsets`; `list_toolsets` shows what each holds. Off by default.
+
 ## 1.1.0
 
 Tools stay general: they simplify talking to the Discord API and leave design decisions to the agent.

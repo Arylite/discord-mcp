@@ -105778,6 +105778,7 @@ var envSchema = external_exports.object({
   DISCORD_READ_ONLY: external_exports.stringbool().default(false),
   DISCORD_PRIVILEGED_INTENTS: external_exports.stringbool().default(true),
   DISCORD_TOOLSETS: external_exports.string().optional(),
+  DISCORD_DYNAMIC_TOOLSETS: external_exports.stringbool().default(false),
   DISCORD_CACHE_TTL_SECONDS: external_exports.coerce.number().int().min(0).max(3600).default(30),
   DISCORD_ALLOWED_GUILDS: external_exports.string().optional(),
   DISCORD_REQUIRE_CONFIRM: external_exports.stringbool().default(false),
@@ -105821,6 +105822,7 @@ ${details}`);
     readOnly: values.DISCORD_READ_ONLY,
     privilegedIntents: values.DISCORD_PRIVILEGED_INTENTS,
     toolsets: parseToolsets(values.DISCORD_TOOLSETS),
+    dynamicToolsets: values.DISCORD_DYNAMIC_TOOLSETS,
     cacheTtlSeconds: values.DISCORD_CACHE_TTL_SECONDS,
     maxOutputChars: values.DISCORD_MAX_OUTPUT_CHARS
   };
@@ -106003,6 +106005,8 @@ var CACHE_POLICY = {
   get_cache_stats: "none",
   get_server_stats: "none",
   clear_cache: "none",
+  list_toolsets: "none",
+  enable_toolsets: "none",
   get_gateway_info: "none",
   // Reference data that Discord changes rarely.
   list_voice_regions: HOUR,
@@ -114360,6 +114364,74 @@ var EMPTY_COMPLETION_RESULT = {
   }
 };
 
+// src/tools/system/clear-cache.ts
+var clearCacheTool = ({ cache }) => defineTool({
+  name: "clear_cache",
+  title: "Clear cache",
+  description: "Drop every cached result so the next reads fetch fresh data from Discord. Changes nothing on Discord.",
+  access: "read",
+  input: {},
+  handler: async () => {
+    cache.clear();
+    return "Cache cleared.";
+  }
+});
+
+// src/tools/system/enable-toolsets.ts
+var enableToolsetsTool = ({ toolsets }) => defineTool({
+  name: "enable_toolsets",
+  title: "Enable toolsets",
+  description: "Make more Discord tools available: give toolset names from list_toolsets, or a preset (core, moderation, community). The new tools appear in the tool list right after this call; if they do not, tell the user their client needs to refresh tools. Nothing on Discord changes.",
+  access: "read",
+  input: { names: external_exports.array(external_exports.string().min(1)).min(1).max(30) },
+  handler: async ({ names }) => {
+    try {
+      const { already_enabled, added_tools } = toolsets.enable(names.map((name) => name.trim().toLowerCase()));
+      return { added_tools, already_enabled };
+    } catch (error62) {
+      throw new ToolError(error62 instanceof Error ? error62.message : String(error62));
+    }
+  }
+});
+
+// src/tools/system/get-cache-stats.ts
+var getCacheStatsTool = ({ cache }) => defineTool({
+  name: "get_cache_stats",
+  title: "Get cache statistics",
+  description: "Show how the result cache is doing: entries, hits, misses, hit rate and how many times it was cleared. Reads are cached for a short time and cleared automatically after writes and when Discord reports a change.",
+  access: "read",
+  input: {},
+  handler: async () => cache.stats()
+});
+
+// src/tools/system/get-server-stats.ts
+var getServerStatsTool = ({ cache, metrics }) => defineTool({
+  name: "get_server_stats",
+  title: "Get server statistics",
+  description: "Show how this MCP server has been used since it started: uptime, calls, errors and average and maximum duration per tool, plus cache statistics.",
+  access: "read",
+  input: {},
+  handler: async () => ({ ...metrics.snapshot(), cache: cache.stats() })
+});
+
+// src/tools/system/list-toolsets.ts
+var listToolsetsTool = ({ toolsets }) => defineTool({
+  name: "list_toolsets",
+  title: "List toolsets",
+  description: "List the groups of Discord tools: which are enabled, how many tools each holds and what it is for. Only some are enabled at first to keep the tool list short; use enable_toolsets for the ones you need.",
+  access: "read",
+  input: {},
+  handler: async () => ({ toolsets: toolsets.list(), presets: toolsets.presets })
+});
+
+// src/tools/system/index.ts
+var systemTools = (context) => [
+  getCacheStatsTool(context),
+  getServerStatsTool(context),
+  clearCacheTool(context)
+];
+var dynamicToolsetTools = (context) => [listToolsetsTool(context), enableToolsetsTool(context)];
+
 // src/tools/advanced/add-guild-member.ts
 var import_discord6 = __toESM(require_src(), 1);
 
@@ -119712,46 +119784,6 @@ var roleTools = (context) => [
   reorderRolesTool(context)
 ];
 
-// src/tools/system/clear-cache.ts
-var clearCacheTool = ({ cache }) => defineTool({
-  name: "clear_cache",
-  title: "Clear cache",
-  description: "Drop every cached result so the next reads fetch fresh data from Discord. Changes nothing on Discord.",
-  access: "read",
-  input: {},
-  handler: async () => {
-    cache.clear();
-    return "Cache cleared.";
-  }
-});
-
-// src/tools/system/get-cache-stats.ts
-var getCacheStatsTool = ({ cache }) => defineTool({
-  name: "get_cache_stats",
-  title: "Get cache statistics",
-  description: "Show how the result cache is doing: entries, hits, misses, hit rate and how many times it was cleared. Reads are cached for a short time and cleared automatically after writes and when Discord reports a change.",
-  access: "read",
-  input: {},
-  handler: async () => cache.stats()
-});
-
-// src/tools/system/get-server-stats.ts
-var getServerStatsTool = ({ cache, metrics }) => defineTool({
-  name: "get_server_stats",
-  title: "Get server statistics",
-  description: "Show how this MCP server has been used since it started: uptime, calls, errors and average and maximum duration per tool, plus cache statistics.",
-  access: "read",
-  input: {},
-  handler: async () => ({ ...metrics.snapshot(), cache: cache.stats() })
-});
-
-// src/tools/system/index.ts
-var systemTools = (context) => [
-  getCacheStatsTool(context),
-  getServerStatsTool(context),
-  clearCacheTool(context)
-];
-
 // src/tools/threads/add-thread-member.ts
 var addThreadMemberTool = ({ resolve }) => defineTool({
   name: "add_thread_member",
@@ -120346,7 +120378,7 @@ var webhookTools = (context) => [
   deleteWebhookMessageTool(context)
 ];
 
-// src/server.ts
+// src/toolsets.ts
 var TOOLSETS = {
   guilds: guildTools,
   channels: channelTools,
@@ -120411,19 +120443,77 @@ function selectToolsets(requested) {
   }
   return [...selected];
 }
-function createServer(context) {
+var TOOLSET_SUMMARIES = {
+  guilds: "Server info, settings, templates, widget, bans-independent guild management",
+  channels: "Create, edit, order, delete channels and categories; permission overwrites; forums",
+  messages: "Read, search, send, edit, delete, pin, react, polls, purge",
+  threads: "Create and manage threads and forum posts",
+  members: "Look up, edit, kick, ban, time out members; role members",
+  roles: "Create, edit, order and assign roles",
+  invites: "Create, list and delete invites",
+  emojis: "Custom emojis and stickers",
+  webhooks: "Create webhooks and post through them",
+  events: "Scheduled events",
+  automod: "AutoMod rules",
+  voice: "Voice states, moving members, stage instances",
+  users: "Users, the bot profile and presence, DMs",
+  applications: "Slash commands, application emojis, entitlements",
+  platform: "Onboarding, welcome screen, soundboard, lobbies, widget settings",
+  extended: "Less common endpoints: stickers, integrations, templates, role connections",
+  lookups: "Single-object reads by id",
+  advanced: "Combined edits, invite target users, platform webhooks",
+  builder: "Community mode, server guide, bulk events and emojis, export/import layout, health facts",
+  system: "Cache and server statistics",
+  raw: "Call any Discord REST endpoint directly"
+};
+
+// src/server.ts
+function createServer(base) {
   const server = new McpServer({ name: "discord-mcp", version: "1.1.0" });
-  const { config: config2 } = context;
-  const tools = selectToolsets(config2.toolsets).filter((name) => !(config2.allowedGuilds && TOOLSETS_BLOCKED_BY_ALLOWLIST.has(name))).flatMap((name) => TOOLSETS[name](context)).filter((tool) => !config2.readOnly || tool.access === "read").filter((tool) => !(config2.allowedGuilds && TOOLS_BLOCKED_BY_ALLOWLIST.has(tool.name)));
+  const { config: config2 } = base;
   const runtime = {
-    cache: context.cache,
+    cache: base.cache,
     maxOutputChars: config2.maxOutputChars,
     requireConfirm: config2.requireConfirm,
-    logger: context.logger,
-    metrics: context.metrics
+    logger: base.logger,
+    metrics: base.metrics
   };
-  for (const tool of tools) tool.register(server, runtime);
-  return { server, toolNames: tools.map((tool) => tool.name) };
+  const toolNames = [];
+  const active = /* @__PURE__ */ new Set();
+  const toolsOf = (name) => TOOLSETS[name](context).filter((tool) => !config2.readOnly || tool.access === "read").filter((tool) => !(config2.allowedGuilds && TOOLS_BLOCKED_BY_ALLOWLIST.has(tool.name)));
+  const allowed = (name) => !(config2.allowedGuilds && TOOLSETS_BLOCKED_BY_ALLOWLIST.has(name));
+  const load = (name) => {
+    const tools = toolsOf(name);
+    for (const tool of tools) tool.register(server, runtime);
+    active.add(name);
+    toolNames.push(...tools.map((tool) => tool.name));
+    return tools.map((tool) => tool.name);
+  };
+  const toolsets = {
+    list: () => TOOLSET_NAMES.filter(allowed).map((name) => ({
+      name,
+      enabled: active.has(name),
+      tools: toolsOf(name).length,
+      summary: TOOLSET_SUMMARIES[name]
+    })),
+    presets: Object.fromEntries(Object.entries(PRESETS).map(([name, members2]) => [name, [...members2]])),
+    enable: (requested) => {
+      const wanted = selectToolsets(requested).filter(allowed);
+      const already = wanted.filter((name) => active.has(name));
+      const added = wanted.filter((name) => !active.has(name)).flatMap(load);
+      return { already_enabled: already, added_tools: added };
+    }
+  };
+  const context = { ...base, toolsets };
+  const initial = config2.dynamicToolsets ? selectToolsets(config2.toolsets ?? ["core"]) : selectToolsets(config2.toolsets);
+  for (const name of initial.filter(allowed)) load(name);
+  if (config2.dynamicToolsets) {
+    for (const tool of dynamicToolsetTools(context)) {
+      tool.register(server, runtime);
+      toolNames.push(tool.name);
+    }
+  }
+  return { server, toolNames };
 }
 
 // src/index.ts

@@ -56,6 +56,22 @@ for (const name of TOOLSET_NAMES) {
   }
   lines.push("");
 }
+const sizes = [];
+for (const name of TOOLSET_NAMES) {
+  const tools = await describeToolset(name);
+  const chars = JSON.stringify(tools).length;
+  sizes.push(`| \`${name}\` | ${tools.length} | ~${Math.round(chars / 4 / 100) * 100} |`);
+}
+lines.push(
+  "## Size of each toolset",
+  "",
+  "Tool definitions are sent to the model on every conversation. Approximate cost of each toolset (about 4 characters per token); pick `DISCORD_TOOLSETS` or `DISCORD_DYNAMIC_TOOLSETS` accordingly.",
+  "",
+  "| Toolset | Tools | Approx. tokens |",
+  "| --- | --- | --- |",
+  ...sizes,
+  "",
+);
 lines.splice(4, 0, `${total} tools. Arguments marked * are required.`, "");
 
 mkdirSync("docs", { recursive: true });
