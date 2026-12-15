@@ -1,0 +1,33 @@
+import type { Guild } from "discord.js";
+import { ToolError } from "../../../tooling.js";
+import { type Created, createChannels, createRoles } from "./create.js";
+import { planLayout } from "./plan.js";
+import { rollBack } from "./rollback.js";
+import type { ApplyOptions, ApplyResult, Layout } from "./schema.js";
+
+/** Validates a layout against the guild, then creates it. Nothing is created if validation fails. */
+export async function applyLayout(guild: Guild, layout: Layout, options: ApplyOptions): Promise<ApplyResult> {
+  const plan = planLayout(guild, layout, options);
+  const summary: ApplyResult = {
+    dry_run: options.dryRun,
+    roles_to_create: plan.newRoles.map((role) => role.name),
+    roles_reused: plan.reusedRoles,
+    categories: plan.categories.filter((category) => category.name).length,
+    channels: plan.categories.reduce((sum, category) => sum + category.channels.length, 0),
+    downgraded: plan.downgraded,
+  };
+  if (options.dryRun) return summary;
+
+  const created: Created = { roles: [], channels: [] };
+  try {
+    const roleIds = await createRoles(guild, plan.newRoles, plan.existingRoles, created, options.reason);
+    await createChannels(guild, plan.categories, roleIds, created, options.reason);
+  } catch (error) {
+    if (!options.rollback) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new ToolError(`Creation failed midway: ${message}. Nothing was rolled back.`);
+    }
+    return rollBack(guild, created, error, options.reason);
+  }
+  return summary;
+}

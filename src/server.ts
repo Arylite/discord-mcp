@@ -1,26 +1,27 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ToolContext, ToolFactory } from "./context.js";
 import type { ToolRuntime } from "./tooling.js";
-import { advancedTools } from "./tools/advanced.js";
-import { applicationTools } from "./tools/applications.js";
-import { autoModTools } from "./tools/automod.js";
-import { channelTools } from "./tools/channels.js";
-import { emojiTools } from "./tools/emojis.js";
-import { eventTools } from "./tools/events.js";
-import { extendedTools } from "./tools/extended.js";
-import { guildTools } from "./tools/guilds.js";
-import { inviteTools } from "./tools/invites.js";
-import { lookupTools } from "./tools/lookups.js";
-import { memberTools } from "./tools/members.js";
-import { messageTools } from "./tools/messages.js";
-import { platformTools } from "./tools/platform.js";
-import { rawTools } from "./tools/raw.js";
-import { roleTools } from "./tools/roles.js";
-import { systemTools } from "./tools/system.js";
-import { threadTools } from "./tools/threads.js";
-import { userTools } from "./tools/users.js";
-import { voiceTools } from "./tools/voice.js";
-import { webhookTools } from "./tools/webhooks.js";
+import { advancedTools } from "./tools/advanced/index.js";
+import { applicationTools } from "./tools/applications/index.js";
+import { autoModTools } from "./tools/automod/index.js";
+import { builderTools } from "./tools/builder/index.js";
+import { channelTools } from "./tools/channels/index.js";
+import { emojiTools } from "./tools/emojis/index.js";
+import { eventTools } from "./tools/events/index.js";
+import { extendedTools } from "./tools/extended/index.js";
+import { guildTools } from "./tools/guilds/index.js";
+import { inviteTools } from "./tools/invites/index.js";
+import { lookupTools } from "./tools/lookups/index.js";
+import { memberTools } from "./tools/members/index.js";
+import { messageTools } from "./tools/messages/index.js";
+import { platformTools } from "./tools/platform/index.js";
+import { rawTools } from "./tools/raw/index.js";
+import { roleTools } from "./tools/roles/index.js";
+import { systemTools } from "./tools/system/index.js";
+import { threadTools } from "./tools/threads/index.js";
+import { userTools } from "./tools/users/index.js";
+import { voiceTools } from "./tools/voice/index.js";
+import { webhookTools } from "./tools/webhooks/index.js";
 
 /**
  * Add a new tool module here and it is exposed automatically.
@@ -45,6 +46,7 @@ const TOOLSETS = {
   extended: extendedTools,
   lookups: lookupTools,
   advanced: advancedTools,
+  builder: builderTools,
   system: systemTools,
   raw: rawTools,
 } as const satisfies Record<string, ToolFactory>;
@@ -68,6 +70,7 @@ const PRESETS = {
     "emojis",
     "events",
     "webhooks",
+    "builder",
     "system",
   ],
 } as const satisfies Record<string, readonly ToolsetName[]>;
@@ -103,7 +106,7 @@ function selectToolsets(requested: readonly string[] | undefined): ToolsetName[]
 }
 
 export function createServer(context: ToolContext): { server: McpServer; toolNames: string[] } {
-  const server = new McpServer({ name: "discord-mcp", version: "1.0.0" });
+  const server = new McpServer({ name: "discord-mcp", version: "1.1.0" });
 
   const { config } = context;
   const tools = selectToolsets(config.toolsets)

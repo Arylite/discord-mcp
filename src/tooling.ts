@@ -156,7 +156,7 @@ async function runTool<Shape extends z.ZodRawShape>(
     return { content };
   } catch (error) {
     failed = true;
-    return { isError: true, content: [{ type: "text", text: describeError(error) }] };
+    return { isError: true, content: [{ type: "text", text: describeError(error, spec.access) }] };
   } finally {
     const duration = performance.now() - started;
     runtime.metrics.record(spec.name, duration, failed);
@@ -164,18 +164,61 @@ async function runTool<Shape extends z.ZodRawShape>(
   }
 }
 
-function describeError(error: unknown): string {
+export function describeError(error: unknown, access: Access): string {
   if (error instanceof ToolError) return error.message;
   if (error instanceof DiscordAPIError) {
-    const hint = discordErrorHint(error.code);
-    return `Discord API error ${error.code}: ${error.message}${hint ? ` (${hint})` : ""}`;
+    const hint = discordErrorHint(error);
+    const details = flattenDiscordErrors(error.rawError);
+    const rejected = typeof error.status === "number" && error.status >= 400 && error.status < 500;
+    return [
+      `Discord API error ${error.code} (HTTP ${error.status}) on ${error.method} ${error.url.replace(/^https?:\/\/[^/]+\/api\/v\d+/, "")}: ${error.message}`,
+      details.length > 0 ? `Details: ${details.join("; ")}` : undefined,
+      hint ? `Hint: ${hint}` : undefined,
+      access === "read"
+        ? undefined
+        : rejected
+          ? "Discord rejected the request: nothing was changed."
+          : "The outcome is unknown: read the current state before retrying.",
+    ]
+      .filter(Boolean)
+      .join("\n");
   }
-  if (error instanceof Error) return error.message;
-  return String(error);
+  const message = error instanceof Error ? error.message.trim() : String(error).trim();
+  const text = message || `${error instanceof Error ? error.name : "Error"} with no message`;
+  return access === "read"
+    ? text
+    : `${text}\nThe action may or may not have been applied: read the current state before retrying.`;
 }
 
-function discordErrorHint(code: string | number): string | undefined {
-  switch (code) {
+/** Turns Discord's nested validation errors into "path: message" lines. */
+function flattenDiscordErrors(raw: unknown, path = ""): string[] {
+  if (!raw || typeof raw !== "object") return [];
+  const record = raw as Record<string, unknown>;
+  const lines: string[] = [];
+  if (Array.isArray(record._errors)) {
+    for (const entry of record._errors as { message?: string }[]) {
+      if (entry.message) lines.push(`${path || "request"}: ${entry.message}`);
+    }
+  }
+  const nested =
+    record.errors && typeof record.errors === "object" ? (record.errors as Record<string, unknown>) : record;
+  for (const [key, value] of Object.entries(nested)) {
+    if (key === "_errors" || key === "message" || key === "code" || key === "errors") continue;
+    lines.push(...flattenDiscordErrors(value, path ? `${path}.${key}` : key));
+  }
+  return lines;
+}
+
+function discordErrorHint(error: DiscordAPIError): string | undefined {
+  const text = JSON.stringify(error.rawError ?? "");
+  if (
+    error.code === RESTJSONErrorCodes.InvalidFormBodyOrContentType &&
+    /"type"/.test(text) &&
+    /Value must be one of/.test(text)
+  ) {
+    return "this channel type is not available here: announcement, forum and stage channels need the Community feature (enable_community_mode).";
+  }
+  switch (error.code) {
     case RESTJSONErrorCodes.MissingPermissions:
       return "the bot lacks the required permission, or its highest role is below the target";
     case RESTJSONErrorCodes.MissingAccess:
@@ -185,6 +228,8 @@ function discordErrorHint(code: string | number): string | undefined {
     case RESTJSONErrorCodes.UnknownMember:
     case RESTJSONErrorCodes.UnknownRole:
       return "check the id, it may be wrong or the object may have been deleted";
+    case RESTJSONErrorCodes.InvalidFormBodyOrContentType:
+      return "one of the values is not accepted: see the details above";
     default:
       return undefined;
   }

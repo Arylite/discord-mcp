@@ -12,7 +12,8 @@ Node 20 or newer. There is no need for a Discord bot to run the checks: the test
 ## Conventions
 
 - TypeScript in strict mode, ES modules, no `any`. Formatting and linting are handled by Biome (`npm run lint:fix`).
-- One module per toolset in `src/tools/`. Tools are declared with `defineTool` and carry an honest `access` level: `read`, `write` or `destructive`.
+- One folder per toolset in `src/tools/`, one file per tool, shared helpers in a `shared.ts` next to them. Keep files short; split a long handler into named helpers. `src/` itself only holds code every tool uses.
+- One module per toolset in `src/tools/` (a folder). Tools are declared with `defineTool` and carry an honest `access` level: `read`, `write` or `destructive`.
 - Tool names are `snake_case` verbs (`get_`, `list_`, `create_`, `edit_`, `delete_`). Descriptions say what the tool does and any limit or side effect the model should know.
 - Do not use `z.record` (it emits `propertyNames`, which some clients reject): use `freeObject`.
 - Tools return plain data; caching, formatting and error mapping are done by `defineTool`. Volatile reads belong in `CACHE_POLICY`; writes that cannot change a cached read belong in `WRITES_KEEPING_CACHE`.

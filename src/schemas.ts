@@ -8,6 +8,21 @@ export const guildIdField = snowflake
   .optional()
   .describe("Guild (server) id. Optional if the bot is in a single guild or DISCORD_GUILD_ID is set.");
 
+/** A channel id, or the exact name of a channel when it is unambiguous. */
+export const channelRef = z.string().min(1).max(100).describe("Channel id, or exact channel name when unambiguous.");
+
+/** A role id, or the exact name of a role when it is unambiguous. */
+export const roleRef = z
+  .string()
+  .min(1)
+  .max(100)
+  .describe('Role id, or exact role name when unambiguous ("@everyone" works).');
+
+export const verboseField = z
+  .boolean()
+  .default(false)
+  .describe("Return every field instead of the short summary (id, name, color, position).");
+
 export const reasonField = z.string().max(512).optional().describe("Reason recorded in the guild audit log.");
 
 const permissionNames = Object.keys(PermissionFlagsBits) as [PermissionsString, ...PermissionsString[]];

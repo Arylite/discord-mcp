@@ -135,7 +135,7 @@ compares every HTTP operation documented in `discord-api-types` (the official ro
 
 ## The skill
 
-Two skills ship with the plugin. `discord-moderation` is a short incident playbook (raids, spam, removing a member, cleanup). `skills/discord-server-admin` teaches the model how to inspect first, plan and confirm, apply in dependency order, verify, and respond to incidents. It includes server blueprints, permission recipes, an AutoMod and raid-response playbook, a tool cookbook and a limits and errors reference, all based on Discord's developer documentation. Both are loaded automatically by the plugin; for other setups copy the folders to `.claude/skills/`.
+Two skills ship with the plugin. `discord-moderation` is a short incident playbook (raids, spam, removing a member, cleanup). `skills/discord-server-admin` teaches the model how to inspect first, plan and confirm, apply in dependency order, verify, and respond to incidents. It includes permission recipes, an AutoMod and raid-response playbook, a tool cookbook and a limits and errors reference, all based on Discord's developer documentation. Both are loaded automatically by the plugin; for other setups copy the folders to `.claude/skills/`.
 
 ## Development
 
@@ -169,7 +169,8 @@ src/
   schemas.ts        shared zod schemas
   serializers.ts    discord.js objects to compact snake_case JSON
   media.ts          guarded download of images and sounds
-  tools/            one module per toolset
+  tools/            one folder per toolset, one file per tool, plus a shared.ts for helpers used by several of them
+                    (forum settings, layouts, onboarding and the like live next to the tools that use them)
 scripts/            bundle, setup, coverage
 skills/             the discord-server-admin skill
 docs/               generated tool reference
@@ -178,7 +179,7 @@ test/               node:test suite
 
 ### Adding a tool
 
-Add a `defineTool` entry to a module in `src/tools/`, or create a module exporting a `ToolFactory` and register it in `TOOLSETS` in `src/server.ts`:
+Add a file in the toolset folder under `src/tools/` that exports a `defineTool(...)` factory and list it in that folder's `index.ts`, or create a new folder exporting a `ToolFactory` and register it in `TOOLSETS` in `src/server.ts`. The root of `src/` only holds code shared by every tool (cache, config, resolvers, serializers, schemas):
 
 ```ts
 defineTool({

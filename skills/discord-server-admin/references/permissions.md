@@ -47,13 +47,13 @@ Permission names accepted by the tools are discord.js names, e.g. `ViewChannel`,
 
 ## Recipes
 
-All use `set_channel_permissions` (`allow` / `deny` arrays). The `@everyone` role id equals the guild id.
+All use `set_channel_permissions` (`allow` / `deny` arrays; roles by name or id, `@everyone` by name). Send every channel and overwrite of a task in one call.
 
 | Goal | Overwrites |
 | --- | --- |
 | Read-only channel (rules, announcements) | `@everyone`: deny `SendMessages`, `AddReactions` (optional), `CreatePublicThreads`, `SendMessagesInThreads`. Staff role: allow `SendMessages` |
 | Quick lock during an incident | `lock_channel` (denies `SendMessages`, `AddReactions`, `SendMessagesInThreads` for `@everyone`); `unlock_channel` resets them to inherited |
-| Private staff category | On the category: `@everyone` deny `ViewChannel`; Moderator and Admin allow `ViewChannel`. Child channels synced with the category inherit it, so check each with `list_channel_permissions` |
+| Private staff category | On the category: `@everyone` deny `ViewChannel`; Moderator and Admin allow `ViewChannel`. The tool updates the synced channels of the category too (`apply_to_children`); channels with their own overwrites are reported and untouched, so read that list |
 | Members-only area | `@everyone` deny `ViewChannel`; `Member` allow `ViewChannel` (and `ReadMessageHistory`) |
 | Post-only-by-bots channel (CI alerts) | `@everyone` deny `SendMessages`; post with `execute_webhook` or the bot (give the bot's role an explicit allow if its role does not already have `SendMessages` there) |
 | Voice channel for a role | `@everyone` deny `Connect`; role allow `Connect`, `Speak` |

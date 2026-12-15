@@ -20399,13 +20399,13 @@ var require_autoModeration = __commonJS({
       AutoModerationRuleEventType3[AutoModerationRuleEventType3["MessageSend"] = 1] = "MessageSend";
       AutoModerationRuleEventType3[AutoModerationRuleEventType3["MemberUpdate"] = 2] = "MemberUpdate";
     })(AutoModerationRuleEventType2 || (exports2.AutoModerationRuleEventType = AutoModerationRuleEventType2 = {}));
-    var AutoModerationActionType2;
-    (function(AutoModerationActionType3) {
-      AutoModerationActionType3[AutoModerationActionType3["BlockMessage"] = 1] = "BlockMessage";
-      AutoModerationActionType3[AutoModerationActionType3["SendAlertMessage"] = 2] = "SendAlertMessage";
-      AutoModerationActionType3[AutoModerationActionType3["Timeout"] = 3] = "Timeout";
-      AutoModerationActionType3[AutoModerationActionType3["BlockMemberInteraction"] = 4] = "BlockMemberInteraction";
-    })(AutoModerationActionType2 || (exports2.AutoModerationActionType = AutoModerationActionType2 = {}));
+    var AutoModerationActionType3;
+    (function(AutoModerationActionType4) {
+      AutoModerationActionType4[AutoModerationActionType4["BlockMessage"] = 1] = "BlockMessage";
+      AutoModerationActionType4[AutoModerationActionType4["SendAlertMessage"] = 2] = "SendAlertMessage";
+      AutoModerationActionType4[AutoModerationActionType4["Timeout"] = 3] = "Timeout";
+      AutoModerationActionType4[AutoModerationActionType4["BlockMemberInteraction"] = 4] = "BlockMemberInteraction";
+    })(AutoModerationActionType3 || (exports2.AutoModerationActionType = AutoModerationActionType3 = {}));
   }
 });
 
@@ -20415,42 +20415,42 @@ var require_channel = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ChannelFlags = exports2.ThreadMemberFlags = exports2.ThreadAutoArchiveDuration = exports2.OverwriteType = exports2.VideoQualityMode = exports2.ChannelType = exports2.ForumLayoutType = exports2.SortOrderType = void 0;
-    var SortOrderType;
-    (function(SortOrderType2) {
-      SortOrderType2[SortOrderType2["LatestActivity"] = 0] = "LatestActivity";
-      SortOrderType2[SortOrderType2["CreationDate"] = 1] = "CreationDate";
-    })(SortOrderType || (exports2.SortOrderType = SortOrderType = {}));
-    var ForumLayoutType;
-    (function(ForumLayoutType2) {
-      ForumLayoutType2[ForumLayoutType2["NotSet"] = 0] = "NotSet";
-      ForumLayoutType2[ForumLayoutType2["ListView"] = 1] = "ListView";
-      ForumLayoutType2[ForumLayoutType2["GalleryView"] = 2] = "GalleryView";
-    })(ForumLayoutType || (exports2.ForumLayoutType = ForumLayoutType = {}));
-    var ChannelType5;
-    (function(ChannelType6) {
-      ChannelType6[ChannelType6["GuildText"] = 0] = "GuildText";
-      ChannelType6[ChannelType6["DM"] = 1] = "DM";
-      ChannelType6[ChannelType6["GuildVoice"] = 2] = "GuildVoice";
-      ChannelType6[ChannelType6["GroupDM"] = 3] = "GroupDM";
-      ChannelType6[ChannelType6["GuildCategory"] = 4] = "GuildCategory";
-      ChannelType6[ChannelType6["GuildAnnouncement"] = 5] = "GuildAnnouncement";
-      ChannelType6[ChannelType6["AnnouncementThread"] = 10] = "AnnouncementThread";
-      ChannelType6[ChannelType6["PublicThread"] = 11] = "PublicThread";
-      ChannelType6[ChannelType6["PrivateThread"] = 12] = "PrivateThread";
-      ChannelType6[ChannelType6["GuildStageVoice"] = 13] = "GuildStageVoice";
-      ChannelType6[ChannelType6["GuildDirectory"] = 14] = "GuildDirectory";
-      ChannelType6[ChannelType6["GuildForum"] = 15] = "GuildForum";
-      ChannelType6[ChannelType6["GuildMedia"] = 16] = "GuildMedia";
-      ChannelType6[ChannelType6["GuildNews"] = 5] = "GuildNews";
-      ChannelType6[ChannelType6["GuildNewsThread"] = 10] = "GuildNewsThread";
-      ChannelType6[ChannelType6["GuildPublicThread"] = 11] = "GuildPublicThread";
-      ChannelType6[ChannelType6["GuildPrivateThread"] = 12] = "GuildPrivateThread";
-    })(ChannelType5 || (exports2.ChannelType = ChannelType5 = {}));
-    var VideoQualityMode;
-    (function(VideoQualityMode2) {
-      VideoQualityMode2[VideoQualityMode2["Auto"] = 1] = "Auto";
-      VideoQualityMode2[VideoQualityMode2["Full"] = 2] = "Full";
-    })(VideoQualityMode || (exports2.VideoQualityMode = VideoQualityMode = {}));
+    var SortOrderType2;
+    (function(SortOrderType3) {
+      SortOrderType3[SortOrderType3["LatestActivity"] = 0] = "LatestActivity";
+      SortOrderType3[SortOrderType3["CreationDate"] = 1] = "CreationDate";
+    })(SortOrderType2 || (exports2.SortOrderType = SortOrderType2 = {}));
+    var ForumLayoutType2;
+    (function(ForumLayoutType3) {
+      ForumLayoutType3[ForumLayoutType3["NotSet"] = 0] = "NotSet";
+      ForumLayoutType3[ForumLayoutType3["ListView"] = 1] = "ListView";
+      ForumLayoutType3[ForumLayoutType3["GalleryView"] = 2] = "GalleryView";
+    })(ForumLayoutType2 || (exports2.ForumLayoutType = ForumLayoutType2 = {}));
+    var ChannelType21;
+    (function(ChannelType22) {
+      ChannelType22[ChannelType22["GuildText"] = 0] = "GuildText";
+      ChannelType22[ChannelType22["DM"] = 1] = "DM";
+      ChannelType22[ChannelType22["GuildVoice"] = 2] = "GuildVoice";
+      ChannelType22[ChannelType22["GroupDM"] = 3] = "GroupDM";
+      ChannelType22[ChannelType22["GuildCategory"] = 4] = "GuildCategory";
+      ChannelType22[ChannelType22["GuildAnnouncement"] = 5] = "GuildAnnouncement";
+      ChannelType22[ChannelType22["AnnouncementThread"] = 10] = "AnnouncementThread";
+      ChannelType22[ChannelType22["PublicThread"] = 11] = "PublicThread";
+      ChannelType22[ChannelType22["PrivateThread"] = 12] = "PrivateThread";
+      ChannelType22[ChannelType22["GuildStageVoice"] = 13] = "GuildStageVoice";
+      ChannelType22[ChannelType22["GuildDirectory"] = 14] = "GuildDirectory";
+      ChannelType22[ChannelType22["GuildForum"] = 15] = "GuildForum";
+      ChannelType22[ChannelType22["GuildMedia"] = 16] = "GuildMedia";
+      ChannelType22[ChannelType22["GuildNews"] = 5] = "GuildNews";
+      ChannelType22[ChannelType22["GuildNewsThread"] = 10] = "GuildNewsThread";
+      ChannelType22[ChannelType22["GuildPublicThread"] = 11] = "GuildPublicThread";
+      ChannelType22[ChannelType22["GuildPrivateThread"] = 12] = "GuildPrivateThread";
+    })(ChannelType21 || (exports2.ChannelType = ChannelType21 = {}));
+    var VideoQualityMode2;
+    (function(VideoQualityMode3) {
+      VideoQualityMode3[VideoQualityMode3["Auto"] = 1] = "Auto";
+      VideoQualityMode3[VideoQualityMode3["Full"] = 2] = "Full";
+    })(VideoQualityMode2 || (exports2.VideoQualityMode = VideoQualityMode2 = {}));
     var OverwriteType;
     (function(OverwriteType2) {
       OverwriteType2[OverwriteType2["Role"] = 0] = "Role";
@@ -20471,21 +20471,21 @@ var require_channel = __commonJS({
       ThreadMemberFlags2[ThreadMemberFlags2["OnlyMentions"] = 4] = "OnlyMentions";
       ThreadMemberFlags2[ThreadMemberFlags2["NoMessages"] = 8] = "NoMessages";
     })(ThreadMemberFlags || (exports2.ThreadMemberFlags = ThreadMemberFlags = {}));
-    var ChannelFlags;
-    (function(ChannelFlags2) {
-      ChannelFlags2[ChannelFlags2["None"] = 0] = "None";
-      ChannelFlags2[ChannelFlags2["GuildFeedRemoved"] = 1] = "GuildFeedRemoved";
-      ChannelFlags2[ChannelFlags2["Pinned"] = 2] = "Pinned";
-      ChannelFlags2[ChannelFlags2["ActiveChannelsRemoved"] = 4] = "ActiveChannelsRemoved";
-      ChannelFlags2[ChannelFlags2["RequireTag"] = 16] = "RequireTag";
-      ChannelFlags2[ChannelFlags2["IsSpam"] = 32] = "IsSpam";
-      ChannelFlags2[ChannelFlags2["IsGuildResourceChannel"] = 128] = "IsGuildResourceChannel";
-      ChannelFlags2[ChannelFlags2["ClydeAI"] = 256] = "ClydeAI";
-      ChannelFlags2[ChannelFlags2["IsScheduledForDeletion"] = 512] = "IsScheduledForDeletion";
-      ChannelFlags2[ChannelFlags2["HideMediaDownloadOptions"] = 32768] = "HideMediaDownloadOptions";
-      ChannelFlags2[ChannelFlags2["ChannelObfuscated"] = 131072] = "ChannelObfuscated";
-      ChannelFlags2[ChannelFlags2["IsSpoilerChannel"] = 2097152] = "IsSpoilerChannel";
-    })(ChannelFlags || (exports2.ChannelFlags = ChannelFlags = {}));
+    var ChannelFlags2;
+    (function(ChannelFlags3) {
+      ChannelFlags3[ChannelFlags3["None"] = 0] = "None";
+      ChannelFlags3[ChannelFlags3["GuildFeedRemoved"] = 1] = "GuildFeedRemoved";
+      ChannelFlags3[ChannelFlags3["Pinned"] = 2] = "Pinned";
+      ChannelFlags3[ChannelFlags3["ActiveChannelsRemoved"] = 4] = "ActiveChannelsRemoved";
+      ChannelFlags3[ChannelFlags3["RequireTag"] = 16] = "RequireTag";
+      ChannelFlags3[ChannelFlags3["IsSpam"] = 32] = "IsSpam";
+      ChannelFlags3[ChannelFlags3["IsGuildResourceChannel"] = 128] = "IsGuildResourceChannel";
+      ChannelFlags3[ChannelFlags3["ClydeAI"] = 256] = "ClydeAI";
+      ChannelFlags3[ChannelFlags3["IsScheduledForDeletion"] = 512] = "IsScheduledForDeletion";
+      ChannelFlags3[ChannelFlags3["HideMediaDownloadOptions"] = 32768] = "HideMediaDownloadOptions";
+      ChannelFlags3[ChannelFlags3["ChannelObfuscated"] = 131072] = "ChannelObfuscated";
+      ChannelFlags3[ChannelFlags3["IsSpoilerChannel"] = 2097152] = "IsSpoilerChannel";
+    })(ChannelFlags2 || (exports2.ChannelFlags = ChannelFlags2 = {}));
   }
 });
 
@@ -20551,17 +20551,17 @@ var require_guild = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.GuildOnboardingPromptType = exports2.GuildOnboardingMode = exports2.MembershipScreeningFieldType = exports2.GuildWidgetStyle = exports2.IntegrationExpireBehavior = exports2.GuildMemberFlags = exports2.GuildFeature = exports2.GuildSystemChannelFlags = exports2.GuildHubType = exports2.GuildPremiumTier = exports2.GuildVerificationLevel = exports2.GuildNSFWLevel = exports2.GuildMFALevel = exports2.GuildExplicitContentFilter = exports2.GuildDefaultMessageNotifications = void 0;
-    var GuildDefaultMessageNotifications2;
-    (function(GuildDefaultMessageNotifications3) {
-      GuildDefaultMessageNotifications3[GuildDefaultMessageNotifications3["AllMessages"] = 0] = "AllMessages";
-      GuildDefaultMessageNotifications3[GuildDefaultMessageNotifications3["OnlyMentions"] = 1] = "OnlyMentions";
-    })(GuildDefaultMessageNotifications2 || (exports2.GuildDefaultMessageNotifications = GuildDefaultMessageNotifications2 = {}));
-    var GuildExplicitContentFilter2;
-    (function(GuildExplicitContentFilter3) {
-      GuildExplicitContentFilter3[GuildExplicitContentFilter3["Disabled"] = 0] = "Disabled";
-      GuildExplicitContentFilter3[GuildExplicitContentFilter3["MembersWithoutRoles"] = 1] = "MembersWithoutRoles";
-      GuildExplicitContentFilter3[GuildExplicitContentFilter3["AllMembers"] = 2] = "AllMembers";
-    })(GuildExplicitContentFilter2 || (exports2.GuildExplicitContentFilter = GuildExplicitContentFilter2 = {}));
+    var GuildDefaultMessageNotifications3;
+    (function(GuildDefaultMessageNotifications4) {
+      GuildDefaultMessageNotifications4[GuildDefaultMessageNotifications4["AllMessages"] = 0] = "AllMessages";
+      GuildDefaultMessageNotifications4[GuildDefaultMessageNotifications4["OnlyMentions"] = 1] = "OnlyMentions";
+    })(GuildDefaultMessageNotifications3 || (exports2.GuildDefaultMessageNotifications = GuildDefaultMessageNotifications3 = {}));
+    var GuildExplicitContentFilter4;
+    (function(GuildExplicitContentFilter5) {
+      GuildExplicitContentFilter5[GuildExplicitContentFilter5["Disabled"] = 0] = "Disabled";
+      GuildExplicitContentFilter5[GuildExplicitContentFilter5["MembersWithoutRoles"] = 1] = "MembersWithoutRoles";
+      GuildExplicitContentFilter5[GuildExplicitContentFilter5["AllMembers"] = 2] = "AllMembers";
+    })(GuildExplicitContentFilter4 || (exports2.GuildExplicitContentFilter = GuildExplicitContentFilter4 = {}));
     var GuildMFALevel;
     (function(GuildMFALevel2) {
       GuildMFALevel2[GuildMFALevel2["None"] = 0] = "None";
@@ -20574,14 +20574,14 @@ var require_guild = __commonJS({
       GuildNSFWLevel2[GuildNSFWLevel2["Safe"] = 2] = "Safe";
       GuildNSFWLevel2[GuildNSFWLevel2["AgeRestricted"] = 3] = "AgeRestricted";
     })(GuildNSFWLevel || (exports2.GuildNSFWLevel = GuildNSFWLevel = {}));
-    var GuildVerificationLevel2;
-    (function(GuildVerificationLevel3) {
-      GuildVerificationLevel3[GuildVerificationLevel3["None"] = 0] = "None";
-      GuildVerificationLevel3[GuildVerificationLevel3["Low"] = 1] = "Low";
-      GuildVerificationLevel3[GuildVerificationLevel3["Medium"] = 2] = "Medium";
-      GuildVerificationLevel3[GuildVerificationLevel3["High"] = 3] = "High";
-      GuildVerificationLevel3[GuildVerificationLevel3["VeryHigh"] = 4] = "VeryHigh";
-    })(GuildVerificationLevel2 || (exports2.GuildVerificationLevel = GuildVerificationLevel2 = {}));
+    var GuildVerificationLevel5;
+    (function(GuildVerificationLevel6) {
+      GuildVerificationLevel6[GuildVerificationLevel6["None"] = 0] = "None";
+      GuildVerificationLevel6[GuildVerificationLevel6["Low"] = 1] = "Low";
+      GuildVerificationLevel6[GuildVerificationLevel6["Medium"] = 2] = "Medium";
+      GuildVerificationLevel6[GuildVerificationLevel6["High"] = 3] = "High";
+      GuildVerificationLevel6[GuildVerificationLevel6["VeryHigh"] = 4] = "VeryHigh";
+    })(GuildVerificationLevel5 || (exports2.GuildVerificationLevel = GuildVerificationLevel5 = {}));
     var GuildPremiumTier;
     (function(GuildPremiumTier2) {
       GuildPremiumTier2[GuildPremiumTier2["None"] = 0] = "None";
@@ -20605,49 +20605,49 @@ var require_guild = __commonJS({
       GuildSystemChannelFlags2[GuildSystemChannelFlags2["SuppressRoleSubscriptionPurchaseNotifications"] = 16] = "SuppressRoleSubscriptionPurchaseNotifications";
       GuildSystemChannelFlags2[GuildSystemChannelFlags2["SuppressRoleSubscriptionPurchaseNotificationReplies"] = 32] = "SuppressRoleSubscriptionPurchaseNotificationReplies";
     })(GuildSystemChannelFlags || (exports2.GuildSystemChannelFlags = GuildSystemChannelFlags = {}));
-    var GuildFeature;
-    (function(GuildFeature2) {
-      GuildFeature2["AnimatedBanner"] = "ANIMATED_BANNER";
-      GuildFeature2["AnimatedIcon"] = "ANIMATED_ICON";
-      GuildFeature2["ApplicationCommandPermissionsV2"] = "APPLICATION_COMMAND_PERMISSIONS_V2";
-      GuildFeature2["AutoModeration"] = "AUTO_MODERATION";
-      GuildFeature2["Banner"] = "BANNER";
-      GuildFeature2["Community"] = "COMMUNITY";
-      GuildFeature2["CreatorMonetizableProvisional"] = "CREATOR_MONETIZABLE_PROVISIONAL";
-      GuildFeature2["CreatorStorePage"] = "CREATOR_STORE_PAGE";
-      GuildFeature2["DeveloperSupportServer"] = "DEVELOPER_SUPPORT_SERVER";
-      GuildFeature2["Discoverable"] = "DISCOVERABLE";
-      GuildFeature2["EnhancedRoleColors"] = "ENHANCED_ROLE_COLORS";
-      GuildFeature2["Featurable"] = "FEATURABLE";
-      GuildFeature2["GuestsEnabled"] = "GUESTS_ENABLED";
-      GuildFeature2["GuildTags"] = "GUILD_TAGS";
-      GuildFeature2["HasDirectoryEntry"] = "HAS_DIRECTORY_ENTRY";
-      GuildFeature2["Hub"] = "HUB";
-      GuildFeature2["InvitesDisabled"] = "INVITES_DISABLED";
-      GuildFeature2["InviteSplash"] = "INVITE_SPLASH";
-      GuildFeature2["LinkedToHub"] = "LINKED_TO_HUB";
-      GuildFeature2["MemberVerificationGateEnabled"] = "MEMBER_VERIFICATION_GATE_ENABLED";
-      GuildFeature2["MonetizationEnabled"] = "MONETIZATION_ENABLED";
-      GuildFeature2["MoreSoundboard"] = "MORE_SOUNDBOARD";
-      GuildFeature2["MoreStickers"] = "MORE_STICKERS";
-      GuildFeature2["News"] = "NEWS";
-      GuildFeature2["Partnered"] = "PARTNERED";
-      GuildFeature2["PinPermissionMigrationComplete"] = "PIN_PERMISSION_MIGRATION_COMPLETE";
-      GuildFeature2["PreviewEnabled"] = "PREVIEW_ENABLED";
-      GuildFeature2["PrivateThreads"] = "PRIVATE_THREADS";
-      GuildFeature2["PruneRequiresAdmin"] = "PRUNE_REQUIRES_ADMIN";
-      GuildFeature2["RaidAlertsDisabled"] = "RAID_ALERTS_DISABLED";
-      GuildFeature2["RelayEnabled"] = "RELAY_ENABLED";
-      GuildFeature2["RoleIcons"] = "ROLE_ICONS";
-      GuildFeature2["RoleSubscriptionsAvailableForPurchase"] = "ROLE_SUBSCRIPTIONS_AVAILABLE_FOR_PURCHASE";
-      GuildFeature2["RoleSubscriptionsEnabled"] = "ROLE_SUBSCRIPTIONS_ENABLED";
-      GuildFeature2["Soundboard"] = "SOUNDBOARD";
-      GuildFeature2["TicketedEventsEnabled"] = "TICKETED_EVENTS_ENABLED";
-      GuildFeature2["VanityURL"] = "VANITY_URL";
-      GuildFeature2["Verified"] = "VERIFIED";
-      GuildFeature2["VIPRegions"] = "VIP_REGIONS";
-      GuildFeature2["WelcomeScreenEnabled"] = "WELCOME_SCREEN_ENABLED";
-    })(GuildFeature || (exports2.GuildFeature = GuildFeature = {}));
+    var GuildFeature5;
+    (function(GuildFeature6) {
+      GuildFeature6["AnimatedBanner"] = "ANIMATED_BANNER";
+      GuildFeature6["AnimatedIcon"] = "ANIMATED_ICON";
+      GuildFeature6["ApplicationCommandPermissionsV2"] = "APPLICATION_COMMAND_PERMISSIONS_V2";
+      GuildFeature6["AutoModeration"] = "AUTO_MODERATION";
+      GuildFeature6["Banner"] = "BANNER";
+      GuildFeature6["Community"] = "COMMUNITY";
+      GuildFeature6["CreatorMonetizableProvisional"] = "CREATOR_MONETIZABLE_PROVISIONAL";
+      GuildFeature6["CreatorStorePage"] = "CREATOR_STORE_PAGE";
+      GuildFeature6["DeveloperSupportServer"] = "DEVELOPER_SUPPORT_SERVER";
+      GuildFeature6["Discoverable"] = "DISCOVERABLE";
+      GuildFeature6["EnhancedRoleColors"] = "ENHANCED_ROLE_COLORS";
+      GuildFeature6["Featurable"] = "FEATURABLE";
+      GuildFeature6["GuestsEnabled"] = "GUESTS_ENABLED";
+      GuildFeature6["GuildTags"] = "GUILD_TAGS";
+      GuildFeature6["HasDirectoryEntry"] = "HAS_DIRECTORY_ENTRY";
+      GuildFeature6["Hub"] = "HUB";
+      GuildFeature6["InvitesDisabled"] = "INVITES_DISABLED";
+      GuildFeature6["InviteSplash"] = "INVITE_SPLASH";
+      GuildFeature6["LinkedToHub"] = "LINKED_TO_HUB";
+      GuildFeature6["MemberVerificationGateEnabled"] = "MEMBER_VERIFICATION_GATE_ENABLED";
+      GuildFeature6["MonetizationEnabled"] = "MONETIZATION_ENABLED";
+      GuildFeature6["MoreSoundboard"] = "MORE_SOUNDBOARD";
+      GuildFeature6["MoreStickers"] = "MORE_STICKERS";
+      GuildFeature6["News"] = "NEWS";
+      GuildFeature6["Partnered"] = "PARTNERED";
+      GuildFeature6["PinPermissionMigrationComplete"] = "PIN_PERMISSION_MIGRATION_COMPLETE";
+      GuildFeature6["PreviewEnabled"] = "PREVIEW_ENABLED";
+      GuildFeature6["PrivateThreads"] = "PRIVATE_THREADS";
+      GuildFeature6["PruneRequiresAdmin"] = "PRUNE_REQUIRES_ADMIN";
+      GuildFeature6["RaidAlertsDisabled"] = "RAID_ALERTS_DISABLED";
+      GuildFeature6["RelayEnabled"] = "RELAY_ENABLED";
+      GuildFeature6["RoleIcons"] = "ROLE_ICONS";
+      GuildFeature6["RoleSubscriptionsAvailableForPurchase"] = "ROLE_SUBSCRIPTIONS_AVAILABLE_FOR_PURCHASE";
+      GuildFeature6["RoleSubscriptionsEnabled"] = "ROLE_SUBSCRIPTIONS_ENABLED";
+      GuildFeature6["Soundboard"] = "SOUNDBOARD";
+      GuildFeature6["TicketedEventsEnabled"] = "TICKETED_EVENTS_ENABLED";
+      GuildFeature6["VanityURL"] = "VANITY_URL";
+      GuildFeature6["Verified"] = "VERIFIED";
+      GuildFeature6["VIPRegions"] = "VIP_REGIONS";
+      GuildFeature6["WelcomeScreenEnabled"] = "WELCOME_SCREEN_ENABLED";
+    })(GuildFeature5 || (exports2.GuildFeature = GuildFeature5 = {}));
     var GuildMemberFlags;
     (function(GuildMemberFlags2) {
       GuildMemberFlags2[GuildMemberFlags2["None"] = 0] = "None";
@@ -20731,23 +20731,23 @@ var require_guildScheduledEvent = __commonJS({
       GuildScheduledEventRecurrenceRuleMonth2[GuildScheduledEventRecurrenceRuleMonth2["November"] = 11] = "November";
       GuildScheduledEventRecurrenceRuleMonth2[GuildScheduledEventRecurrenceRuleMonth2["December"] = 12] = "December";
     })(GuildScheduledEventRecurrenceRuleMonth || (exports2.GuildScheduledEventRecurrenceRuleMonth = GuildScheduledEventRecurrenceRuleMonth = {}));
-    var GuildScheduledEventEntityType2;
-    (function(GuildScheduledEventEntityType3) {
-      GuildScheduledEventEntityType3[GuildScheduledEventEntityType3["StageInstance"] = 1] = "StageInstance";
-      GuildScheduledEventEntityType3[GuildScheduledEventEntityType3["Voice"] = 2] = "Voice";
-      GuildScheduledEventEntityType3[GuildScheduledEventEntityType3["External"] = 3] = "External";
-    })(GuildScheduledEventEntityType2 || (exports2.GuildScheduledEventEntityType = GuildScheduledEventEntityType2 = {}));
-    var GuildScheduledEventStatus2;
-    (function(GuildScheduledEventStatus3) {
-      GuildScheduledEventStatus3[GuildScheduledEventStatus3["Scheduled"] = 1] = "Scheduled";
-      GuildScheduledEventStatus3[GuildScheduledEventStatus3["Active"] = 2] = "Active";
-      GuildScheduledEventStatus3[GuildScheduledEventStatus3["Completed"] = 3] = "Completed";
-      GuildScheduledEventStatus3[GuildScheduledEventStatus3["Canceled"] = 4] = "Canceled";
-    })(GuildScheduledEventStatus2 || (exports2.GuildScheduledEventStatus = GuildScheduledEventStatus2 = {}));
-    var GuildScheduledEventPrivacyLevel2;
-    (function(GuildScheduledEventPrivacyLevel3) {
-      GuildScheduledEventPrivacyLevel3[GuildScheduledEventPrivacyLevel3["GuildOnly"] = 2] = "GuildOnly";
-    })(GuildScheduledEventPrivacyLevel2 || (exports2.GuildScheduledEventPrivacyLevel = GuildScheduledEventPrivacyLevel2 = {}));
+    var GuildScheduledEventEntityType4;
+    (function(GuildScheduledEventEntityType5) {
+      GuildScheduledEventEntityType5[GuildScheduledEventEntityType5["StageInstance"] = 1] = "StageInstance";
+      GuildScheduledEventEntityType5[GuildScheduledEventEntityType5["Voice"] = 2] = "Voice";
+      GuildScheduledEventEntityType5[GuildScheduledEventEntityType5["External"] = 3] = "External";
+    })(GuildScheduledEventEntityType4 || (exports2.GuildScheduledEventEntityType = GuildScheduledEventEntityType4 = {}));
+    var GuildScheduledEventStatus3;
+    (function(GuildScheduledEventStatus4) {
+      GuildScheduledEventStatus4[GuildScheduledEventStatus4["Scheduled"] = 1] = "Scheduled";
+      GuildScheduledEventStatus4[GuildScheduledEventStatus4["Active"] = 2] = "Active";
+      GuildScheduledEventStatus4[GuildScheduledEventStatus4["Completed"] = 3] = "Completed";
+      GuildScheduledEventStatus4[GuildScheduledEventStatus4["Canceled"] = 4] = "Canceled";
+    })(GuildScheduledEventStatus3 || (exports2.GuildScheduledEventStatus = GuildScheduledEventStatus3 = {}));
+    var GuildScheduledEventPrivacyLevel3;
+    (function(GuildScheduledEventPrivacyLevel4) {
+      GuildScheduledEventPrivacyLevel4[GuildScheduledEventPrivacyLevel4["GuildOnly"] = 2] = "GuildOnly";
+    })(GuildScheduledEventPrivacyLevel3 || (exports2.GuildScheduledEventPrivacyLevel = GuildScheduledEventPrivacyLevel3 = {}));
   }
 });
 
@@ -20968,47 +20968,47 @@ var require_message = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.MessageSearchSortMode = exports2.MessageSearchEmbedType = exports2.MessageSearchHasType = exports2.MessageSearchAuthorType = exports2.SeparatorSpacingSize = exports2.ThumbnailSize = exports2.UnfurledMediaItemFlags = exports2.UnfurledMediaItemContentScanMetadataFlags = exports2.UnfurledMediaItemLoadingState = exports2.SelectMenuDefaultValueType = exports2.TextInputStyle = exports2.MenuActionItemStyle = exports2.ButtonStyle = exports2.ComponentType = exports2.AllowedMentionsTypes = exports2.AttachmentFlags = exports2.EmbedMediaFlags = exports2.EmbedFlags = exports2.EmbedType = exports2.BaseThemeType = exports2.MessageFlags = exports2.MessageReferenceType = exports2.MessageActivityType = exports2.MessageType = void 0;
-    var MessageType;
-    (function(MessageType2) {
-      MessageType2[MessageType2["Default"] = 0] = "Default";
-      MessageType2[MessageType2["RecipientAdd"] = 1] = "RecipientAdd";
-      MessageType2[MessageType2["RecipientRemove"] = 2] = "RecipientRemove";
-      MessageType2[MessageType2["Call"] = 3] = "Call";
-      MessageType2[MessageType2["ChannelNameChange"] = 4] = "ChannelNameChange";
-      MessageType2[MessageType2["ChannelIconChange"] = 5] = "ChannelIconChange";
-      MessageType2[MessageType2["ChannelPinnedMessage"] = 6] = "ChannelPinnedMessage";
-      MessageType2[MessageType2["UserJoin"] = 7] = "UserJoin";
-      MessageType2[MessageType2["GuildBoost"] = 8] = "GuildBoost";
-      MessageType2[MessageType2["GuildBoostTier1"] = 9] = "GuildBoostTier1";
-      MessageType2[MessageType2["GuildBoostTier2"] = 10] = "GuildBoostTier2";
-      MessageType2[MessageType2["GuildBoostTier3"] = 11] = "GuildBoostTier3";
-      MessageType2[MessageType2["ChannelFollowAdd"] = 12] = "ChannelFollowAdd";
-      MessageType2[MessageType2["GuildDiscoveryDisqualified"] = 14] = "GuildDiscoveryDisqualified";
-      MessageType2[MessageType2["GuildDiscoveryRequalified"] = 15] = "GuildDiscoveryRequalified";
-      MessageType2[MessageType2["GuildDiscoveryGracePeriodInitialWarning"] = 16] = "GuildDiscoveryGracePeriodInitialWarning";
-      MessageType2[MessageType2["GuildDiscoveryGracePeriodFinalWarning"] = 17] = "GuildDiscoveryGracePeriodFinalWarning";
-      MessageType2[MessageType2["ThreadCreated"] = 18] = "ThreadCreated";
-      MessageType2[MessageType2["Reply"] = 19] = "Reply";
-      MessageType2[MessageType2["ChatInputCommand"] = 20] = "ChatInputCommand";
-      MessageType2[MessageType2["ThreadStarterMessage"] = 21] = "ThreadStarterMessage";
-      MessageType2[MessageType2["GuildInviteReminder"] = 22] = "GuildInviteReminder";
-      MessageType2[MessageType2["ContextMenuCommand"] = 23] = "ContextMenuCommand";
-      MessageType2[MessageType2["AutoModerationAction"] = 24] = "AutoModerationAction";
-      MessageType2[MessageType2["RoleSubscriptionPurchase"] = 25] = "RoleSubscriptionPurchase";
-      MessageType2[MessageType2["InteractionPremiumUpsell"] = 26] = "InteractionPremiumUpsell";
-      MessageType2[MessageType2["StageStart"] = 27] = "StageStart";
-      MessageType2[MessageType2["StageEnd"] = 28] = "StageEnd";
-      MessageType2[MessageType2["StageSpeaker"] = 29] = "StageSpeaker";
-      MessageType2[MessageType2["StageRaiseHand"] = 30] = "StageRaiseHand";
-      MessageType2[MessageType2["StageTopic"] = 31] = "StageTopic";
-      MessageType2[MessageType2["GuildApplicationPremiumSubscription"] = 32] = "GuildApplicationPremiumSubscription";
-      MessageType2[MessageType2["GuildIncidentAlertModeEnabled"] = 36] = "GuildIncidentAlertModeEnabled";
-      MessageType2[MessageType2["GuildIncidentAlertModeDisabled"] = 37] = "GuildIncidentAlertModeDisabled";
-      MessageType2[MessageType2["GuildIncidentReportRaid"] = 38] = "GuildIncidentReportRaid";
-      MessageType2[MessageType2["GuildIncidentReportFalseAlarm"] = 39] = "GuildIncidentReportFalseAlarm";
-      MessageType2[MessageType2["PurchaseNotification"] = 44] = "PurchaseNotification";
-      MessageType2[MessageType2["PollResult"] = 46] = "PollResult";
-    })(MessageType || (exports2.MessageType = MessageType = {}));
+    var MessageType5;
+    (function(MessageType6) {
+      MessageType6[MessageType6["Default"] = 0] = "Default";
+      MessageType6[MessageType6["RecipientAdd"] = 1] = "RecipientAdd";
+      MessageType6[MessageType6["RecipientRemove"] = 2] = "RecipientRemove";
+      MessageType6[MessageType6["Call"] = 3] = "Call";
+      MessageType6[MessageType6["ChannelNameChange"] = 4] = "ChannelNameChange";
+      MessageType6[MessageType6["ChannelIconChange"] = 5] = "ChannelIconChange";
+      MessageType6[MessageType6["ChannelPinnedMessage"] = 6] = "ChannelPinnedMessage";
+      MessageType6[MessageType6["UserJoin"] = 7] = "UserJoin";
+      MessageType6[MessageType6["GuildBoost"] = 8] = "GuildBoost";
+      MessageType6[MessageType6["GuildBoostTier1"] = 9] = "GuildBoostTier1";
+      MessageType6[MessageType6["GuildBoostTier2"] = 10] = "GuildBoostTier2";
+      MessageType6[MessageType6["GuildBoostTier3"] = 11] = "GuildBoostTier3";
+      MessageType6[MessageType6["ChannelFollowAdd"] = 12] = "ChannelFollowAdd";
+      MessageType6[MessageType6["GuildDiscoveryDisqualified"] = 14] = "GuildDiscoveryDisqualified";
+      MessageType6[MessageType6["GuildDiscoveryRequalified"] = 15] = "GuildDiscoveryRequalified";
+      MessageType6[MessageType6["GuildDiscoveryGracePeriodInitialWarning"] = 16] = "GuildDiscoveryGracePeriodInitialWarning";
+      MessageType6[MessageType6["GuildDiscoveryGracePeriodFinalWarning"] = 17] = "GuildDiscoveryGracePeriodFinalWarning";
+      MessageType6[MessageType6["ThreadCreated"] = 18] = "ThreadCreated";
+      MessageType6[MessageType6["Reply"] = 19] = "Reply";
+      MessageType6[MessageType6["ChatInputCommand"] = 20] = "ChatInputCommand";
+      MessageType6[MessageType6["ThreadStarterMessage"] = 21] = "ThreadStarterMessage";
+      MessageType6[MessageType6["GuildInviteReminder"] = 22] = "GuildInviteReminder";
+      MessageType6[MessageType6["ContextMenuCommand"] = 23] = "ContextMenuCommand";
+      MessageType6[MessageType6["AutoModerationAction"] = 24] = "AutoModerationAction";
+      MessageType6[MessageType6["RoleSubscriptionPurchase"] = 25] = "RoleSubscriptionPurchase";
+      MessageType6[MessageType6["InteractionPremiumUpsell"] = 26] = "InteractionPremiumUpsell";
+      MessageType6[MessageType6["StageStart"] = 27] = "StageStart";
+      MessageType6[MessageType6["StageEnd"] = 28] = "StageEnd";
+      MessageType6[MessageType6["StageSpeaker"] = 29] = "StageSpeaker";
+      MessageType6[MessageType6["StageRaiseHand"] = 30] = "StageRaiseHand";
+      MessageType6[MessageType6["StageTopic"] = 31] = "StageTopic";
+      MessageType6[MessageType6["GuildApplicationPremiumSubscription"] = 32] = "GuildApplicationPremiumSubscription";
+      MessageType6[MessageType6["GuildIncidentAlertModeEnabled"] = 36] = "GuildIncidentAlertModeEnabled";
+      MessageType6[MessageType6["GuildIncidentAlertModeDisabled"] = 37] = "GuildIncidentAlertModeDisabled";
+      MessageType6[MessageType6["GuildIncidentReportRaid"] = 38] = "GuildIncidentReportRaid";
+      MessageType6[MessageType6["GuildIncidentReportFalseAlarm"] = 39] = "GuildIncidentReportFalseAlarm";
+      MessageType6[MessageType6["PurchaseNotification"] = 44] = "PurchaseNotification";
+      MessageType6[MessageType6["PollResult"] = 46] = "PollResult";
+    })(MessageType5 || (exports2.MessageType = MessageType5 = {}));
     var MessageActivityType;
     (function(MessageActivityType2) {
       MessageActivityType2[MessageActivityType2["Join"] = 1] = "Join";
@@ -27375,20 +27375,20 @@ var require_pattern_tree = __commonJS({
       noOffset: null,
       offset: {}
     };
-    var add = (typename, signature, additionalInfo, offset) => {
+    var add = (typename, signature2, additionalInfo, offset) => {
       if (offset) {
         const existing = tree.offset[toHex_1.toHex(offset)];
         if (!existing) {
-          tree.offset[toHex_1.toHex(offset)] = tree_1.createComplexNode(typename, signature.map((e) => e.toLowerCase()), additionalInfo);
+          tree.offset[toHex_1.toHex(offset)] = tree_1.createComplexNode(typename, signature2.map((e) => e.toLowerCase()), additionalInfo);
         } else {
-          const merged = tree_1.merge(tree_1.createNode(typename, signature.map((e) => e.toLowerCase()), additionalInfo), { ...existing });
+          const merged = tree_1.merge(tree_1.createNode(typename, signature2.map((e) => e.toLowerCase()), additionalInfo), { ...existing });
           tree.offset[toHex_1.toHex(offset)] = merged;
         }
       } else {
         if (tree.noOffset === null) {
-          tree.noOffset = tree_1.createComplexNode(typename, signature.map((e) => e.toLowerCase()), additionalInfo);
+          tree.noOffset = tree_1.createComplexNode(typename, signature2.map((e) => e.toLowerCase()), additionalInfo);
         } else {
-          tree.noOffset = tree_1.merge(tree_1.createNode(typename, signature.map((e) => e.toLowerCase()), additionalInfo), tree.noOffset);
+          tree.noOffset = tree_1.merge(tree_1.createNode(typename, signature2.map((e) => e.toLowerCase()), additionalInfo), tree.noOffset);
         }
       }
     };
@@ -28597,8 +28597,8 @@ var require_dist4 = __commonJS({
     exports2.filetypemime = filetypemime;
     var filetypeextension = (bytes) => exports2.filetypeinfo(bytes).map((e) => e.extension ? e.extension : null).filter((x) => x !== null);
     exports2.filetypeextension = filetypeextension;
-    var register = (typename, signature, additionalInfo, offset) => {
-      pattern_tree_1.add(typename, signature, additionalInfo, offset);
+    var register = (typename, signature2, additionalInfo, offset) => {
+      pattern_tree_1.add(typename, signature2, additionalInfo, offset);
     };
     exports2.register = register;
   }
@@ -31625,22 +31625,22 @@ var require_BitField = __commonJS({
 var require_PermissionsBitField = __commonJS({
   "node_modules/discord.js/src/util/PermissionsBitField.js"(exports2, module2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits2 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits4 } = require_v106();
     var BitField = require_BitField();
-    var PermissionsBitField3 = class extends BitField {
+    var PermissionsBitField4 = class extends BitField {
       /**
        * Numeric permission flags.
        * @type {PermissionFlagsBits}
        * @memberof PermissionsBitField
        * @see {@link https://discord.com/developers/docs/topics/permissions#permissions-bitwise-permission-flags}
        */
-      static Flags = PermissionFlagsBits2;
+      static Flags = PermissionFlagsBits4;
       /**
        * Bitfield representing every permission combined
        * @type {bigint}
        * @memberof PermissionsBitField
        */
-      static All = Object.values(PermissionFlagsBits2).reduce((all, p) => all | p, 0n);
+      static All = Object.values(PermissionFlagsBits4).reduce((all, p) => all | p, 0n);
       /**
        * Bitfield representing the default permissions for users
        * @type {bigint}
@@ -31652,7 +31652,7 @@ var require_PermissionsBitField = __commonJS({
        * @type {bigint}
        * @memberof PermissionsBitField
        */
-      static StageModerator = PermissionFlagsBits2.ManageChannels | PermissionFlagsBits2.MuteMembers | PermissionFlagsBits2.MoveMembers;
+      static StageModerator = PermissionFlagsBits4.ManageChannels | PermissionFlagsBits4.MuteMembers | PermissionFlagsBits4.MoveMembers;
       /**
        * @type {bigint}
        * @memberof PermissionsBitField
@@ -31679,7 +31679,7 @@ var require_PermissionsBitField = __commonJS({
        * @returns {string[]}
        */
       missing(bits, checkAdmin = true) {
-        return checkAdmin && this.has(PermissionFlagsBits2.Administrator) ? [] : super.missing(bits);
+        return checkAdmin && this.has(PermissionFlagsBits4.Administrator) ? [] : super.missing(bits);
       }
       /**
        * Checks whether the bitfield has a permission, or any of multiple permissions.
@@ -31688,7 +31688,7 @@ var require_PermissionsBitField = __commonJS({
        * @returns {boolean}
        */
       any(permission, checkAdmin = true) {
-        return checkAdmin && super.has(PermissionFlagsBits2.Administrator) || super.any(permission);
+        return checkAdmin && super.has(PermissionFlagsBits4.Administrator) || super.any(permission);
       }
       /**
        * Checks whether the bitfield has a permission, or multiple permissions.
@@ -31697,7 +31697,7 @@ var require_PermissionsBitField = __commonJS({
        * @returns {boolean}
        */
       has(permission, checkAdmin = true) {
-        return checkAdmin && super.has(PermissionFlagsBits2.Administrator) || super.has(permission);
+        return checkAdmin && super.has(PermissionFlagsBits4.Administrator) || super.has(permission);
       }
       /**
        * Gets an {@link Array} of bitfield names based on the permissions available.
@@ -31707,7 +31707,7 @@ var require_PermissionsBitField = __commonJS({
         return super.toArray(false);
       }
     };
-    module2.exports = PermissionsBitField3;
+    module2.exports = PermissionsBitField4;
   }
 });
 
@@ -32313,7 +32313,7 @@ var require_Base = __commonJS({
 var require_ChannelFlagsBitField = __commonJS({
   "node_modules/discord.js/src/util/ChannelFlagsBitField.js"(exports2, module2) {
     "use strict";
-    var { ChannelFlags } = require_v106();
+    var { ChannelFlags: ChannelFlags2 } = require_v106();
     var BitField = require_BitField();
     var ChannelFlagsBitField = class extends BitField {
       /**
@@ -32321,7 +32321,7 @@ var require_ChannelFlagsBitField = __commonJS({
        * @type {ChannelFlags}
        * @memberof ChannelFlagsBitField
        */
-      static Flags = ChannelFlags;
+      static Flags = ChannelFlags2;
     };
     module2.exports = ChannelFlagsBitField;
   }
@@ -32331,7 +32331,7 @@ var require_ChannelFlagsBitField = __commonJS({
 var require_Constants = __commonJS({
   "node_modules/discord.js/src/util/Constants.js"(exports2) {
     "use strict";
-    var { ChannelType: ChannelType5, MessageType, ComponentType, ImageFormat, StickerFormatType: StickerFormatType2 } = require_v106();
+    var { ChannelType: ChannelType21, MessageType: MessageType5, ComponentType, ImageFormat, StickerFormatType: StickerFormatType2 } = require_v106();
     exports2.MaxBulkDeletableMessageAge = 12096e5;
     exports2.SweeperKeys = [
       "autoModerationRules",
@@ -32352,24 +32352,24 @@ var require_Constants = __commonJS({
       "voiceStates"
     ];
     exports2.NonSystemMessageTypes = [
-      MessageType.Default,
-      MessageType.Reply,
-      MessageType.ChatInputCommand,
-      MessageType.ContextMenuCommand
+      MessageType5.Default,
+      MessageType5.Reply,
+      MessageType5.ChatInputCommand,
+      MessageType5.ContextMenuCommand
     ];
     exports2.GuildTextBasedChannelTypes = [
-      ChannelType5.GuildText,
-      ChannelType5.GuildAnnouncement,
-      ChannelType5.AnnouncementThread,
-      ChannelType5.PublicThread,
-      ChannelType5.PrivateThread,
-      ChannelType5.GuildVoice,
-      ChannelType5.GuildStageVoice
+      ChannelType21.GuildText,
+      ChannelType21.GuildAnnouncement,
+      ChannelType21.AnnouncementThread,
+      ChannelType21.PublicThread,
+      ChannelType21.PrivateThread,
+      ChannelType21.GuildVoice,
+      ChannelType21.GuildStageVoice
     ];
-    exports2.TextBasedChannelTypes = [...exports2.GuildTextBasedChannelTypes, ChannelType5.DM, ChannelType5.GroupDM];
-    exports2.SendableChannels = [...exports2.GuildTextBasedChannelTypes, ChannelType5.DM];
-    exports2.ThreadChannelTypes = [ChannelType5.AnnouncementThread, ChannelType5.PublicThread, ChannelType5.PrivateThread];
-    exports2.VoiceBasedChannelTypes = [ChannelType5.GuildVoice, ChannelType5.GuildStageVoice];
+    exports2.TextBasedChannelTypes = [...exports2.GuildTextBasedChannelTypes, ChannelType21.DM, ChannelType21.GroupDM];
+    exports2.SendableChannels = [...exports2.GuildTextBasedChannelTypes, ChannelType21.DM];
+    exports2.ThreadChannelTypes = [ChannelType21.AnnouncementThread, ChannelType21.PublicThread, ChannelType21.PrivateThread];
+    exports2.VoiceBasedChannelTypes = [ChannelType21.GuildVoice, ChannelType21.GuildStageVoice];
     exports2.SelectMenuTypes = [
       ComponentType.StringSelect,
       ComponentType.UserSelect,
@@ -32378,35 +32378,35 @@ var require_Constants = __commonJS({
       ComponentType.ChannelSelect
     ];
     exports2.UndeletableMessageTypes = [
-      MessageType.RecipientAdd,
-      MessageType.RecipientRemove,
-      MessageType.Call,
-      MessageType.ChannelNameChange,
-      MessageType.ChannelIconChange,
-      MessageType.ThreadStarterMessage
+      MessageType5.RecipientAdd,
+      MessageType5.RecipientRemove,
+      MessageType5.Call,
+      MessageType5.ChannelNameChange,
+      MessageType5.ChannelIconChange,
+      MessageType5.ThreadStarterMessage
     ];
     exports2.DeletableMessageTypes = [
-      MessageType.AutoModerationAction,
-      MessageType.ChannelFollowAdd,
-      MessageType.ChannelPinnedMessage,
-      MessageType.ChatInputCommand,
-      MessageType.ContextMenuCommand,
-      MessageType.Default,
-      MessageType.GuildBoost,
-      MessageType.GuildBoostTier1,
-      MessageType.GuildBoostTier2,
-      MessageType.GuildBoostTier3,
-      MessageType.GuildInviteReminder,
-      MessageType.InteractionPremiumUpsell,
-      MessageType.Reply,
-      MessageType.RoleSubscriptionPurchase,
-      MessageType.StageEnd,
-      MessageType.StageRaiseHand,
-      MessageType.StageSpeaker,
-      MessageType.StageStart,
-      MessageType.StageTopic,
-      MessageType.ThreadCreated,
-      MessageType.UserJoin
+      MessageType5.AutoModerationAction,
+      MessageType5.ChannelFollowAdd,
+      MessageType5.ChannelPinnedMessage,
+      MessageType5.ChatInputCommand,
+      MessageType5.ContextMenuCommand,
+      MessageType5.Default,
+      MessageType5.GuildBoost,
+      MessageType5.GuildBoostTier1,
+      MessageType5.GuildBoostTier2,
+      MessageType5.GuildBoostTier3,
+      MessageType5.GuildInviteReminder,
+      MessageType5.InteractionPremiumUpsell,
+      MessageType5.Reply,
+      MessageType5.RoleSubscriptionPurchase,
+      MessageType5.StageEnd,
+      MessageType5.StageRaiseHand,
+      MessageType5.StageSpeaker,
+      MessageType5.StageStart,
+      MessageType5.StageTopic,
+      MessageType5.ThreadCreated,
+      MessageType5.UserJoin
     ];
     exports2.StickerFormatExtensionMap = {
       [StickerFormatType2.PNG]: ImageFormat.PNG,
@@ -32428,7 +32428,7 @@ var require_BaseChannel = __commonJS({
     "use strict";
     var { channelLink, channelMention } = require_dist7();
     var { DiscordSnowflake } = require_cjs();
-    var { ChannelType: ChannelType5, Routes: Routes7 } = require_v106();
+    var { ChannelType: ChannelType21, Routes: Routes105 } = require_v106();
     var Base = require_Base();
     var ChannelFlagsBitField = require_ChannelFlagsBitField();
     var { ThreadChannelTypes } = require_Constants();
@@ -32501,7 +32501,7 @@ var require_BaseChannel = __commonJS({
        *   .catch(console.error);
        */
       async delete() {
-        await this.client.rest.delete(Routes7.channel(this.id));
+        await this.client.rest.delete(Routes105.channel(this.id));
         return this;
       }
       /**
@@ -32531,7 +32531,7 @@ var require_BaseChannel = __commonJS({
        * @returns {boolean}
        */
       isDMBased() {
-        return [ChannelType5.DM, ChannelType5.GroupDM].includes(this.type);
+        return [ChannelType21.DM, ChannelType21.GroupDM].includes(this.type);
       }
       /**
        * Indicates whether this channel is {@link BaseGuildVoiceChannel voice-based}.
@@ -32792,10 +32792,10 @@ var require_RoleFlagsBitField = __commonJS({
 var require_Role = __commonJS({
   "node_modules/discord.js/src/structures/Role.js"(exports2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits2 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits4 } = require_v106();
     var BaseRole = require_BaseRole();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var RoleFlagsBitField = require_RoleFlagsBitField();
     var Role = class extends BaseRole {
       constructor(client, data, guild) {
@@ -32808,7 +32808,7 @@ var require_Role = __commonJS({
           this.hoist = data.hoist;
         }
         if ("permissions" in data) {
-          this.permissions = new PermissionsBitField3(BigInt(data.permissions)).freeze();
+          this.permissions = new PermissionsBitField4(BigInt(data.permissions)).freeze();
         }
         if ("managed" in data) {
           this.managed = data.managed;
@@ -32859,7 +32859,7 @@ var require_Role = __commonJS({
       get editable() {
         if (this.managed) return false;
         const clientMember = this.guild.members.resolve(this.client.user);
-        if (!clientMember.permissions.has(PermissionFlagsBits2.ManageRoles)) return false;
+        if (!clientMember.permissions.has(PermissionFlagsBits4.ManageRoles)) return false;
         return clientMember.roles.highest.comparePositionTo(this) > 0;
       }
       /**
@@ -33122,7 +33122,7 @@ var require_PermissionOverwrites = __commonJS({
     var Base = require_Base();
     var { Role } = require_Role();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var PermissionOverwrites = class extends Base {
       constructor(client, data, channel) {
         super(client);
@@ -33135,10 +33135,10 @@ var require_PermissionOverwrites = __commonJS({
           this.type = data.type;
         }
         if ("deny" in data) {
-          this.deny = new PermissionsBitField3(BigInt(data.deny)).freeze();
+          this.deny = new PermissionsBitField4(BigInt(data.deny)).freeze();
         }
         if ("allow" in data) {
-          this.allow = new PermissionsBitField3(BigInt(data.allow)).freeze();
+          this.allow = new PermissionsBitField4(BigInt(data.allow)).freeze();
         }
       }
       /**
@@ -33198,8 +33198,8 @@ var require_PermissionOverwrites = __commonJS({
        * @returns {ResolvedOverwriteOptions}
        */
       static resolveOverwriteOptions(options, { allow, deny } = {}) {
-        allow = new PermissionsBitField3(allow);
-        deny = new PermissionsBitField3(deny);
+        allow = new PermissionsBitField4(allow);
+        deny = new PermissionsBitField4(deny);
         for (const [perm, value] of Object.entries(options)) {
           if (value === true) {
             allow.add(perm);
@@ -33248,8 +33248,8 @@ var require_PermissionOverwrites = __commonJS({
           return {
             id: overwrite.id,
             type: overwrite.type,
-            allow: PermissionsBitField3.resolve(overwrite.allow ?? PermissionsBitField3.DefaultBit).toString(),
-            deny: PermissionsBitField3.resolve(overwrite.deny ?? PermissionsBitField3.DefaultBit).toString()
+            allow: PermissionsBitField4.resolve(overwrite.allow ?? PermissionsBitField4.DefaultBit).toString(),
+            deny: PermissionsBitField4.resolve(overwrite.deny ?? PermissionsBitField4.DefaultBit).toString()
           };
         }
         const userOrRole = guild.roles.resolve(overwrite.id) ?? guild.client.users.resolve(overwrite.id);
@@ -33260,8 +33260,8 @@ var require_PermissionOverwrites = __commonJS({
         return {
           id: userOrRole.id,
           type,
-          allow: PermissionsBitField3.resolve(overwrite.allow ?? PermissionsBitField3.DefaultBit).toString(),
-          deny: PermissionsBitField3.resolve(overwrite.deny ?? PermissionsBitField3.DefaultBit).toString()
+          allow: PermissionsBitField4.resolve(overwrite.allow ?? PermissionsBitField4.DefaultBit).toString(),
+          deny: PermissionsBitField4.resolve(overwrite.deny ?? PermissionsBitField4.DefaultBit).toString()
         };
       }
     };
@@ -33275,7 +33275,7 @@ var require_PermissionOverwriteManager = __commonJS({
     "use strict";
     var process3 = __require("node:process");
     var { Collection: Collection2 } = require_dist6();
-    var { OverwriteType, Routes: Routes7 } = require_v106();
+    var { OverwriteType, Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var PermissionOverwrites = require_PermissionOverwrites();
@@ -33356,7 +33356,7 @@ var require_PermissionOverwriteManager = __commonJS({
           type = userOrRole instanceof Role ? OverwriteType.Role : OverwriteType.Member;
         }
         const { allow, deny } = PermissionOverwrites.resolveOverwriteOptions(options, existing);
-        await this.client.rest.put(Routes7.channelPermission(this.channel.id, userOrRoleId), {
+        await this.client.rest.put(Routes105.channelPermission(this.channel.id, userOrRoleId), {
           body: { id: userOrRoleId, type, allow, deny },
           reason
         });
@@ -33408,7 +33408,7 @@ var require_PermissionOverwriteManager = __commonJS({
       async delete(userOrRole, reason) {
         const userOrRoleId = this.channel.guild.roles.resolveId(userOrRole) ?? this.client.users.resolveId(userOrRole);
         if (!userOrRoleId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "parameter", "User nor a Role");
-        await this.client.rest.delete(Routes7.channelPermission(this.channel.id, userOrRoleId), { reason });
+        await this.client.rest.delete(Routes105.channelPermission(this.channel.id, userOrRoleId), { reason });
         return this.channel;
       }
     };
@@ -33421,12 +33421,12 @@ var require_GuildChannel = __commonJS({
   "node_modules/discord.js/src/structures/GuildChannel.js"(exports2, module2) {
     "use strict";
     var { Snowflake } = require_cjs();
-    var { PermissionFlagsBits: PermissionFlagsBits2, ChannelType: ChannelType5 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits4, ChannelType: ChannelType21 } = require_v106();
     var { BaseChannel } = require_BaseChannel();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var PermissionOverwriteManager = require_PermissionOverwriteManager();
     var { VoiceBasedChannelTypes } = require_Constants();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var { getSortableGroupTypes } = require_Util();
     var GuildChannel = class extends BaseChannel {
       constructor(guild, data, client, immediatePatch = true) {
@@ -33487,7 +33487,7 @@ var require_GuildChannel = __commonJS({
         return [...overwriteIds].every((key) => {
           const channelVal = this.permissionOverwrites.cache.get(key);
           const parentVal = parent.permissionOverwrites.cache.get(key);
-          if (key === this.guildId && (!channelVal && parentVal.deny.bitfield === PermissionsBitField3.DefaultBit && parentVal.allow.bitfield === PermissionsBitField3.DefaultBit || !parentVal && channelVal.deny.bitfield === PermissionsBitField3.DefaultBit && channelVal.allow.bitfield === PermissionsBitField3.DefaultBit)) {
+          if (key === this.guildId && (!channelVal && parentVal.deny.bitfield === PermissionsBitField4.DefaultBit && parentVal.allow.bitfield === PermissionsBitField4.DefaultBit || !parentVal && channelVal.deny.bitfield === PermissionsBitField4.DefaultBit && channelVal.allow.bitfield === PermissionsBitField4.DefaultBit)) {
             return true;
           }
           return channelVal !== void 0 && parentVal !== void 0 && channelVal.deny.bitfield === parentVal.deny.bitfield && channelVal.allow.bitfield === parentVal.allow.bitfield;
@@ -33499,7 +33499,7 @@ var require_GuildChannel = __commonJS({
        * @readonly
        */
       get position() {
-        const selfIsCategory = this.type === ChannelType5.GuildCategory;
+        const selfIsCategory = this.type === ChannelType21.GuildCategory;
         const types = getSortableGroupTypes(this.type);
         let count = 0;
         for (const channel of this.guild.channels.cache.values()) {
@@ -33558,15 +33558,15 @@ var require_GuildChannel = __commonJS({
        */
       memberPermissions(member, checkAdmin) {
         if (checkAdmin && member.id === this.guild.ownerId) {
-          return new PermissionsBitField3(PermissionsBitField3.All).freeze();
+          return new PermissionsBitField4(PermissionsBitField4.All).freeze();
         }
         const roles = member.roles.cache;
-        const permissions = new PermissionsBitField3(roles.map((role) => role.permissions));
-        if (checkAdmin && permissions.has(PermissionFlagsBits2.Administrator)) {
-          return new PermissionsBitField3(PermissionsBitField3.All).freeze();
+        const permissions = new PermissionsBitField4(roles.map((role) => role.permissions));
+        if (checkAdmin && permissions.has(PermissionFlagsBits4.Administrator)) {
+          return new PermissionsBitField4(PermissionsBitField4.All).freeze();
         }
         const overwrites = this.overwritesFor(member, true, roles);
-        return permissions.remove(overwrites.everyone?.deny ?? PermissionsBitField3.DefaultBit).add(overwrites.everyone?.allow ?? PermissionsBitField3.DefaultBit).remove(overwrites.roles.length > 0 ? overwrites.roles.map((role) => role.deny) : PermissionsBitField3.DefaultBit).add(overwrites.roles.length > 0 ? overwrites.roles.map((role) => role.allow) : PermissionsBitField3.DefaultBit).remove(overwrites.member?.deny ?? PermissionsBitField3.DefaultBit).add(overwrites.member?.allow ?? PermissionsBitField3.DefaultBit).freeze();
+        return permissions.remove(overwrites.everyone?.deny ?? PermissionsBitField4.DefaultBit).add(overwrites.everyone?.allow ?? PermissionsBitField4.DefaultBit).remove(overwrites.roles.length > 0 ? overwrites.roles.map((role) => role.deny) : PermissionsBitField4.DefaultBit).add(overwrites.roles.length > 0 ? overwrites.roles.map((role) => role.allow) : PermissionsBitField4.DefaultBit).remove(overwrites.member?.deny ?? PermissionsBitField4.DefaultBit).add(overwrites.member?.allow ?? PermissionsBitField4.DefaultBit).freeze();
       }
       /**
        * Gets the overall set of permissions for a role in this channel, taking into account channel overwrites.
@@ -33577,13 +33577,13 @@ var require_GuildChannel = __commonJS({
        * @private
        */
       rolePermissions(role, checkAdmin) {
-        if (checkAdmin && role.permissions.has(PermissionFlagsBits2.Administrator)) {
-          return new PermissionsBitField3(PermissionsBitField3.All).freeze();
+        if (checkAdmin && role.permissions.has(PermissionFlagsBits4.Administrator)) {
+          return new PermissionsBitField4(PermissionsBitField4.All).freeze();
         }
-        const basePermissions = new PermissionsBitField3([role.permissions, role.guild.roles.everyone.permissions]);
+        const basePermissions = new PermissionsBitField4([role.permissions, role.guild.roles.everyone.permissions]);
         const everyoneOverwrites = this.permissionOverwrites.cache.get(this.guild.id);
         const roleOverwrites = this.permissionOverwrites.cache.get(role.id);
-        return basePermissions.remove(everyoneOverwrites?.deny ?? PermissionsBitField3.DefaultBit).add(everyoneOverwrites?.allow ?? PermissionsBitField3.DefaultBit).remove(roleOverwrites?.deny ?? PermissionsBitField3.DefaultBit).add(roleOverwrites?.allow ?? PermissionsBitField3.DefaultBit).freeze();
+        return basePermissions.remove(everyoneOverwrites?.deny ?? PermissionsBitField4.DefaultBit).add(everyoneOverwrites?.allow ?? PermissionsBitField4.DefaultBit).remove(roleOverwrites?.deny ?? PermissionsBitField4.DefaultBit).add(roleOverwrites?.allow ?? PermissionsBitField4.DefaultBit).freeze();
       }
       /**
        * Locks in the permission overwrites from the parent channel.
@@ -33603,7 +33603,7 @@ var require_GuildChannel = __commonJS({
        */
       get members() {
         return this.guild.members.cache.filter(
-          (member) => this.permissionsFor(member).has(PermissionFlagsBits2.ViewChannel, false)
+          (member) => this.permissionsFor(member).has(PermissionFlagsBits4.ViewChannel, false)
         );
       }
       /**
@@ -33737,10 +33737,10 @@ var require_GuildChannel = __commonJS({
         if (this.client.user.id === this.guild.ownerId) return true;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits2.Administrator, false)) return true;
+        if (permissions.has(PermissionFlagsBits4.Administrator, false)) return true;
         if (this.guild.members.me.communicationDisabledUntilTimestamp > Date.now()) return false;
-        const baseBitfield = PermissionFlagsBits2.ViewChannel | PermissionFlagsBits2.ManageChannels;
-        const bitfield = VoiceBasedChannelTypes.includes(this.type) ? baseBitfield | PermissionFlagsBits2.Connect : baseBitfield;
+        const baseBitfield = PermissionFlagsBits4.ViewChannel | PermissionFlagsBits4.ManageChannels;
+        const bitfield = VoiceBasedChannelTypes.includes(this.type) ? baseBitfield | PermissionFlagsBits4.Connect : baseBitfield;
         return permissions.has(bitfield, false);
       }
       /**
@@ -33752,7 +33752,7 @@ var require_GuildChannel = __commonJS({
         if (this.client.user.id === this.guild.ownerId) return true;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        return permissions.has(PermissionFlagsBits2.ViewChannel, false);
+        return permissions.has(PermissionFlagsBits4.ViewChannel, false);
       }
       /**
        * Deletes this channel.
@@ -33819,10 +33819,10 @@ var require_Util = __commonJS({
     var { parse: parse3 } = __require("node:path");
     var process3 = __require("node:process");
     var { Collection: Collection2 } = require_dist6();
-    var { ChannelType: ChannelType5, RouteBases, Routes: Routes7 } = require_v106();
+    var { ChannelType: ChannelType21, RouteBases, Routes: Routes105 } = require_v106();
     var { fetch: fetch2 } = require_undici();
     var Colors = require_Colors();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var { DiscordjsError: DiscordjsError2, DiscordjsRangeError: DiscordjsRangeError2, DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var isObject2 = (d) => typeof d === "object" && d !== null;
     var deprecationEmittedForUserFetchFlags = false;
@@ -33851,7 +33851,7 @@ var require_Util = __commonJS({
     }
     async function fetchRecommendedShardCount(token, { guildsPerShard = 1e3, multipleOf = 1 } = {}) {
       if (!token) throw new DiscordjsError2(ErrorCodes2.TokenMissing);
-      const response = await fetch2(RouteBases.api + Routes7.gatewayBot(), {
+      const response = await fetch2(RouteBases.api + Routes105.gatewayBot(), {
         method: "GET",
         headers: { Authorization: `Bot ${token.replace(/^Bot\s*/i, "")}` }
       });
@@ -33889,24 +33889,24 @@ var require_Util = __commonJS({
       };
     }
     var TextSortableGroupTypes = [
-      ChannelType5.GuildText,
-      ChannelType5.GuildAnnouncement,
-      ChannelType5.GuildForum,
-      ChannelType5.GuildMedia
+      ChannelType21.GuildText,
+      ChannelType21.GuildAnnouncement,
+      ChannelType21.GuildForum,
+      ChannelType21.GuildMedia
     ];
-    var VoiceSortableGroupTypes = [ChannelType5.GuildVoice, ChannelType5.GuildStageVoice];
-    var CategorySortableGroupTypes = [ChannelType5.GuildCategory];
+    var VoiceSortableGroupTypes = [ChannelType21.GuildVoice, ChannelType21.GuildStageVoice];
+    var CategorySortableGroupTypes = [ChannelType21.GuildCategory];
     function getSortableGroupTypes(type) {
       switch (type) {
-        case ChannelType5.GuildText:
-        case ChannelType5.GuildAnnouncement:
-        case ChannelType5.GuildForum:
-        case ChannelType5.GuildMedia:
+        case ChannelType21.GuildText:
+        case ChannelType21.GuildAnnouncement:
+        case ChannelType21.GuildForum:
+        case ChannelType21.GuildMedia:
           return TextSortableGroupTypes;
-        case ChannelType5.GuildVoice:
-        case ChannelType5.GuildStageVoice:
+        case ChannelType21.GuildVoice:
+        case ChannelType21.GuildStageVoice:
           return VoiceSortableGroupTypes;
-        case ChannelType5.GuildCategory:
+        case ChannelType21.GuildCategory:
           return CategorySortableGroupTypes;
         default:
           return [type];
@@ -33981,7 +33981,7 @@ var require_Util = __commonJS({
               return user ? `@${user.displayName}` : match;
             }
             case "@&": {
-              if (channel.type === ChannelType5.DM) return match;
+              if (channel.type === ChannelType21.DM) return match;
               const role = channel.guild.roles.cache.get(id);
               return role ? `@${role.name}` : match;
             }
@@ -34015,8 +34015,8 @@ var require_Util = __commonJS({
       const cachedChannel = client.channels._add(data, guild);
       if (!cachedChannel) return apiChannel;
       const channel = cachedChannel._clone();
-      channel.permissions = permissions === void 0 ? null : new PermissionsBitField3(permissions).freeze();
-      channel.appPermissions = app_permissions === void 0 ? null : new PermissionsBitField3(app_permissions).freeze();
+      channel.permissions = permissions === void 0 ? null : new PermissionsBitField4(permissions).freeze();
+      channel.appPermissions = app_permissions === void 0 ? null : new PermissionsBitField4(app_permissions).freeze();
       return channel;
     }
     function transformResolved({ client, guild, channel }, { members: members2, users, channels, roles, messages, attachments } = {}) {
@@ -34531,7 +34531,7 @@ var require_BaseClient = __commonJS({
     "use strict";
     var EventEmitter = __require("node:events");
     var { REST } = require_dist5();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var Options3 = require_Options();
     var { flatten } = require_Util();
@@ -34586,7 +34586,7 @@ var require_BaseClient = __commonJS({
        * @returns {Promise<void>}
        */
       async deleteWebhook(id, { token, reason } = {}) {
-        await this.rest.delete(Routes7.webhook(id, token), { auth: !token, reason });
+        await this.rest.delete(Routes105.webhook(id, token), { auth: !token, reason });
       }
       /**
        * Increments max listeners by one, if they are not zero.
@@ -35296,7 +35296,7 @@ var require_GuildTemplate = __commonJS({
   "node_modules/discord.js/src/structures/GuildTemplate.js"(exports2, module2) {
     "use strict";
     var { setTimeout: setTimeout2, clearTimeout: clearTimeout2 } = __require("node:timers");
-    var { RouteBases, Routes: Routes7 } = require_v106();
+    var { RouteBases, Routes: Routes105 } = require_v106();
     var Base = require_Base();
     var { resolveImage } = require_DataResolver();
     var Events4 = require_Events();
@@ -35356,7 +35356,7 @@ var require_GuildTemplate = __commonJS({
        */
       async createGuild(name, icon) {
         const { client } = this;
-        const data = await client.rest.post(Routes7.template(this.code), {
+        const data = await client.rest.post(Routes105.template(this.code), {
           body: {
             name,
             icon: await resolveImage(icon)
@@ -35392,7 +35392,7 @@ var require_GuildTemplate = __commonJS({
        * @returns {Promise<GuildTemplate>}
        */
       async edit({ name, description } = {}) {
-        const data = await this.client.rest.patch(Routes7.guildTemplate(this.guildId, this.code), {
+        const data = await this.client.rest.patch(Routes105.guildTemplate(this.guildId, this.code), {
           body: { name, description }
         });
         return this._patch(data);
@@ -35402,7 +35402,7 @@ var require_GuildTemplate = __commonJS({
        * @returns {Promise<GuildTemplate>}
        */
       async delete() {
-        await this.client.rest.delete(Routes7.guildTemplate(this.guildId, this.code));
+        await this.client.rest.delete(Routes105.guildTemplate(this.guildId, this.code));
         return this;
       }
       /**
@@ -35410,7 +35410,7 @@ var require_GuildTemplate = __commonJS({
        * @returns {Promise<GuildTemplate>}
        */
       async sync() {
-        const data = await this.client.rest.put(Routes7.guildTemplate(this.guildId, this.code));
+        const data = await this.client.rest.put(Routes105.guildTemplate(this.guildId, this.code));
         return this._patch(data);
       }
       /**
@@ -35465,7 +35465,7 @@ var require_GuildScheduledEvent = __commonJS({
   "node_modules/discord.js/src/structures/GuildScheduledEvent.js"(exports2) {
     "use strict";
     var { DiscordSnowflake } = require_cjs();
-    var { GuildScheduledEventStatus: GuildScheduledEventStatus2, GuildScheduledEventEntityType: GuildScheduledEventEntityType2, RouteBases } = require_v106();
+    var { GuildScheduledEventStatus: GuildScheduledEventStatus3, GuildScheduledEventEntityType: GuildScheduledEventEntityType4, RouteBases } = require_v106();
     var Base = require_Base();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var GuildScheduledEvent = class extends Base {
@@ -35663,7 +35663,7 @@ var require_GuildScheduledEvent = __commonJS({
        */
       async createInviteURL(options) {
         let channelId = this.channelId;
-        if (this.entityType === GuildScheduledEventEntityType2.External) {
+        if (this.entityType === GuildScheduledEventEntityType4.External) {
           if (!options?.channel) throw new DiscordjsError2(ErrorCodes2.InviteOptionsMissingChannel);
           channelId = this.guild.channels.resolveId(options.channel);
           if (!channelId) throw new DiscordjsError2(ErrorCodes2.GuildChannelResolve);
@@ -35815,28 +35815,28 @@ var require_GuildScheduledEvent = __commonJS({
        * @returns {boolean}
        */
       isActive() {
-        return this.status === GuildScheduledEventStatus2.Active;
+        return this.status === GuildScheduledEventStatus3.Active;
       }
       /**
        * Indicates whether this guild scheduled event has a {@link GuildScheduledEventStatus.Canceled} status.
        * @returns {boolean}
        */
       isCanceled() {
-        return this.status === GuildScheduledEventStatus2.Canceled;
+        return this.status === GuildScheduledEventStatus3.Canceled;
       }
       /**
        * Indicates whether this guild scheduled event has a {@link GuildScheduledEventStatus.Completed} status.
        * @returns {boolean}
        */
       isCompleted() {
-        return this.status === GuildScheduledEventStatus2.Completed;
+        return this.status === GuildScheduledEventStatus3.Completed;
       }
       /**
        * Indicates whether this guild scheduled event has a {@link GuildScheduledEventStatus.Scheduled} status.
        * @returns {boolean}
        */
       isScheduled() {
-        return this.status === GuildScheduledEventStatus2.Scheduled;
+        return this.status === GuildScheduledEventStatus3.Scheduled;
       }
     };
     exports2.GuildScheduledEvent = GuildScheduledEvent;
@@ -36084,7 +36084,7 @@ var require_BaseGuild = __commonJS({
     "use strict";
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
     var { DiscordSnowflake } = require_cjs();
-    var { Routes: Routes7, GuildFeature } = require_v106();
+    var { Routes: Routes105, GuildFeature: GuildFeature5 } = require_v106();
     var Base = require_Base();
     var BaseGuild = class extends Base {
       constructor(client, data) {
@@ -36124,7 +36124,7 @@ var require_BaseGuild = __commonJS({
        * @readonly
        */
       get partnered() {
-        return this.features.includes(GuildFeature.Partnered);
+        return this.features.includes(GuildFeature5.Partnered);
       }
       /**
        * Whether this guild is verified
@@ -36132,7 +36132,7 @@ var require_BaseGuild = __commonJS({
        * @readonly
        */
       get verified() {
-        return this.features.includes(GuildFeature.Verified);
+        return this.features.includes(GuildFeature5.Verified);
       }
       /**
        * The URL to this guild's icon.
@@ -36147,7 +36147,7 @@ var require_BaseGuild = __commonJS({
        * @returns {Promise<Guild>}
        */
       async fetch() {
-        const data = await this.client.rest.get(Routes7.guild(this.id), {
+        const data = await this.client.rest.get(Routes105.guild(this.id), {
           query: makeURLSearchParams2({ with_counts: true })
         });
         return this.client.guilds._add(data);
@@ -36262,7 +36262,7 @@ var require_WelcomeScreen = __commonJS({
   "node_modules/discord.js/src/structures/WelcomeScreen.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { GuildFeature } = require_v106();
+    var { GuildFeature: GuildFeature5 } = require_v106();
     var Base = require_Base();
     var WelcomeChannel = require_WelcomeChannel();
     var WelcomeScreen = class extends Base {
@@ -36281,7 +36281,7 @@ var require_WelcomeScreen = __commonJS({
        * @type {boolean}
        */
       get enabled() {
-        return this.guild.features.includes(GuildFeature.WelcomeScreenEnabled);
+        return this.guild.features.includes(GuildFeature5.WelcomeScreenEnabled);
       }
     };
     module2.exports = WelcomeScreen;
@@ -36311,7 +36311,7 @@ var require_Invite = __commonJS({
     var { Buffer: Buffer2 } = __require("node:buffer");
     var { Collection: Collection2 } = require_dist6();
     var { lazy: lazy2 } = require_dist();
-    var { RouteBases, Routes: Routes7, PermissionFlagsBits: PermissionFlagsBits2 } = require_v106();
+    var { RouteBases, Routes: Routes105, PermissionFlagsBits: PermissionFlagsBits4 } = require_v106();
     var Base = require_Base();
     var { GuildScheduledEvent } = require_GuildScheduledEvent();
     var IntegrationApplication = require_IntegrationApplication();
@@ -36459,7 +36459,7 @@ var require_Invite = __commonJS({
         if (!guild || !this.client.guilds.cache.has(guild.id)) return false;
         if (!guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
         return Boolean(
-          this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits2.ManageChannels, false) || guild.members.me.permissions.has(PermissionFlagsBits2.ManageGuild)
+          this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits4.ManageChannels, false) || guild.members.me.permissions.has(PermissionFlagsBits4.ManageGuild)
         );
       }
       /**
@@ -36500,7 +36500,7 @@ var require_Invite = __commonJS({
        * @returns {Promise<Invite>}
        */
       async delete(reason) {
-        await this.client.rest.delete(Routes7.invite(this.code), { reason });
+        await this.client.rest.delete(Routes105.invite(this.code), { reason });
         return this;
       }
       /**
@@ -36511,7 +36511,7 @@ var require_Invite = __commonJS({
        * @returns {Promise<void>}
        */
       async updateTargetUsers(targetUsersFile) {
-        await this.client.rest.put(Routes7.inviteTargetUsers(this.code), {
+        await this.client.rest.put(Routes105.inviteTargetUsers(this.code), {
           files: [
             {
               key: "target_users_file",
@@ -36528,7 +36528,7 @@ var require_Invite = __commonJS({
        * @returns {Promise<Buffer>}
        */
       async fetchTargetUsers() {
-        const arrayBuff = await this.client.rest.get(Routes7.inviteTargetUsers(this.code));
+        const arrayBuff = await this.client.rest.get(Routes105.inviteTargetUsers(this.code));
         return Buffer2.from(arrayBuff);
       }
       /**
@@ -36537,7 +36537,7 @@ var require_Invite = __commonJS({
        * @returns {Promise<TargetUsersJobStatusForInvite>}
        */
       async fetchTargetUsersJobStatus() {
-        const job = await this.client.rest.get(Routes7.inviteTargetUsersJobStatus(this.code));
+        const job = await this.client.rest.get(Routes105.inviteTargetUsersJobStatus(this.code));
         return _transformAPIInviteTargetUsersJobStatus(job);
       }
       /**
@@ -36672,7 +36672,7 @@ var require_BaseInteraction = __commonJS({
     var AuthorizingIntegrationOwners = require_AuthorizingIntegrationOwners();
     var Base = require_Base();
     var { SelectMenuTypes } = require_Constants();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var BaseInteraction = class extends Base {
       constructor(client, data) {
         super(client);
@@ -36685,8 +36685,8 @@ var require_BaseInteraction = __commonJS({
         this.user = this.client.users._add(data.user ?? data.member.user);
         this.member = data.member ? this.guild?.members._add(data.member) ?? data.member : null;
         this.version = data.version;
-        this.appPermissions = new PermissionsBitField3(data.app_permissions).freeze();
-        this.memberPermissions = data.member?.permissions ? new PermissionsBitField3(data.member.permissions).freeze() : null;
+        this.appPermissions = new PermissionsBitField4(data.app_permissions).freeze();
+        this.memberPermissions = data.member?.permissions ? new PermissionsBitField4(data.member.permissions).freeze() : null;
         this.locale = data.locale;
         this.guildLocale = data.guild_locale ?? null;
         this.entitlements = data.entitlements.reduce(
@@ -37105,7 +37105,7 @@ var require_ApplicationCommandPermissionsManager = __commonJS({
   "node_modules/discord.js/src/managers/ApplicationCommandPermissionsManager.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { ApplicationCommandPermissionType, RESTJSONErrorCodes: RESTJSONErrorCodes2, Routes: Routes7 } = require_v106();
+    var { ApplicationCommandPermissionType, RESTJSONErrorCodes: RESTJSONErrorCodes2, Routes: Routes105 } = require_v106();
     var BaseManager = require_BaseManager();
     var { DiscordjsError: DiscordjsError2, DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var ApplicationCommandPermissionsManager = class extends BaseManager {
@@ -37125,9 +37125,9 @@ var require_ApplicationCommandPermissionsManager = __commonJS({
        */
       permissionsPath(guildId, commandId) {
         if (commandId) {
-          return Routes7.applicationCommandPermissions(this.client.application.id, guildId, commandId);
+          return Routes105.applicationCommandPermissions(this.client.application.id, guildId, commandId);
         }
-        return Routes7.guildApplicationCommandsPermissions(this.client.application.id, guildId);
+        return Routes105.guildApplicationCommandsPermissions(this.client.application.id, guildId);
       }
       /* eslint-disable max-len */
       /**
@@ -37512,7 +37512,7 @@ var require_ApplicationCommand = __commonJS({
     var isEqual = require_fast_deep_equal();
     var Base = require_Base();
     var ApplicationCommandPermissionsManager = require_ApplicationCommandPermissionsManager();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var ApplicationCommand = class extends Base {
       constructor(client, data, guild, guildId) {
         super(client);
@@ -37558,7 +37558,7 @@ var require_ApplicationCommand = __commonJS({
           this.options ??= [];
         }
         if ("default_member_permissions" in data) {
-          this.defaultMemberPermissions = data.default_member_permissions ? new PermissionsBitField3(BigInt(data.default_member_permissions)).freeze() : null;
+          this.defaultMemberPermissions = data.default_member_permissions ? new PermissionsBitField4(BigInt(data.default_member_permissions)).freeze() : null;
         } else {
           this.defaultMemberPermissions ??= null;
         }
@@ -37782,10 +37782,10 @@ var require_ApplicationCommand = __commonJS({
         let defaultMemberPermissions = null;
         let dmPermission = command.dmPermission ?? command.dm_permission;
         if ("default_member_permissions" in command) {
-          defaultMemberPermissions = command.default_member_permissions ? new PermissionsBitField3(BigInt(command.default_member_permissions)).bitfield : null;
+          defaultMemberPermissions = command.default_member_permissions ? new PermissionsBitField4(BigInt(command.default_member_permissions)).bitfield : null;
         }
         if ("defaultMemberPermissions" in command) {
-          defaultMemberPermissions = command.defaultMemberPermissions !== null ? new PermissionsBitField3(command.defaultMemberPermissions).bitfield : null;
+          defaultMemberPermissions = command.defaultMemberPermissions !== null ? new PermissionsBitField4(command.defaultMemberPermissions).bitfield : null;
         }
         if (command.name !== this.name || "description" in command && command.description !== this.description || "version" in command && command.version !== this.version || command.type && command.type !== this.type || "nsfw" in command && command.nsfw !== this.nsfw || // Future proof for options being nullable
         // TODO: remove ?? 0 on each when nullable
@@ -37967,12 +37967,12 @@ var require_ApplicationCommandManager = __commonJS({
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
     var { isJSONEncodable } = require_dist();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var ApplicationCommandPermissionsManager = require_ApplicationCommandPermissionsManager();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var ApplicationCommand = require_ApplicationCommand();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var ApplicationCommandManager = class extends CachedManager {
       constructor(client, iterable) {
         super(client, ApplicationCommand, iterable);
@@ -37997,14 +37997,14 @@ var require_ApplicationCommandManager = __commonJS({
       commandPath({ id, guildId } = {}) {
         if (this.guild ?? guildId) {
           if (id) {
-            return Routes7.applicationGuildCommand(this.client.application.id, this.guild?.id ?? guildId, id);
+            return Routes105.applicationGuildCommand(this.client.application.id, this.guild?.id ?? guildId, id);
           }
-          return Routes7.applicationGuildCommands(this.client.application.id, this.guild?.id ?? guildId);
+          return Routes105.applicationGuildCommands(this.client.application.id, this.guild?.id ?? guildId);
         }
         if (id) {
-          return Routes7.applicationCommand(this.client.application.id, id);
+          return Routes105.applicationCommand(this.client.application.id, id);
         }
-        return Routes7.applicationCommands(this.client.application.id);
+        return Routes105.applicationCommands(this.client.application.id);
       }
       /**
        * Data that resolves to give an ApplicationCommand object. This can be:
@@ -38169,10 +38169,10 @@ var require_ApplicationCommandManager = __commonJS({
         if (isJSONEncodable(command)) return command.toJSON();
         let default_member_permissions;
         if ("default_member_permissions" in command) {
-          default_member_permissions = command.default_member_permissions ? new PermissionsBitField3(BigInt(command.default_member_permissions)).bitfield.toString() : command.default_member_permissions;
+          default_member_permissions = command.default_member_permissions ? new PermissionsBitField4(BigInt(command.default_member_permissions)).bitfield.toString() : command.default_member_permissions;
         }
         if ("defaultMemberPermissions" in command) {
-          default_member_permissions = command.defaultMemberPermissions !== null ? new PermissionsBitField3(command.defaultMemberPermissions).bitfield.toString() : command.defaultMemberPermissions;
+          default_member_permissions = command.defaultMemberPermissions !== null ? new PermissionsBitField4(command.defaultMemberPermissions).bitfield.toString() : command.defaultMemberPermissions;
         }
         return {
           name: command.name,
@@ -38282,7 +38282,7 @@ var require_ApplicationEmojiManager = __commonJS({
   "node_modules/discord.js/src/managers/ApplicationEmojiManager.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var ApplicationEmoji = require_ApplicationEmoji();
@@ -38320,7 +38320,7 @@ var require_ApplicationEmojiManager = __commonJS({
         attachment = await resolveImage(attachment);
         if (!attachment) throw new DiscordjsTypeError2(ErrorCodes2.ReqResourceType);
         const body = { image: attachment, name };
-        const emoji3 = await this.client.rest.post(Routes7.applicationEmojis(this.application.id), { body });
+        const emoji3 = await this.client.rest.post(Routes105.applicationEmojis(this.application.id), { body });
         return this._add(emoji3);
       }
       /**
@@ -38345,10 +38345,10 @@ var require_ApplicationEmojiManager = __commonJS({
             const existing = this.cache.get(id);
             if (existing) return existing;
           }
-          const emoji3 = await this.client.rest.get(Routes7.applicationEmoji(this.application.id, id));
+          const emoji3 = await this.client.rest.get(Routes105.applicationEmoji(this.application.id, id));
           return this._add(emoji3, cache);
         }
-        const { items: data } = await this.client.rest.get(Routes7.applicationEmojis(this.application.id));
+        const { items: data } = await this.client.rest.get(Routes105.applicationEmojis(this.application.id));
         const emojis = new Collection2();
         for (const emoji3 of data) emojis.set(emoji3.id, this._add(emoji3, cache));
         return emojis;
@@ -38361,7 +38361,7 @@ var require_ApplicationEmojiManager = __commonJS({
       async delete(emoji3) {
         const id = this.resolveId(emoji3);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "emoji", "EmojiResolvable", true);
-        await this.client.rest.delete(Routes7.applicationEmoji(this.application.id, id));
+        await this.client.rest.delete(Routes105.applicationEmoji(this.application.id, id));
       }
       /**
        * Edits an emoji.
@@ -38372,7 +38372,7 @@ var require_ApplicationEmojiManager = __commonJS({
       async edit(emoji3, options) {
         const id = this.resolveId(emoji3);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "emoji", "EmojiResolvable", true);
-        const newData = await this.client.rest.patch(Routes7.applicationEmoji(this.application.id, id), {
+        const newData = await this.client.rest.patch(Routes105.applicationEmoji(this.application.id, id), {
           body: {
             name: options.name
           }
@@ -38392,7 +38392,7 @@ var require_ApplicationEmojiManager = __commonJS({
       async fetchAuthor(emoji3) {
         const id = this.resolveId(emoji3);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "emoji", "EmojiResolvable", true);
-        const data = await this.client.rest.get(Routes7.applicationEmoji(this.application.id, id));
+        const data = await this.client.rest.get(Routes105.applicationEmoji(this.application.id, id));
         return this._add(data).author;
       }
     };
@@ -38524,7 +38524,7 @@ var require_EntitlementManager = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { Routes: Routes7, EntitlementOwnerType } = require_v106();
+    var { Routes: Routes105, EntitlementOwnerType } = require_v106();
     var CachedManager = require_CachedManager();
     var { ErrorCodes: ErrorCodes2, DiscordjsTypeError: DiscordjsTypeError2 } = require_errors2();
     var { Entitlement } = require_Entitlement();
@@ -38591,7 +38591,7 @@ var require_EntitlementManager = __commonJS({
             return existing;
           }
         }
-        const data = await this.client.rest.get(Routes7.entitlement(this.client.application.id, entitlement));
+        const data = await this.client.rest.get(Routes105.entitlement(this.client.application.id, entitlement));
         return this._add(data, cache);
       }
       async _fetchMany({ limit, guild, user, skus, excludeEnded, excludeDeleted, cache, before, after } = {}) {
@@ -38605,7 +38605,7 @@ var require_EntitlementManager = __commonJS({
           before,
           after
         });
-        const entitlements = await this.client.rest.get(Routes7.entitlements(this.client.application.id), { query: query2 });
+        const entitlements = await this.client.rest.get(Routes105.entitlements(this.client.application.id), { query: query2 });
         return entitlements.reduce(
           (coll, entitlement) => coll.set(entitlement.id, this._add(entitlement, cache)),
           new Collection2()
@@ -38636,7 +38636,7 @@ var require_EntitlementManager = __commonJS({
           const type = guild ? "GuildResolvable" : "UserResolvable";
           throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, name, type);
         }
-        const entitlement = await this.client.rest.post(Routes7.entitlements(this.client.application.id), {
+        const entitlement = await this.client.rest.post(Routes105.entitlements(this.client.application.id), {
           body: {
             sku_id: skuId,
             owner_id: resolved,
@@ -38653,7 +38653,7 @@ var require_EntitlementManager = __commonJS({
       async deleteTest(entitlement) {
         const resolved = this.resolveId(entitlement);
         if (!resolved) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "entitlement", "EntitlementResolvable");
-        await this.client.rest.delete(Routes7.entitlement(this.client.application.id, resolved));
+        await this.client.rest.delete(Routes105.entitlement(this.client.application.id, resolved));
       }
       /**
        * Marks an entitlement as consumed
@@ -38662,7 +38662,7 @@ var require_EntitlementManager = __commonJS({
        * @returns {Promise<void>}
        */
       async consume(entitlementId) {
-        await this.client.rest.post(Routes7.consumeEntitlement(this.client.application.id, entitlementId));
+        await this.client.rest.post(Routes105.consumeEntitlement(this.client.application.id, entitlementId));
       }
     };
     exports2.EntitlementManager = EntitlementManager;
@@ -38736,7 +38736,7 @@ var require_SubscriptionManager = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { Subscription } = require_Subscription();
@@ -38777,7 +38777,7 @@ var require_SubscriptionManager = __commonJS({
         const skuId = resolveSKUId(sku);
         if (!skuId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "sku", "SKUResolvable");
         if (subscriptionId) {
-          const subscription = await this.client.rest.get(Routes7.skuSubscription(skuId, subscriptionId));
+          const subscription = await this.client.rest.get(Routes105.skuSubscription(skuId, subscriptionId));
           return this._add(subscription, cache);
         }
         const query2 = makeURLSearchParams2({
@@ -38787,7 +38787,7 @@ var require_SubscriptionManager = __commonJS({
           before,
           after
         });
-        const subscriptions = await this.client.rest.get(Routes7.skuSubscriptions(skuId), { query: query2 });
+        const subscriptions = await this.client.rest.get(Routes105.skuSubscriptions(skuId), { query: query2 });
         return subscriptions.reduce(
           (coll, subscription) => coll.set(subscription.id, this._add(subscription, cache)),
           new Collection2()
@@ -38821,7 +38821,7 @@ var require_ClientApplication = __commonJS({
   "node_modules/discord.js/src/structures/ClientApplication.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var { ActivityInstance } = require_ActivityInstance();
     var { ApplicationRoleConnectionMetadata } = require_ApplicationRoleConnectionMetadata();
     var { SKU } = require_SKU();
@@ -38833,7 +38833,7 @@ var require_ClientApplication = __commonJS({
     var { SubscriptionManager } = require_SubscriptionManager();
     var ApplicationFlagsBitField = require_ApplicationFlagsBitField();
     var { resolveImage } = require_DataResolver();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var ClientApplication = class extends Application {
       constructor(client, data) {
         super(client, data);
@@ -38848,7 +38848,7 @@ var require_ClientApplication = __commonJS({
         if ("install_params" in data) {
           this.installParams = {
             scopes: data.install_params.scopes,
-            permissions: new PermissionsBitField3(data.install_params.permissions).freeze()
+            permissions: new PermissionsBitField4(data.install_params.permissions).freeze()
           };
         } else {
           this.installParams ??= null;
@@ -38860,7 +38860,7 @@ var require_ClientApplication = __commonJS({
               if (config2.oauth2_install_params) {
                 oauth2InstallParams = {
                   scopes: config2.oauth2_install_params.scopes,
-                  permissions: new PermissionsBitField3(config2.oauth2_install_params.permissions).freeze()
+                  permissions: new PermissionsBitField4(config2.oauth2_install_params.permissions).freeze()
                 };
               }
               const context = {
@@ -38995,7 +38995,7 @@ var require_ClientApplication = __commonJS({
         eventWebhooksTypes,
         tags
       } = {}) {
-        const data = await this.client.rest.patch(Routes7.currentApplication(), {
+        const data = await this.client.rest.patch(Routes105.currentApplication(), {
           body: {
             custom_install_url: customInstallURL,
             description,
@@ -39019,7 +39019,7 @@ var require_ClientApplication = __commonJS({
        * @returns {Promise<ClientApplication>}
        */
       async fetch() {
-        const data = await this.client.rest.get(Routes7.currentApplication());
+        const data = await this.client.rest.get(Routes105.currentApplication());
         this._patch(data);
         return this;
       }
@@ -39028,7 +39028,7 @@ var require_ClientApplication = __commonJS({
        * @returns {Promise<ApplicationRoleConnectionMetadata[]>}
        */
       async fetchRoleConnectionMetadataRecords() {
-        const metadata = await this.client.rest.get(Routes7.applicationRoleConnectionMetadata(this.client.user.id));
+        const metadata = await this.client.rest.get(Routes105.applicationRoleConnectionMetadata(this.client.user.id));
         return metadata.map((data) => new ApplicationRoleConnectionMetadata(data));
       }
       /**
@@ -39047,7 +39047,7 @@ var require_ClientApplication = __commonJS({
        * @returns {Promise<ApplicationRoleConnectionMetadata[]>}
        */
       async editRoleConnectionMetadataRecords(records) {
-        const newRecords = await this.client.rest.put(Routes7.applicationRoleConnectionMetadata(this.client.user.id), {
+        const newRecords = await this.client.rest.put(Routes105.applicationRoleConnectionMetadata(this.client.user.id), {
           body: records.map((record2) => ({
             type: record2.type,
             key: record2.key,
@@ -39064,7 +39064,7 @@ var require_ClientApplication = __commonJS({
        * @returns {Promise<Collection<Snowflake, SKU>>}
        */
       async fetchSKUs() {
-        const skus = await this.client.rest.get(Routes7.skus(this.id));
+        const skus = await this.client.rest.get(Routes105.skus(this.id));
         return skus.reduce((coll, sku) => coll.set(sku.id, new SKU(this.client, sku)), new Collection2());
       }
       /**
@@ -39074,7 +39074,7 @@ var require_ClientApplication = __commonJS({
        * @returns {Promise<ActivityInstance>}
        */
       async fetchActivityInstance(instanceId) {
-        const data = await this.client.rest.get(Routes7.applicationActivityInstance(this.id, instanceId));
+        const data = await this.client.rest.get(Routes105.applicationActivityInstance(this.id, instanceId));
         return new ActivityInstance(this.client, data);
       }
     };
@@ -48919,7 +48919,7 @@ var require_Sticker = __commonJS({
   "node_modules/discord.js/src/structures/Sticker.js"(exports2) {
     "use strict";
     var { DiscordSnowflake } = require_cjs();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var Base = require_Base();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { StickerFormatExtensionMap } = require_Constants();
@@ -49024,7 +49024,7 @@ var require_Sticker = __commonJS({
        * @returns {Promise<Sticker>}
        */
       async fetch() {
-        const data = await this.client.rest.get(Routes7.sticker(this.id));
+        const data = await this.client.rest.get(Routes105.sticker(this.id));
         this._patch(data);
         return this;
       }
@@ -49236,7 +49236,7 @@ var require_GuildEmojiRoleManager = __commonJS({
 var require_GuildEmoji = __commonJS({
   "node_modules/discord.js/src/structures/GuildEmoji.js"(exports2, module2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits2 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits4 } = require_v106();
     var BaseGuildEmoji = require_BaseGuildEmoji();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var GuildEmojiRoleManager = require_GuildEmojiRoleManager();
@@ -49269,7 +49269,7 @@ var require_GuildEmoji = __commonJS({
        */
       get deletable() {
         if (!this.guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        return !this.managed && this.guild.members.me.permissions.has(PermissionFlagsBits2.ManageGuildExpressions);
+        return !this.managed && this.guild.members.me.permissions.has(PermissionFlagsBits4.ManageGuildExpressions);
       }
       /**
        * A manager for roles this emoji is active for.
@@ -49369,7 +49369,7 @@ var require_ReactionUserManager = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { ReactionType, Routes: Routes7 } = require_v106();
+    var { ReactionType, Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var User = require_User();
@@ -49399,7 +49399,7 @@ var require_ReactionUserManager = __commonJS({
         const message = this.reaction.message;
         const query2 = makeURLSearchParams2({ limit, after, type });
         const data = await this.client.rest.get(
-          Routes7.channelMessageReaction(message.channelId, message.id, this.reaction.emoji.identifier),
+          Routes105.channelMessageReaction(message.channelId, message.id, this.reaction.emoji.identifier),
           { query: query2 }
         );
         const users = new Collection2();
@@ -49419,7 +49419,7 @@ var require_ReactionUserManager = __commonJS({
         const userId = this.client.users.resolveId(user);
         if (!userId) throw new DiscordjsError2(ErrorCodes2.ReactionResolveUser);
         const message = this.reaction.message;
-        const route = userId === this.client.user.id ? Routes7.channelMessageOwnReaction(message.channelId, message.id, this.reaction.emoji.identifier) : Routes7.channelMessageUserReaction(message.channelId, message.id, this.reaction.emoji.identifier, userId);
+        const route = userId === this.client.user.id ? Routes105.channelMessageOwnReaction(message.channelId, message.id, this.reaction.emoji.identifier) : Routes105.channelMessageUserReaction(message.channelId, message.id, this.reaction.emoji.identifier, userId);
         await this.client.rest.delete(route);
         return this.reaction;
       }
@@ -49432,7 +49432,7 @@ var require_ReactionUserManager = __commonJS({
 var require_MessageReaction = __commonJS({
   "node_modules/discord.js/src/structures/MessageReaction.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var ApplicationEmoji = require_ApplicationEmoji();
     var GuildEmoji = require_GuildEmoji();
     var ReactionEmoji = require_ReactionEmoji();
@@ -49478,7 +49478,7 @@ var require_MessageReaction = __commonJS({
        */
       async remove() {
         await this.client.rest.delete(
-          Routes7.channelMessageReaction(this.message.channelId, this.message.id, this._emoji.identifier)
+          Routes105.channelMessageReaction(this.message.channelId, this.message.id, this._emoji.identifier)
         );
         return this;
       }
@@ -49571,7 +49571,7 @@ var require_MessageReaction = __commonJS({
 var require_ReactionManager = __commonJS({
   "node_modules/discord.js/src/managers/ReactionManager.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var MessageReaction = require_MessageReaction();
     var ReactionManager = class extends CachedManager {
@@ -49615,7 +49615,7 @@ var require_ReactionManager = __commonJS({
        * @returns {Promise<Message>}
        */
       async removeAll() {
-        await this.client.rest.delete(Routes7.channelMessageAllReactions(this.message.channelId, this.message.id));
+        await this.client.rest.delete(Routes105.channelMessageAllReactions(this.message.channelId, this.message.id));
         return this.message;
       }
     };
@@ -50585,10 +50585,10 @@ var require_Message = __commonJS({
     var { DiscordSnowflake } = require_cjs();
     var {
       InteractionType,
-      ChannelType: ChannelType5,
-      MessageType,
+      ChannelType: ChannelType21,
+      MessageType: MessageType5,
       MessageFlags,
-      PermissionFlagsBits: PermissionFlagsBits2,
+      PermissionFlagsBits: PermissionFlagsBits4,
       MessageReferenceType
     } = require_v106();
     var Attachment = require_Attachment();
@@ -50606,7 +50606,7 @@ var require_Message = __commonJS({
     var { createComponent, findComponentByCustomId } = require_Components();
     var { NonSystemMessageTypes, MaxBulkDeletableMessageAge, UndeletableMessageTypes } = require_Constants();
     var MessageFlagsBitField = require_MessageFlagsBitField();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var { _transformAPIMessageInteractionMetadata } = require_Transformers();
     var { cleanContent, resolvePartialEmoji, transformResolved } = require_Util();
     var Message = class extends Base {
@@ -51044,7 +51044,7 @@ var require_Message = __commonJS({
           if (this.channel.archived) return false;
           if (this.channel.locked) {
             const permissions = this.channel.permissionsFor(this.client.user);
-            if (!permissions?.has(PermissionFlagsBits2.ManageThreads, true)) return false;
+            if (!permissions?.has(PermissionFlagsBits4.ManageThreads, true)) return false;
           }
         }
         return precheck;
@@ -51064,8 +51064,8 @@ var require_Message = __commonJS({
         }
         const permissions = this.channel?.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits2.Administrator, false)) return true;
-        return this.type !== MessageType.AutoModerationAction && this.author.id === this.client.user.id || permissions.has(PermissionFlagsBits2.ManageMessages, false) && !this.guild.members.me.isCommunicationDisabled();
+        if (permissions.has(PermissionFlagsBits4.Administrator, false)) return true;
+        return this.type !== MessageType5.AutoModerationAction && this.author.id === this.client.user.id || permissions.has(PermissionFlagsBits4.ManageMessages, false) && !this.guild.members.me.isCommunicationDisabled();
       }
       /**
        * Whether the message is bulk deletable by the client user
@@ -51076,7 +51076,7 @@ var require_Message = __commonJS({
        * channel.bulkDelete(messages.filter(message => message.bulkDeletable));
        */
       get bulkDeletable() {
-        return (this.inGuild() && Date.now() - this.createdTimestamp < MaxBulkDeletableMessageAge && this.deletable && this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits2.ManageMessages, false)) ?? false;
+        return (this.inGuild() && Date.now() - this.createdTimestamp < MaxBulkDeletableMessageAge && this.deletable && this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits4.ManageMessages, false)) ?? false;
       }
       /**
        * Whether the message is pinnable by the client user
@@ -51090,7 +51090,7 @@ var require_Message = __commonJS({
         if (!channel || channel.isVoiceBased() || !channel.viewable) return false;
         const permissions = channel?.permissionsFor(this.client.user);
         if (!permissions) return false;
-        return permissions.has(PermissionFlagsBits2.ReadMessageHistory | PermissionFlagsBits2.PinMessages);
+        return permissions.has(PermissionFlagsBits4.ReadMessageHistory | PermissionFlagsBits4.PinMessages);
       }
       /**
        * Fetches the Message this crosspost/reply/pin-add references, if available to the client
@@ -51111,10 +51111,10 @@ var require_Message = __commonJS({
        * @readonly
        */
       get crosspostable() {
-        const bitfield = PermissionFlagsBits2.SendMessages | (this.author.id === this.client.user.id ? PermissionsBitField3.DefaultBit : PermissionFlagsBits2.ManageMessages);
+        const bitfield = PermissionFlagsBits4.SendMessages | (this.author.id === this.client.user.id ? PermissionsBitField4.DefaultBit : PermissionFlagsBits4.ManageMessages);
         const { channel } = this;
         return Boolean(
-          channel?.type === ChannelType5.GuildAnnouncement && !this.flags.has(MessageFlags.Crossposted) && this.reference?.type !== MessageReferenceType.Forward && this.type === MessageType.Default && !this.poll && channel.viewable && channel.permissionsFor(this.client.user)?.has(bitfield, false)
+          channel?.type === ChannelType21.GuildAnnouncement && !this.flags.has(MessageFlags.Crossposted) && this.reference?.type !== MessageReferenceType.Forward && this.type === MessageType5.Default && !this.poll && channel.viewable && channel.permissionsFor(this.client.user)?.has(bitfield, false)
         );
       }
       /**
@@ -51283,7 +51283,7 @@ var require_Message = __commonJS({
        */
       async startThread(options = {}) {
         if (!this.channel) throw new DiscordjsError2(ErrorCodes2.ChannelNotCached);
-        if (![ChannelType5.GuildText, ChannelType5.GuildAnnouncement].includes(this.channel.type)) {
+        if (![ChannelType21.GuildText, ChannelType21.GuildAnnouncement].includes(this.channel.type)) {
           throw new DiscordjsError2(ErrorCodes2.MessageThreadParent);
         }
         if (this.hasThread) throw new DiscordjsError2(ErrorCodes2.MessageExistingThread);
@@ -51394,7 +51394,7 @@ var require_Webhook = __commonJS({
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
     var { lazy: lazy2 } = require_dist();
     var { DiscordSnowflake } = require_cjs();
-    var { Routes: Routes7, WebhookType } = require_v106();
+    var { Routes: Routes105, WebhookType } = require_v106();
     var MessagePayload = require_MessagePayload();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { resolveImage } = require_DataResolver();
@@ -51539,7 +51539,7 @@ var require_Webhook = __commonJS({
           thread_id: messagePayload.options.threadId,
           with_components: messagePayload.options.withComponents
         });
-        const d = await this.client.rest.post(Routes7.webhook(this.id, this.token), {
+        const d = await this.client.rest.post(Routes105.webhook(this.id, this.token), {
           body,
           files,
           query: query2,
@@ -51568,7 +51568,7 @@ var require_Webhook = __commonJS({
        */
       async sendSlackMessage(body) {
         if (!this.token) throw new DiscordjsError2(ErrorCodes2.WebhookTokenUnavailable);
-        const data = await this.client.rest.post(Routes7.webhookPlatform(this.id, this.token, "slack"), {
+        const data = await this.client.rest.post(Routes105.webhookPlatform(this.id, this.token, "slack"), {
           query: makeURLSearchParams2({ wait: true }),
           auth: false,
           body
@@ -51594,7 +51594,7 @@ var require_Webhook = __commonJS({
           avatar = await resolveImage(avatar);
         }
         channel &&= channel.id ?? channel;
-        const data = await this.client.rest.patch(Routes7.webhook(this.id, channel ? void 0 : this.token), {
+        const data = await this.client.rest.patch(Routes105.webhook(this.id, channel ? void 0 : this.token), {
           body: { name, avatar, channel_id: channel },
           reason,
           auth: !this.token || Boolean(channel)
@@ -51621,7 +51621,7 @@ var require_Webhook = __commonJS({
        */
       async fetchMessage(message, { threadId } = {}) {
         if (!this.token) throw new DiscordjsError2(ErrorCodes2.WebhookTokenUnavailable);
-        const data = await this.client.rest.get(Routes7.webhookMessage(this.id, this.token, message), {
+        const data = await this.client.rest.get(Routes105.webhookMessage(this.id, this.token, message), {
           query: threadId ? makeURLSearchParams2({ thread_id: threadId }) : void 0,
           auth: false
         });
@@ -51645,7 +51645,7 @@ var require_Webhook = __commonJS({
           with_components: messagePayload.options.withComponents
         });
         const d = await this.client.rest.patch(
-          Routes7.webhookMessage(this.id, this.token, typeof message === "string" ? message : message.id),
+          Routes105.webhookMessage(this.id, this.token, typeof message === "string" ? message : message.id),
           {
             body,
             files,
@@ -51680,7 +51680,7 @@ var require_Webhook = __commonJS({
       async deleteMessage(message, threadId) {
         if (!this.token) throw new DiscordjsError2(ErrorCodes2.WebhookTokenUnavailable);
         await this.client.rest.delete(
-          Routes7.webhookMessage(this.id, this.token, typeof message === "string" ? message : message.id),
+          Routes105.webhookMessage(this.id, this.token, typeof message === "string" ? message : message.id),
           {
             query: threadId ? makeURLSearchParams2({ thread_id: threadId }) : void 0,
             auth: false
@@ -51709,7 +51709,7 @@ var require_Webhook = __commonJS({
        * @readonly
        */
       get url() {
-        return this.client.options.rest.api + Routes7.webhook(this.id, this.token);
+        return this.client.options.rest.api + Routes105.webhook(this.id, this.token);
       }
       /**
        * A link to the webhook's avatar.
@@ -51871,7 +51871,7 @@ var require_WebhookClient = __commonJS({
 var require_VoiceState = __commonJS({
   "node_modules/discord.js/src/structures/VoiceState.js"(exports2, module2) {
     "use strict";
-    var { ChannelType: ChannelType5, Routes: Routes7 } = require_v106();
+    var { ChannelType: ChannelType21, Routes: Routes105 } = require_v106();
     var Base = require_Base();
     var { DiscordjsError: DiscordjsError2, DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var VoiceState = class extends Base {
@@ -52015,7 +52015,7 @@ var require_VoiceState = __commonJS({
        * @returns {Promise<VoiceState>}
        */
       async edit(options) {
-        if (this.channel?.type !== ChannelType5.GuildStageVoice) throw new DiscordjsError2(ErrorCodes2.VoiceNotStageChannel);
+        if (this.channel?.type !== ChannelType21.GuildStageVoice) throw new DiscordjsError2(ErrorCodes2.VoiceNotStageChannel);
         const target = this.client.user.id === this.id ? "@me" : this.id;
         if (target !== "@me" && options.requestToSpeak !== void 0) {
           throw new DiscordjsError2(ErrorCodes2.VoiceStateNotOwn);
@@ -52026,7 +52026,7 @@ var require_VoiceState = __commonJS({
         if (!["boolean", "undefined"].includes(typeof options.suppressed)) {
           throw new DiscordjsTypeError2(ErrorCodes2.VoiceStateInvalidType, "suppressed");
         }
-        await this.client.rest.patch(Routes7.guildVoiceState(this.guild.id, target), {
+        await this.client.rest.patch(Routes105.guildVoiceState(this.guild.id, target), {
           body: {
             channel_id: this.channelId,
             request_to_speak_timestamp: options.requestToSpeak ? (/* @__PURE__ */ new Date()).toISOString() : options.requestToSpeak === false ? null : void 0,
@@ -52099,7 +52099,7 @@ var require_GuildMemberRoleManager = __commonJS({
   "node_modules/discord.js/src/managers/GuildMemberRoleManager.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var DataManager = require_DataManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { Role } = require_Role();
@@ -52210,7 +52210,7 @@ var require_GuildMemberRoleManager = __commonJS({
               "Role, Snowflake or Array or Collection of Roles or Snowflakes"
             );
           }
-          await this.client.rest.put(Routes7.guildMemberRole(this.guild.id, this.member.id, roleOrRoles), { reason });
+          await this.client.rest.put(Routes105.guildMemberRole(this.guild.id, this.member.id, roleOrRoles), { reason });
           const clone2 = this.member._clone();
           clone2._roles = [...this.cache.keys(), roleOrRoles];
           return clone2;
@@ -52245,7 +52245,7 @@ var require_GuildMemberRoleManager = __commonJS({
               "Role, Snowflake or Array or Collection of Roles or Snowflakes"
             );
           }
-          await this.client.rest.delete(Routes7.guildMemberRole(this.guild.id, this.member.id, roleOrRoles), { reason });
+          await this.client.rest.delete(Routes105.guildMemberRole(this.guild.id, this.member.id, roleOrRoles), { reason });
           const clone2 = this.member._clone();
           const newRoles = this.cache.filter((role) => role.id !== roleOrRoles);
           clone2._roles = [...newRoles.keys()];
@@ -52304,14 +52304,14 @@ var require_GuildMemberFlagsBitField = __commonJS({
 var require_GuildMember = __commonJS({
   "node_modules/discord.js/src/structures/GuildMember.js"(exports2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits2 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits4 } = require_v106();
     var Base = require_Base();
     var VoiceState = require_VoiceState();
     var TextBasedChannel = require_TextBasedChannel();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var GuildMemberRoleManager = require_GuildMemberRoleManager();
     var { GuildMemberFlagsBitField } = require_GuildMemberFlagsBitField();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var { _transformCollectibles } = require_Transformers();
     var GuildMember = class extends Base {
       constructor(client, data, guild) {
@@ -52533,8 +52533,8 @@ var require_GuildMember = __commonJS({
        * @readonly
        */
       get permissions() {
-        if (this.user.id === this.guild.ownerId) return new PermissionsBitField3(PermissionsBitField3.All).freeze();
-        return new PermissionsBitField3(this.roles.cache.map((role) => role.permissions)).freeze();
+        if (this.user.id === this.guild.ownerId) return new PermissionsBitField4(PermissionsBitField4.All).freeze();
+        return new PermissionsBitField4(this.roles.cache.map((role) => role.permissions)).freeze();
       }
       /**
        * Whether the client user is above this user in the hierarchy, according to role position and guild ownership.
@@ -52556,7 +52556,7 @@ var require_GuildMember = __commonJS({
        */
       get kickable() {
         if (!this.guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits2.KickMembers);
+        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits4.KickMembers);
       }
       /**
        * Whether this member is bannable by the client user
@@ -52565,7 +52565,7 @@ var require_GuildMember = __commonJS({
        */
       get bannable() {
         if (!this.guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits2.BanMembers);
+        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits4.BanMembers);
       }
       /**
        * Whether this member is moderatable by the client user
@@ -52573,7 +52573,7 @@ var require_GuildMember = __commonJS({
        * @readonly
        */
       get moderatable() {
-        return !this.permissions.has(PermissionFlagsBits2.Administrator) && this.manageable && (this.guild.members.me?.permissions.has(PermissionFlagsBits2.ModerateMembers) ?? false);
+        return !this.permissions.has(PermissionFlagsBits4.Administrator) && this.manageable && (this.guild.members.me?.permissions.has(PermissionFlagsBits4.ModerateMembers) ?? false);
       }
       /**
        * Whether this member is currently timed out
@@ -52755,7 +52755,7 @@ var require_MessageManager = __commonJS({
     var process3 = __require("node:process");
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { Message } = require_Message();
@@ -52838,11 +52838,11 @@ var require_MessageManager = __commonJS({
           const existing = this.cache.get(message);
           if (existing && !existing.partial) return existing;
         }
-        const data = await this.client.rest.get(Routes7.channelMessage(this.channel.id, message));
+        const data = await this.client.rest.get(Routes105.channelMessage(this.channel.id, message));
         return this._add(data, cache);
       }
       async _fetchMany({ cache, ...apiOptions } = {}) {
-        const data = await this.client.rest.get(Routes7.channelMessages(this.channel.id), {
+        const data = await this.client.rest.get(Routes105.channelMessages(this.channel.id), {
           query: makeURLSearchParams2(apiOptions)
         });
         return data.reduce((_data, message) => _data.set(message.id, this._add(message, cache)), new Collection2());
@@ -52884,7 +52884,7 @@ var require_MessageManager = __commonJS({
        *   .catch(console.error);
        */
       async fetchPins({ cache, ...apiOptions } = {}) {
-        const data = await this.client.rest.get(Routes7.channelMessagesPins(this.channel.id), {
+        const data = await this.client.rest.get(Routes105.channelMessagesPins(this.channel.id), {
           query: makeURLSearchParams2({
             ...apiOptions,
             before: apiOptions.before && new Date(apiOptions.before).toISOString()
@@ -52917,7 +52917,7 @@ var require_MessageManager = __commonJS({
           );
           deprecationEmittedForFetchPinned = true;
         }
-        const data = await this.client.rest.get(Routes7.channelPins(this.channel.id));
+        const data = await this.client.rest.get(Routes105.channelPins(this.channel.id));
         const messages = new Collection2();
         for (const message of data) messages.set(message.id, this._add(message, cache));
         return messages;
@@ -52961,7 +52961,7 @@ var require_MessageManager = __commonJS({
         const messageId = this.resolveId(message);
         if (!messageId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "message", "MessageResolvable");
         const { body, files } = await (options instanceof MessagePayload ? options : MessagePayload.create(message instanceof Message ? message : this, options)).resolveBody().resolveFiles();
-        const d = await this.client.rest.patch(Routes7.channelMessage(this.channel.id, messageId), { body, files });
+        const d = await this.client.rest.patch(Routes105.channelMessage(this.channel.id, messageId), { body, files });
         const existing = this.cache.get(messageId);
         if (existing) {
           const clone2 = existing._clone();
@@ -52978,7 +52978,7 @@ var require_MessageManager = __commonJS({
       async crosspost(message) {
         message = this.resolveId(message);
         if (!message) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "message", "MessageResolvable");
-        const data = await this.client.rest.post(Routes7.channelMessageCrosspost(this.channel.id, message));
+        const data = await this.client.rest.post(Routes105.channelMessageCrosspost(this.channel.id, message));
         return this.cache.get(data.id) ?? this._add(data);
       }
       /**
@@ -52990,7 +52990,7 @@ var require_MessageManager = __commonJS({
       async pin(message, reason) {
         message = this.resolveId(message);
         if (!message) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "message", "MessageResolvable");
-        await this.client.rest.put(Routes7.channelMessagesPin(this.channel.id, message), { reason });
+        await this.client.rest.put(Routes105.channelMessagesPin(this.channel.id, message), { reason });
       }
       /**
        * Unpins a message from the channel's pinned messages, even if it's not cached.
@@ -53001,7 +53001,7 @@ var require_MessageManager = __commonJS({
       async unpin(message, reason) {
         message = this.resolveId(message);
         if (!message) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "message", "MessageResolvable");
-        await this.client.rest.delete(Routes7.channelMessagesPin(this.channel.id, message), { reason });
+        await this.client.rest.delete(Routes105.channelMessagesPin(this.channel.id, message), { reason });
       }
       /**
        * Adds a reaction to a message, even if it's not cached.
@@ -53015,7 +53015,7 @@ var require_MessageManager = __commonJS({
         emoji3 = resolvePartialEmoji(emoji3);
         if (!emoji3) throw new DiscordjsTypeError2(ErrorCodes2.EmojiType, "emoji", "EmojiIdentifierResolvable");
         const emojiId = emoji3.id ? `${emoji3.animated ? "a:" : ""}${emoji3.name}:${emoji3.id}` : encodeURIComponent(emoji3.name);
-        await this.client.rest.put(Routes7.channelMessageOwnReaction(this.channel.id, message, emojiId));
+        await this.client.rest.put(Routes105.channelMessageOwnReaction(this.channel.id, message, emojiId));
       }
       /**
        * Deletes a message, even if it's not cached.
@@ -53025,7 +53025,7 @@ var require_MessageManager = __commonJS({
       async delete(message) {
         message = this.resolveId(message);
         if (!message) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "message", "MessageResolvable");
-        await this.client.rest.delete(Routes7.channelMessage(this.channel.id, message));
+        await this.client.rest.delete(Routes105.channelMessage(this.channel.id, message));
       }
       /**
        * Ends a poll.
@@ -53033,7 +53033,7 @@ var require_MessageManager = __commonJS({
        * @returns {Promise<Message>}
        */
       async endPoll(messageId) {
-        const message = await this.client.rest.post(Routes7.expirePoll(this.channel.id, messageId));
+        const message = await this.client.rest.post(Routes105.expirePoll(this.channel.id, messageId));
         return this._add(message, false);
       }
       /**
@@ -53048,7 +53048,7 @@ var require_MessageManager = __commonJS({
        * @returns {Promise<Collection<Snowflake, User>>}
        */
       async fetchPollAnswerVoters({ messageId, answerId, after, limit }) {
-        const voters = await this.client.rest.get(Routes7.pollAnswerVoters(this.channel.id, messageId, answerId), {
+        const voters = await this.client.rest.get(Routes105.pollAnswerVoters(this.channel.id, messageId, answerId), {
           query: makeURLSearchParams2({ limit, after })
         });
         return voters.users.reduce((acc, user) => acc.set(user.id, this.client.users._add(user, false)), new Collection2());
@@ -53409,7 +53409,7 @@ var require_TextBasedChannel = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { DiscordSnowflake } = require_cjs();
-    var { InteractionType, Routes: Routes7 } = require_v106();
+    var { InteractionType, Routes: Routes105 } = require_v106();
     var { DiscordjsTypeError: DiscordjsTypeError2, DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { MaxBulkDeletableMessageAge } = require_Constants();
     var InteractionCollector = require_InteractionCollector();
@@ -53563,7 +53563,7 @@ var require_TextBasedChannel = __commonJS({
           messagePayload = MessagePayload.create(this, options).resolveBody();
         }
         const { body, files } = await messagePayload.resolveFiles();
-        const d = await this.client.rest.post(Routes7.channelMessages(this.id), { body, files });
+        const d = await this.client.rest.post(Routes105.channelMessages(this.id), { body, files });
         return this.messages.cache.get(d.id) ?? this.messages._add(d);
       }
       /**
@@ -53574,7 +53574,7 @@ var require_TextBasedChannel = __commonJS({
        * channel.sendTyping();
        */
       async sendTyping() {
-        await this.client.rest.post(Routes7.channelTyping(this.id));
+        await this.client.rest.post(Routes105.channelTyping(this.id));
       }
       /**
        * Creates a Message Collector.
@@ -53689,10 +53689,10 @@ var require_TextBasedChannel = __commonJS({
               },
               this
             );
-            await this.client.rest.delete(Routes7.channelMessage(this.id, messageIds[0]));
+            await this.client.rest.delete(Routes105.channelMessage(this.id, messageIds[0]));
             return message ? new Collection2([[message.id, message]]) : new Collection2();
           }
-          await this.client.rest.post(Routes7.channelBulkDelete(this.id), { body: { messages: messageIds } });
+          await this.client.rest.post(Routes105.channelBulkDelete(this.id), { body: { messages: messageIds } });
           return messageIds.reduce(
             (col, id) => col.set(
               id,
@@ -54124,7 +54124,7 @@ var require_PollAnswerVoterManager = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var User = require_User();
     var PollAnswerVoterManager = class extends CachedManager {
@@ -54145,7 +54145,7 @@ var require_PollAnswerVoterManager = __commonJS({
       async fetch({ after, limit } = {}) {
         const poll = this.answer.poll;
         const query2 = makeURLSearchParams2({ limit, after });
-        const data = await this.client.rest.get(Routes7.pollAnswerVoters(poll.channelId, poll.messageId, this.answer.id), {
+        const data = await this.client.rest.get(Routes105.pollAnswerVoters(poll.channelId, poll.messageId, this.answer.id), {
           query: query2
         });
         return data.users.reduce((coll, rawUser) => {
@@ -54372,7 +54372,7 @@ var require_Partials = __commonJS({
 var require_Action = __commonJS({
   "node_modules/discord.js/src/client/actions/Action.js"(exports2, module2) {
     "use strict";
-    var { ChannelType: ChannelType5 } = require_v106();
+    var { ChannelType: ChannelType21 } = require_v106();
     var { Poll } = require_Poll();
     var { PollAnswer } = require_PollAnswer();
     var Partials = require_Partials();
@@ -54394,7 +54394,7 @@ var require_Action = __commonJS({
           if (!data.recipients.some((existingRecipient) => recipient.id === existingRecipient.id)) {
             payloadData.recipients = [...data.recipients, recipient];
           }
-        } else if (data.type === ChannelType5.DM || data.type === ChannelType5.GroupDM) {
+        } else if (data.type === ChannelType21.DM || data.type === ChannelType21.GroupDM) {
           const recipient = data.author ?? data.user ?? { id: data.user_id };
           payloadData.recipients = [recipient];
         }
@@ -54820,7 +54820,7 @@ var require_DMChannel = __commonJS({
   "node_modules/discord.js/src/structures/DMChannel.js"(exports2, module2) {
     "use strict";
     var { userMention } = require_dist7();
-    var { ChannelType: ChannelType5 } = require_v106();
+    var { ChannelType: ChannelType21 } = require_v106();
     var { BaseChannel } = require_BaseChannel();
     var TextBasedChannel = require_TextBasedChannel();
     var DMMessageManager = require_DMMessageManager();
@@ -54828,7 +54828,7 @@ var require_DMChannel = __commonJS({
     var DMChannel = class extends BaseChannel {
       constructor(client, data) {
         super(client, data);
-        this.type = ChannelType5.DM;
+        this.type = ChannelType21.DM;
         this.messages = new DMMessageManager(this);
       }
       _patch(data) {
@@ -54936,7 +54936,7 @@ var require_DMChannel = __commonJS({
 var require_GuildForumThreadManager = __commonJS({
   "node_modules/discord.js/src/managers/GuildForumThreadManager.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var ThreadManager = require_ThreadManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var MessagePayload = require_MessagePayload();
@@ -54989,7 +54989,7 @@ var require_GuildForumThreadManager = __commonJS({
           throw new DiscordjsTypeError2(ErrorCodes2.GuildForumMessageRequired);
         }
         const { body, files } = await (message instanceof MessagePayload ? message : MessagePayload.create(this, message)).resolveBody().resolveFiles();
-        const data = await this.client.rest.post(Routes7.threads(this.channel.id), {
+        const data = await this.client.rest.post(Routes105.threads(this.channel.id), {
           body: {
             name,
             auto_archive_duration: autoArchiveDuration,
@@ -55277,7 +55277,7 @@ var require_ThreadMemberManager = __commonJS({
     var process3 = __require("node:process");
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var ThreadMember = require_ThreadMember();
@@ -55364,7 +55364,7 @@ var require_ThreadMemberManager = __commonJS({
         }
         const id = member === "@me" ? member : this.client.users.resolveId(member);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "member", "UserResolvable");
-        await this.client.rest.put(Routes7.threadMembers(this.thread.id, id), { reason });
+        await this.client.rest.put(Routes105.threadMembers(this.thread.id, id), { reason });
         return id;
       }
       /**
@@ -55380,7 +55380,7 @@ var require_ThreadMemberManager = __commonJS({
         }
         const id = member === "@me" ? member : this.client.users.resolveId(member);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "member", "UserResolvable");
-        await this.client.rest.delete(Routes7.threadMembers(this.thread.id, id), { reason });
+        await this.client.rest.delete(Routes105.threadMembers(this.thread.id, id), { reason });
         return id;
       }
       /**
@@ -55428,13 +55428,13 @@ var require_ThreadMemberManager = __commonJS({
           const existing = this.cache.get(member);
           if (existing) return existing;
         }
-        const data = await this.client.rest.get(Routes7.threadMembers(this.thread.id, member), {
+        const data = await this.client.rest.get(Routes105.threadMembers(this.thread.id, member), {
           query: makeURLSearchParams2({ with_member: withMember })
         });
         return this._add(data, cache);
       }
       async _fetchMany({ withMember, after, limit, cache } = {}) {
-        const data = await this.client.rest.get(Routes7.threadMembers(this.thread.id), {
+        const data = await this.client.rest.get(Routes105.threadMembers(this.thread.id), {
           query: makeURLSearchParams2({ with_member: withMember, after, limit })
         });
         return data.reduce((col, member) => col.set(member.user_id, this._add(member, cache)), new Collection2());
@@ -55450,7 +55450,7 @@ var require_ThreadChannel = __commonJS({
     "use strict";
     var { DiscordAPIError: DiscordAPIError2 } = require_dist5();
     var { lazy: lazy2 } = require_dist();
-    var { RESTJSONErrorCodes: RESTJSONErrorCodes2, ChannelFlags, ChannelType: ChannelType5, PermissionFlagsBits: PermissionFlagsBits2, Routes: Routes7 } = require_v106();
+    var { RESTJSONErrorCodes: RESTJSONErrorCodes2, ChannelFlags: ChannelFlags2, ChannelType: ChannelType21, PermissionFlagsBits: PermissionFlagsBits4, Routes: Routes105 } = require_v106();
     var { BaseChannel } = require_BaseChannel();
     var getThreadOnlyChannel = lazy2(() => require_ThreadOnlyChannel());
     var TextBasedChannel = require_TextBasedChannel();
@@ -55484,7 +55484,7 @@ var require_ThreadChannel = __commonJS({
         }
         if ("thread_metadata" in data) {
           this.locked = data.thread_metadata.locked ?? false;
-          this.invitable = this.type === ChannelType5.PrivateThread ? data.thread_metadata.invitable ?? false : null;
+          this.invitable = this.type === ChannelType21.PrivateThread ? data.thread_metadata.invitable ?? false : null;
           this.archived = data.thread_metadata.archived;
           this.autoArchiveDuration = data.thread_metadata.auto_archive_duration;
           this.archiveTimestamp = Date.parse(data.thread_metadata.archive_timestamp);
@@ -55498,7 +55498,7 @@ var require_ThreadChannel = __commonJS({
           this.archiveTimestamp ??= null;
           this.invitable ??= null;
         }
-        this._createdTimestamp ??= this.type === ChannelType5.PrivateThread ? super.createdTimestamp : null;
+        this._createdTimestamp ??= this.type === ChannelType21.PrivateThread ? super.createdTimestamp : null;
         if ("last_message_id" in data) {
           this.lastMessageId = data.last_message_id;
         } else {
@@ -55664,14 +55664,14 @@ var require_ThreadChannel = __commonJS({
        *   .catch(console.error);
        */
       async edit(options) {
-        const newData = await this.client.rest.patch(Routes7.channel(this.id), {
+        const newData = await this.client.rest.patch(Routes105.channel(this.id), {
           body: {
             name: options.name,
             archived: options.archived,
             auto_archive_duration: options.autoArchiveDuration,
             rate_limit_per_user: options.rateLimitPerUser,
             locked: options.locked,
-            invitable: this.type === ChannelType5.PrivateThread ? options.invitable : void 0,
+            invitable: this.type === ChannelType21.PrivateThread ? options.invitable : void 0,
             applied_tags: options.appliedTags,
             flags: "flags" in options ? ChannelFlagsBitField.resolve(options.flags) : void 0
           },
@@ -55718,7 +55718,7 @@ var require_ThreadChannel = __commonJS({
        * @returns {Promise<ThreadChannel>}
        */
       async setInvitable(invitable = true, reason) {
-        if (this.type !== ChannelType5.PrivateThread) {
+        if (this.type !== ChannelType21.PrivateThread) {
           throw new DiscordjsRangeError2(ErrorCodes2.ThreadInvitableType, this.type);
         }
         return this.edit({ invitable, reason });
@@ -55777,7 +55777,7 @@ var require_ThreadChannel = __commonJS({
        * @returns {Promise<ThreadChannel>}
        */
       pin(reason) {
-        return this.edit({ flags: this.flags.add(ChannelFlags.Pinned), reason });
+        return this.edit({ flags: this.flags.add(ChannelFlags2.Pinned), reason });
       }
       /**
        * Unpins this thread from the forum channel (only applicable to forum threads).
@@ -55785,7 +55785,7 @@ var require_ThreadChannel = __commonJS({
        * @returns {Promise<ThreadChannel>}
        */
       unpin(reason) {
-        return this.edit({ flags: this.flags.remove(ChannelFlags.Pinned), reason });
+        return this.edit({ flags: this.flags.remove(ChannelFlags2.Pinned), reason });
       }
       /**
        * Whether the client user is a member of the thread.
@@ -55801,7 +55801,7 @@ var require_ThreadChannel = __commonJS({
        * @readonly
        */
       get editable() {
-        return this.ownerId === this.client.user.id && (this.type !== ChannelType5.PrivateThread || this.joined) || this.manageable;
+        return this.ownerId === this.client.user.id && (this.type !== ChannelType21.PrivateThread || this.joined) || this.manageable;
       }
       /**
        * Whether the thread is joinable by the client user
@@ -55810,7 +55810,7 @@ var require_ThreadChannel = __commonJS({
        */
       get joinable() {
         return !this.archived && !this.joined && this.permissionsFor(this.client.user)?.has(
-          this.type === ChannelType5.PrivateThread ? PermissionFlagsBits2.ManageThreads : PermissionFlagsBits2.ViewChannel,
+          this.type === ChannelType21.PrivateThread ? PermissionFlagsBits4.ManageThreads : PermissionFlagsBits4.ViewChannel,
           false
         );
       }
@@ -55822,8 +55822,8 @@ var require_ThreadChannel = __commonJS({
       get manageable() {
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits2.Administrator, false)) return true;
-        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits2.ManageThreads, false);
+        if (permissions.has(PermissionFlagsBits4.Administrator, false)) return true;
+        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits4.ManageThreads, false);
       }
       /**
        * Whether the thread is viewable by the client user
@@ -55834,7 +55834,7 @@ var require_ThreadChannel = __commonJS({
         if (this.client.user.id === this.guild.ownerId) return true;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        return permissions.has(PermissionFlagsBits2.ViewChannel, false);
+        return permissions.has(PermissionFlagsBits4.ViewChannel, false);
       }
       /**
        * Whether the client user can send messages in this thread
@@ -55844,8 +55844,8 @@ var require_ThreadChannel = __commonJS({
       get sendable() {
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits2.Administrator, false)) return true;
-        return !(this.archived && this.locked && !this.manageable) && (this.type !== ChannelType5.PrivateThread || this.joined || this.manageable) && permissions.has(PermissionFlagsBits2.SendMessagesInThreads, false) && this.guild.members.me.communicationDisabledUntilTimestamp < Date.now();
+        if (permissions.has(PermissionFlagsBits4.Administrator, false)) return true;
+        return !(this.archived && this.locked && !this.manageable) && (this.type !== ChannelType21.PrivateThread || this.joined || this.manageable) && permissions.has(PermissionFlagsBits4.SendMessagesInThreads, false) && this.guild.members.me.communicationDisabledUntilTimestamp < Date.now();
       }
       /**
        * Whether the thread is unarchivable by the client user
@@ -55903,7 +55903,7 @@ var require_ThreadManager = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var ThreadChannel = require_ThreadChannel();
@@ -56007,9 +56007,9 @@ var require_ThreadManager = __commonJS({
        * @returns {Promise<FetchedThreadsMore>}
        */
       async fetchArchived({ type = "public", fetchAll = false, before, limit } = {}, cache = true) {
-        let path2 = Routes7.channelThreads(this.channel.id, type);
+        let path2 = Routes105.channelThreads(this.channel.id, type);
         if (type === "private" && !fetchAll) {
-          path2 = Routes7.channelJoinedArchivedThreads(this.channel.id);
+          path2 = Routes105.channelJoinedArchivedThreads(this.channel.id);
         }
         let timestamp;
         let id;
@@ -56068,7 +56068,7 @@ var require_ThreadManager = __commonJS({
 var require_GuildTextThreadManager = __commonJS({
   "node_modules/discord.js/src/managers/GuildTextThreadManager.js"(exports2, module2) {
     "use strict";
-    var { ChannelType: ChannelType5, Routes: Routes7 } = require_v106();
+    var { ChannelType: ChannelType21, Routes: Routes105 } = require_v106();
     var ThreadManager = require_ThreadManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var GuildTextThreadManager = class extends ThreadManager {
@@ -56124,20 +56124,20 @@ var require_GuildTextThreadManager = __commonJS({
         reason,
         rateLimitPerUser
       } = {}) {
-        let resolvedType = this.channel.type === ChannelType5.GuildAnnouncement ? ChannelType5.AnnouncementThread : ChannelType5.PublicThread;
+        let resolvedType = this.channel.type === ChannelType21.GuildAnnouncement ? ChannelType21.AnnouncementThread : ChannelType21.PublicThread;
         let startMessageId;
         if (startMessage) {
           startMessageId = this.channel.messages.resolveId(startMessage);
           if (!startMessageId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "startMessage", "MessageResolvable");
-        } else if (this.channel.type !== ChannelType5.GuildAnnouncement) {
+        } else if (this.channel.type !== ChannelType21.GuildAnnouncement) {
           resolvedType = type ?? resolvedType;
         }
-        const data = await this.client.rest.post(Routes7.threads(this.channel.id, startMessageId), {
+        const data = await this.client.rest.post(Routes105.threads(this.channel.id, startMessageId), {
           body: {
             name,
             auto_archive_duration: autoArchiveDuration,
             type: resolvedType,
-            invitable: resolvedType === ChannelType5.PrivateThread ? invitable : void 0,
+            invitable: resolvedType === ChannelType21.PrivateThread ? invitable : void 0,
             rate_limit_per_user: rateLimitPerUser
           },
           reason
@@ -56310,7 +56310,7 @@ var require_BaseGuildTextChannel = __commonJS({
 var require_NewsChannel = __commonJS({
   "node_modules/discord.js/src/structures/NewsChannel.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var BaseGuildTextChannel = require_BaseGuildTextChannel();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var NewsChannel = class extends BaseGuildTextChannel {
@@ -56329,7 +56329,7 @@ var require_NewsChannel = __commonJS({
       async addFollower(channel, reason) {
         const channelId = this.guild.channels.resolveId(channel);
         if (!channelId) throw new DiscordjsError2(ErrorCodes2.GuildChannelResolve);
-        await this.client.rest.post(Routes7.channelFollowers(this.id), { body: { webhook_channel_id: channelId }, reason });
+        await this.client.rest.post(Routes105.channelFollowers(this.id), { body: { webhook_channel_id: channelId }, reason });
         return this;
       }
     };
@@ -56342,7 +56342,7 @@ var require_BaseGuildVoiceChannel = __commonJS({
   "node_modules/discord.js/src/structures/BaseGuildVoiceChannel.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { PermissionFlagsBits: PermissionFlagsBits2 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits4 } = require_v106();
     var GuildChannel = require_GuildChannel();
     var TextBasedChannel = require_TextBasedChannel();
     var GuildMessageManager = require_GuildMessageManager();
@@ -56413,8 +56413,8 @@ var require_BaseGuildVoiceChannel = __commonJS({
         if (!this.viewable) return false;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits2.Administrator, false)) return true;
-        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits2.Connect, false);
+        if (permissions.has(PermissionFlagsBits4.Administrator, false)) return true;
+        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits4.Connect, false);
       }
       /**
        * Creates an invite to this guild channel.
@@ -56598,7 +56598,7 @@ var require_TextChannel = __commonJS({
 var require_VoiceChannel = __commonJS({
   "node_modules/discord.js/src/structures/VoiceChannel.js"(exports2, module2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits2, Routes: Routes7 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits4, Routes: Routes105 } = require_v106();
     var BaseGuildVoiceChannel = require_BaseGuildVoiceChannel();
     var VoiceChannel = class extends BaseGuildVoiceChannel {
       /**
@@ -56608,7 +56608,7 @@ var require_VoiceChannel = __commonJS({
        */
       get joinable() {
         if (!super.joinable) return false;
-        if (this.full && !this.permissionsFor(this.client.user).has(PermissionFlagsBits2.MoveMembers, false)) return false;
+        if (this.full && !this.permissionsFor(this.client.user).has(PermissionFlagsBits4.MoveMembers, false)) return false;
         return true;
       }
       /**
@@ -56619,8 +56619,8 @@ var require_VoiceChannel = __commonJS({
       get speakable() {
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits2.Administrator, false)) return true;
-        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits2.Speak, false);
+        if (permissions.has(PermissionFlagsBits4.Administrator, false)) return true;
+        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits4.Speak, false);
       }
       /**
        * @typedef {Object} SendSoundboardSoundOptions
@@ -56633,7 +56633,7 @@ var require_VoiceChannel = __commonJS({
        * @returns {Promise<void>}
        */
       async sendSoundboardSound(sound) {
-        await this.client.rest.post(Routes7.sendSoundboardSound(this.id), {
+        await this.client.rest.post(Routes105.sendSoundboardSound(this.id), {
           body: {
             sound_id: sound.soundId,
             source_guild_id: sound.guildId ?? void 0
@@ -56804,7 +56804,7 @@ var require_Channels = __commonJS({
   "node_modules/discord.js/src/util/Channels.js"(exports2, module2) {
     "use strict";
     var { lazy: lazy2 } = require_dist();
-    var { ChannelType: ChannelType5 } = require_v106();
+    var { ChannelType: ChannelType21 } = require_v106();
     var getCategoryChannel = lazy2(() => require_CategoryChannel());
     var getDMChannel = lazy2(() => require_DMChannel());
     var getNewsChannel = lazy2(() => require_NewsChannel());
@@ -56819,49 +56819,49 @@ var require_Channels = __commonJS({
     function createChannel(client, data, guild, { allowUnknownGuild } = {}) {
       let channel;
       if (!data.guild_id && !guild) {
-        if (data.recipients && data.type !== ChannelType5.GroupDM || data.type === ChannelType5.DM) {
+        if (data.recipients && data.type !== ChannelType21.GroupDM || data.type === ChannelType21.DM) {
           channel = new (getDMChannel())(client, data);
-        } else if (data.type === ChannelType5.GroupDM) {
+        } else if (data.type === ChannelType21.GroupDM) {
           channel = new (getPartialGroupDMChannel())(client, data);
         }
       } else {
         guild ??= client.guilds.cache.get(data.guild_id);
         if (guild || allowUnknownGuild) {
           switch (data.type) {
-            case ChannelType5.GuildText: {
+            case ChannelType21.GuildText: {
               channel = new (getTextChannel())(guild, data, client);
               break;
             }
-            case ChannelType5.GuildVoice: {
+            case ChannelType21.GuildVoice: {
               channel = new (getVoiceChannel())(guild, data, client);
               break;
             }
-            case ChannelType5.GuildCategory: {
+            case ChannelType21.GuildCategory: {
               channel = new (getCategoryChannel())(guild, data, client);
               break;
             }
-            case ChannelType5.GuildAnnouncement: {
+            case ChannelType21.GuildAnnouncement: {
               channel = new (getNewsChannel())(guild, data, client);
               break;
             }
-            case ChannelType5.GuildStageVoice: {
+            case ChannelType21.GuildStageVoice: {
               channel = new (getStageChannel())(guild, data, client);
               break;
             }
-            case ChannelType5.AnnouncementThread:
-            case ChannelType5.PublicThread:
-            case ChannelType5.PrivateThread: {
+            case ChannelType21.AnnouncementThread:
+            case ChannelType21.PublicThread:
+            case ChannelType21.PrivateThread: {
               channel = new (getThreadChannel())(guild, data, client);
               if (!allowUnknownGuild) channel.parent?.threads.cache.set(channel.id, channel);
               break;
             }
-            case ChannelType5.GuildDirectory:
+            case ChannelType21.GuildDirectory:
               channel = new (getDirectoryChannel())(guild, data, client);
               break;
-            case ChannelType5.GuildForum:
+            case ChannelType21.GuildForum:
               channel = new (getForumChannel())(guild, data, client);
               break;
-            case ChannelType5.GuildMedia:
+            case ChannelType21.GuildMedia:
               channel = new (getMediaChannel())(guild, data, client);
               break;
           }
@@ -57277,7 +57277,7 @@ var require_GuildOnboardingPrompt = __commonJS({
 var require_Integration = __commonJS({
   "node_modules/discord.js/src/structures/Integration.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var Base = require_Base();
     var IntegrationApplication = require_IntegrationApplication();
     var Integration = class extends Base {
@@ -57371,7 +57371,7 @@ var require_Integration = __commonJS({
        * @param {string} [reason] Reason for deleting this integration
        */
       async delete(reason) {
-        await this.client.rest.delete(Routes7.guildIntegration(this.guild.id, this.id), { reason });
+        await this.client.rest.delete(Routes105.guildIntegration(this.guild.id, this.id), { reason });
         return this;
       }
       toJSON() {
@@ -58786,7 +58786,7 @@ var require_CommandInteractionOptionResolver = __commonJS({
 var require_AutocompleteInteraction = __commonJS({
   "node_modules/discord.js/src/structures/AutocompleteInteraction.js"(exports2, module2) {
     "use strict";
-    var { InteractionResponseType, Routes: Routes7 } = require_v106();
+    var { InteractionResponseType, Routes: Routes105 } = require_v106();
     var BaseInteraction = require_BaseInteraction();
     var CommandInteractionOptionResolver = require_CommandInteractionOptionResolver();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
@@ -58825,7 +58825,7 @@ var require_AutocompleteInteraction = __commonJS({
        */
       async respond(options) {
         if (this.responded) throw new DiscordjsError2(ErrorCodes2.InteractionAlreadyReplied);
-        await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           body: {
             type: InteractionResponseType.ApplicationCommandAutocompleteResult,
             data: {
@@ -59013,7 +59013,7 @@ var require_InteractionResponses = __commonJS({
     var { deprecate } = __require("node:util");
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
     var { isJSONEncodable } = require_dist();
-    var { InteractionResponseType, MessageFlags, Routes: Routes7, InteractionType } = require_v106();
+    var { InteractionResponseType, MessageFlags, Routes: Routes105, InteractionType } = require_v106();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var MessageFlagsBitField = require_MessageFlagsBitField();
     var InteractionCallbackResponse = require_InteractionCallbackResponse();
@@ -59109,7 +59109,7 @@ var require_InteractionResponses = __commonJS({
         if (options.ephemeral) {
           flags.add(MessageFlags.Ephemeral);
         }
-        const response = await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        const response = await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           body: {
             type: InteractionResponseType.DeferredChannelMessageWithSource,
             data: {
@@ -59166,7 +59166,7 @@ var require_InteractionResponses = __commonJS({
         if (options instanceof MessagePayload) messagePayload = options;
         else messagePayload = MessagePayload.create(this, options);
         const { body: data, files } = await messagePayload.resolveBody().resolveFiles();
-        const response = await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        const response = await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           body: {
             type: InteractionResponseType.ChannelMessageWithSource,
             data
@@ -59262,7 +59262,7 @@ var require_InteractionResponses = __commonJS({
             deprecationEmittedForFetchReplyOption = true;
           }
         }
-        const response = await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        const response = await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           body: {
             type: InteractionResponseType.DeferredMessageUpdate
           },
@@ -59300,7 +59300,7 @@ var require_InteractionResponses = __commonJS({
         if (options instanceof MessagePayload) messagePayload = options;
         else messagePayload = MessagePayload.create(this, options);
         const { body: data, files } = await messagePayload.resolveBody().resolveFiles();
-        const response = await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        const response = await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           body: {
             type: InteractionResponseType.UpdateMessage,
             data
@@ -59319,7 +59319,7 @@ var require_InteractionResponses = __commonJS({
        */
       async launchActivity({ withResponse } = {}) {
         if (this.deferred || this.replied) throw new DiscordjsError2(ErrorCodes2.InteractionAlreadyReplied);
-        const response = await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        const response = await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           query: makeURLSearchParams2({ with_response: withResponse ?? false }),
           body: {
             type: InteractionResponseType.LaunchActivity
@@ -59337,7 +59337,7 @@ var require_InteractionResponses = __commonJS({
        */
       async showModal(modal, options = {}) {
         if (this.deferred || this.replied) throw new DiscordjsError2(ErrorCodes2.InteractionAlreadyReplied);
-        const response = await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        const response = await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           body: {
             type: InteractionResponseType.Modal,
             data: isJSONEncodable(modal) ? modal.toJSON() : this.client.options.jsonTransformer(modal)
@@ -59356,7 +59356,7 @@ var require_InteractionResponses = __commonJS({
        */
       async sendPremiumRequired() {
         if (this.deferred || this.replied) throw new DiscordjsError2(ErrorCodes2.InteractionAlreadyReplied);
-        await this.client.rest.post(Routes7.interactionCallback(this.id, this.token), {
+        await this.client.rest.post(Routes105.interactionCallback(this.id, this.token), {
           body: {
             type: InteractionResponseType.PremiumRequired
           },
@@ -67885,7 +67885,7 @@ var require_RATE_LIMITED = __commonJS({
 var require_ClientUser = __commonJS({
   "node_modules/discord.js/src/structures/ClientUser.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var User = require_User();
     var { resolveImage } = require_DataResolver();
     var ClientUser = class extends User {
@@ -67922,7 +67922,7 @@ var require_ClientUser = __commonJS({
        * @returns {Promise<ClientUser>}
        */
       async edit({ username, avatar, banner }) {
-        const data = await this.client.rest.patch(Routes7.user(), {
+        const data = await this.client.rest.patch(Routes105.user(), {
           body: {
             username,
             avatar: avatar && await resolveImage(avatar),
@@ -68810,7 +68810,7 @@ var require_ChannelManager = __commonJS({
   "node_modules/discord.js/src/managers/ChannelManager.js"(exports2, module2) {
     "use strict";
     var process3 = __require("node:process");
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { BaseChannel } = require_BaseChannel();
     var { createChannel } = require_Channels();
@@ -68911,7 +68911,7 @@ var require_ChannelManager = __commonJS({
           const existing = this.cache.get(id);
           if (existing && !existing.partial) return existing;
         }
-        const data = await this.client.rest.get(Routes7.channel(id));
+        const data = await this.client.rest.get(Routes105.channel(id));
         return this._add(data, null, { cache, allowUnknownGuild });
       }
     };
@@ -69287,7 +69287,7 @@ var require_GuildPreview = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { DiscordSnowflake } = require_cjs();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var Base = require_Base();
     var GuildPreviewEmoji = require_GuildPreviewEmoji();
     var { Sticker: Sticker2 } = require_Sticker();
@@ -69383,7 +69383,7 @@ var require_GuildPreview = __commonJS({
        * @returns {Promise<GuildPreview>}
        */
       async fetch() {
-        const data = await this.client.rest.get(Routes7.guildPreview(this.id));
+        const data = await this.client.rest.get(Routes105.guildPreview(this.id));
         this._patch(data);
         return this;
       }
@@ -69413,7 +69413,7 @@ var require_AutoModerationRuleManager = __commonJS({
   "node_modules/discord.js/src/managers/AutoModerationRuleManager.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var AutoModerationRule = require_AutoModerationRule();
     var AutoModerationRuleManager = class extends CachedManager {
@@ -69512,7 +69512,7 @@ var require_AutoModerationRuleManager = __commonJS({
         exemptChannels,
         reason
       }) {
-        const data = await this.client.rest.post(Routes7.guildAutoModerationRules(this.guild.id), {
+        const data = await this.client.rest.post(Routes105.guildAutoModerationRules(this.guild.id), {
           body: {
             name,
             event_type: eventType,
@@ -69564,7 +69564,7 @@ var require_AutoModerationRuleManager = __commonJS({
        */
       async edit(autoModerationRule, { name, eventType, triggerMetadata, actions, enabled, exemptRoles, exemptChannels, reason }) {
         const autoModerationRuleId = this.resolveId(autoModerationRule);
-        const data = await this.client.rest.patch(Routes7.guildAutoModerationRule(this.guild.id, autoModerationRuleId), {
+        const data = await this.client.rest.patch(Routes105.guildAutoModerationRule(this.guild.id, autoModerationRuleId), {
           body: {
             name,
             event_type: eventType,
@@ -69643,11 +69643,11 @@ var require_AutoModerationRuleManager = __commonJS({
           const existing = this.cache.get(autoModerationRule);
           if (existing) return existing;
         }
-        const data = await this.client.rest.get(Routes7.guildAutoModerationRule(this.guild.id, autoModerationRule));
+        const data = await this.client.rest.get(Routes105.guildAutoModerationRule(this.guild.id, autoModerationRule));
         return this._add(data, cache);
       }
       async _fetchMany(options = {}) {
-        const data = await this.client.rest.get(Routes7.guildAutoModerationRules(this.guild.id));
+        const data = await this.client.rest.get(Routes105.guildAutoModerationRules(this.guild.id));
         return data.reduce(
           (col, autoModerationRule) => col.set(autoModerationRule.id, this._add(autoModerationRule, options.cache)),
           new Collection2()
@@ -69661,7 +69661,7 @@ var require_AutoModerationRuleManager = __commonJS({
        */
       async delete(autoModerationRule, reason) {
         const autoModerationRuleId = this.resolveId(autoModerationRule);
-        await this.client.rest.delete(Routes7.guildAutoModerationRule(this.guild.id, autoModerationRuleId), { reason });
+        await this.client.rest.delete(Routes105.guildAutoModerationRule(this.guild.id, autoModerationRuleId), { reason });
       }
     };
     module2.exports = AutoModerationRuleManager;
@@ -69692,7 +69692,7 @@ var require_GuildBanManager = __commonJS({
     var process3 = __require("node:process");
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var GuildBan = require_GuildBan();
@@ -69783,11 +69783,11 @@ var require_GuildBanManager = __commonJS({
           const existing = this.cache.get(user);
           if (existing && !existing.partial) return existing;
         }
-        const data = await this.client.rest.get(Routes7.guildBan(this.guild.id, user));
+        const data = await this.client.rest.get(Routes105.guildBan(this.guild.id, user));
         return this._add(data, cache);
       }
       async _fetchMany({ cache, ...apiOptions } = {}) {
-        const data = await this.client.rest.get(Routes7.guildBans(this.guild.id), {
+        const data = await this.client.rest.get(Routes105.guildBans(this.guild.id), {
           query: makeURLSearchParams2(apiOptions)
         });
         return data.reduce((col, ban) => col.set(ban.user.id, this._add(ban, cache)), new Collection2());
@@ -69826,7 +69826,7 @@ var require_GuildBanManager = __commonJS({
           );
           deprecationEmittedForDeleteMessageDays = true;
         }
-        await this.client.rest.put(Routes7.guildBan(this.guild.id, id), {
+        await this.client.rest.put(Routes105.guildBan(this.guild.id, id), {
           body: {
             delete_message_seconds: options.deleteMessageSeconds ?? (options.deleteMessageDays ? options.deleteMessageDays * 24 * 60 * 60 : void 0)
           },
@@ -69853,7 +69853,7 @@ var require_GuildBanManager = __commonJS({
       async remove(user, reason) {
         const id = this.client.users.resolveId(user);
         if (!id) throw new DiscordjsError2(ErrorCodes2.BanResolveId);
-        await this.client.rest.delete(Routes7.guildBan(this.guild.id, id), { reason });
+        await this.client.rest.delete(Routes105.guildBan(this.guild.id, id), { reason });
         return this.client.users.resolve(user);
       }
       /**
@@ -69890,7 +69890,7 @@ var require_GuildBanManager = __commonJS({
         if (typeof options !== "object") throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "options", "object", true);
         const userIds = users.map((user) => this.client.users.resolveId(user));
         if (userIds.length === 0) throw new DiscordjsError2(ErrorCodes2.BulkBanUsersOptionEmpty);
-        const result = await this.client.rest.post(Routes7.guildBulkBan(this.guild.id), {
+        const result = await this.client.rest.post(Routes105.guildBulkBan(this.guild.id), {
           body: { delete_message_seconds: options.deleteMessageSeconds, user_ids: userIds },
           reason: options.reason
         });
@@ -69907,7 +69907,7 @@ var require_GuildChannelManager = __commonJS({
     "use strict";
     var process3 = __require("node:process");
     var { Collection: Collection2 } = require_dist6();
-    var { ChannelType: ChannelType5, Routes: Routes7 } = require_v106();
+    var { ChannelType: ChannelType21, Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var GuildTextThreadManager = require_GuildTextThreadManager();
     var { DiscordjsError: DiscordjsError2, DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
@@ -70004,7 +70004,7 @@ var require_GuildChannelManager = __commonJS({
         if (!targetChannelId) {
           throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "targetChannel", "TextChannelResolvable");
         }
-        const { webhook_id } = await this.client.rest.post(Routes7.channelFollowers(channelId), {
+        const { webhook_id } = await this.client.rest.post(Routes105.channelFollowers(channelId), {
           body: { webhook_channel_id: targetChannelId },
           reason
         });
@@ -70060,7 +70060,7 @@ var require_GuildChannelManager = __commonJS({
       }) {
         parent &&= this.client.channels.resolveId(parent);
         permissionOverwrites &&= permissionOverwrites.map((overwrite) => PermissionOverwrites.resolve(overwrite, this.guild));
-        const data = await this.client.rest.post(Routes7.guildChannels(this.guild.id), {
+        const data = await this.client.rest.post(Routes105.guildChannels(this.guild.id), {
           body: {
             name,
             topic,
@@ -70109,7 +70109,7 @@ var require_GuildChannelManager = __commonJS({
         const id = this.resolveId(channel);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "channel", "GuildChannelResolvable");
         const resolvedImage = await resolveImage(avatar);
-        const data = await this.client.rest.post(Routes7.channelWebhooks(id), {
+        const data = await this.client.rest.post(Routes105.channelWebhooks(id), {
           body: {
             name,
             avatar: resolvedImage
@@ -70170,7 +70170,7 @@ var require_GuildChannelManager = __commonJS({
         if (options.lockPermissions) {
           if (parentId) {
             const newParent = this.cache.get(parentId);
-            if (newParent?.type === ChannelType5.GuildCategory) {
+            if (newParent?.type === ChannelType21.GuildCategory) {
               permission_overwrites = newParent.permissionOverwrites.cache.map(
                 (overwrite) => PermissionOverwrites.resolve(overwrite, this.guild)
               );
@@ -70181,7 +70181,7 @@ var require_GuildChannelManager = __commonJS({
             );
           }
         }
-        const newData = await this.client.rest.patch(Routes7.channel(resolvedChannel.id), {
+        const newData = await this.client.rest.patch(Routes105.channel(resolvedChannel.id), {
           body: {
             name: options.name,
             type: options.type,
@@ -70228,7 +70228,7 @@ var require_GuildChannelManager = __commonJS({
           relative,
           this.guild._sortedChannels(channel),
           this.client,
-          Routes7.guildChannels(this.guild.id),
+          Routes105.guildChannels(this.guild.id),
           reason
         );
         this.client.actions.GuildChannelsPositionUpdate.handle({
@@ -70259,11 +70259,11 @@ var require_GuildChannelManager = __commonJS({
           if (existing) return existing;
         }
         if (id) {
-          const data2 = await this.client.rest.get(Routes7.channel(id));
+          const data2 = await this.client.rest.get(Routes105.channel(id));
           if (this.guild.id !== data2.guild_id) throw new DiscordjsError2(ErrorCodes2.GuildChannelUnowned);
           return this.client.channels._add(data2, this.guild, { cache });
         }
-        const data = await this.client.rest.get(Routes7.guildChannels(this.guild.id));
+        const data = await this.client.rest.get(Routes105.guildChannels(this.guild.id));
         const channels = new Collection2();
         for (const channel of data) channels.set(channel.id, this.client.channels._add(channel, this.guild, { cache }));
         return channels;
@@ -70281,7 +70281,7 @@ var require_GuildChannelManager = __commonJS({
       async fetchWebhooks(channel) {
         const id = this.resolveId(channel);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "channel", "GuildChannelResolvable");
-        const data = await this.client.rest.get(Routes7.channelWebhooks(id));
+        const data = await this.client.rest.get(Routes105.channelWebhooks(id));
         return data.reduce((hooks, hook) => hooks.set(hook.id, new Webhook2(this.client, hook)), new Collection2());
       }
       /**
@@ -70315,7 +70315,7 @@ var require_GuildChannelManager = __commonJS({
           lock_permissions: channelPosition.lockPermissions,
           parent_id: channelPosition.parent !== void 0 ? this.resolveId(channelPosition.parent) : void 0
         }));
-        await this.client.rest.patch(Routes7.guildChannels(this.guild.id), { body: channelPositions });
+        await this.client.rest.patch(Routes105.guildChannels(this.guild.id), { body: channelPositions });
         return this.client.actions.GuildChannelsPositionUpdate.handle({
           guild_id: this.guild.id,
           channels: channelPositions
@@ -70347,7 +70347,7 @@ var require_GuildChannelManager = __commonJS({
        * @returns {Promise<RESTGetAPIGuildThreadsResult>}
        */
       rawFetchGuildActiveThreads() {
-        return this.client.rest.get(Routes7.guildActiveThreads(this.guild.id));
+        return this.client.rest.get(Routes105.guildActiveThreads(this.guild.id));
       }
       /**
        * Deletes the channel.
@@ -70363,7 +70363,7 @@ var require_GuildChannelManager = __commonJS({
       async delete(channel, reason) {
         const id = this.resolveId(channel);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "channel", "GuildChannelResolvable");
-        await this.client.rest.delete(Routes7.channel(id), { reason });
+        await this.client.rest.delete(Routes105.channel(id), { reason });
         this.client.actions.ChannelDelete.handle({ id });
       }
     };
@@ -70376,7 +70376,7 @@ var require_GuildEmojiManager = __commonJS({
   "node_modules/discord.js/src/managers/GuildEmojiManager.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7, PermissionFlagsBits: PermissionFlagsBits2 } = require_v106();
+    var { Routes: Routes105, PermissionFlagsBits: PermissionFlagsBits4 } = require_v106();
     var BaseGuildEmojiManager2 = require_BaseGuildEmojiManager();
     var { DiscordjsError: DiscordjsError2, DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { resolveImage } = require_DataResolver();
@@ -70433,7 +70433,7 @@ var require_GuildEmojiManager = __commonJS({
             body.roles.push(resolvedRole);
           }
         }
-        const emoji3 = await this.client.rest.post(Routes7.guildEmojis(this.guild.id), { body, reason });
+        const emoji3 = await this.client.rest.post(Routes105.guildEmojis(this.guild.id), { body, reason });
         return this.client.actions.GuildEmojiCreate.handle(this.guild, emoji3).emoji;
       }
       /**
@@ -70458,10 +70458,10 @@ var require_GuildEmojiManager = __commonJS({
             const existing = this.cache.get(id);
             if (existing) return existing;
           }
-          const emoji3 = await this.client.rest.get(Routes7.guildEmoji(this.guild.id, id));
+          const emoji3 = await this.client.rest.get(Routes105.guildEmoji(this.guild.id, id));
           return this._add(emoji3, cache);
         }
-        const data = await this.client.rest.get(Routes7.guildEmojis(this.guild.id));
+        const data = await this.client.rest.get(Routes105.guildEmojis(this.guild.id));
         const emojis = new Collection2();
         for (const emoji3 of data) emojis.set(emoji3.id, this._add(emoji3, cache));
         return emojis;
@@ -70475,7 +70475,7 @@ var require_GuildEmojiManager = __commonJS({
       async delete(emoji3, reason) {
         const id = this.resolveId(emoji3);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "emoji", "EmojiResolvable", true);
-        await this.client.rest.delete(Routes7.guildEmoji(this.guild.id, id), { reason });
+        await this.client.rest.delete(Routes105.guildEmoji(this.guild.id, id), { reason });
       }
       /**
        * Edits an emoji.
@@ -70487,7 +70487,7 @@ var require_GuildEmojiManager = __commonJS({
         const id = this.resolveId(emoji3);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "emoji", "EmojiResolvable", true);
         const roles = options.roles?.map((role) => this.guild.roles.resolveId(role));
-        const newData = await this.client.rest.patch(Routes7.guildEmoji(this.guild.id, id), {
+        const newData = await this.client.rest.patch(Routes105.guildEmoji(this.guild.id, id), {
           body: {
             name: options.name,
             roles
@@ -70515,10 +70515,10 @@ var require_GuildEmojiManager = __commonJS({
         }
         const { me } = this.guild.members;
         if (!me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        if (!me.permissions.any(PermissionFlagsBits2.CreateGuildExpressions | PermissionFlagsBits2.ManageGuildExpressions)) {
+        if (!me.permissions.any(PermissionFlagsBits4.CreateGuildExpressions | PermissionFlagsBits4.ManageGuildExpressions)) {
           throw new DiscordjsError2(ErrorCodes2.MissingManageGuildExpressionsPermission, this.guild);
         }
-        const data = await this.client.rest.get(Routes7.guildEmoji(this.guild.id, emoji3.id));
+        const data = await this.client.rest.get(Routes105.guildEmoji(this.guild.id, emoji3.id));
         emoji3._patch(data);
         return emoji3.author;
       }
@@ -70533,7 +70533,7 @@ var require_GuildInviteManager = __commonJS({
     "use strict";
     var { Buffer: Buffer2 } = __require("node:buffer");
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var Invite2 = require_Invite();
@@ -70678,11 +70678,11 @@ var require_GuildInviteManager = __commonJS({
         return invite;
       }
       async _fetchMany(cache) {
-        const data = await this.client.rest.get(Routes7.guildInvites(this.guild.id));
+        const data = await this.client.rest.get(Routes105.guildInvites(this.guild.id));
         return data.reduce((col, invite) => col.set(invite.code, this._add(invite, cache)), new Collection2());
       }
       async _fetchChannelMany(channelId, cache) {
-        const data = await this.client.rest.get(Routes7.channelInvites(channelId));
+        const data = await this.client.rest.get(Routes105.channelInvites(channelId));
         return data.reduce((col, invite) => col.set(invite.code, this._add(invite, cache)), new Collection2());
       }
       /**
@@ -70720,7 +70720,7 @@ var require_GuildInviteManager = __commonJS({
           role_ids: roles?.map((role) => this.guild.roles.resolveId(role)),
           target_type: targetType
         };
-        const invite = await this.client.rest.post(Routes7.channelInvites(id), {
+        const invite = await this.client.rest.post(Routes105.channelInvites(id), {
           body: options,
           reason,
           files: targetUsersFile ? [
@@ -70742,7 +70742,7 @@ var require_GuildInviteManager = __commonJS({
        */
       async delete(invite, reason) {
         const code = resolveInviteCode2(invite);
-        await this.client.rest.delete(Routes7.invite(code), { reason });
+        await this.client.rest.delete(Routes105.invite(code), { reason });
       }
       /**
        * Get target users for an invite.
@@ -70752,7 +70752,7 @@ var require_GuildInviteManager = __commonJS({
        */
       async fetchTargetUsers(invite) {
         const code = resolveInviteCode2(invite);
-        const arrayBuff = await this.client.rest.get(Routes7.inviteTargetUsers(code));
+        const arrayBuff = await this.client.rest.get(Routes105.inviteTargetUsers(code));
         return Buffer2.from(arrayBuff);
       }
       /**
@@ -70765,7 +70765,7 @@ var require_GuildInviteManager = __commonJS({
        */
       async updateTargetUsers(invite, targetUsersFile) {
         const code = resolveInviteCode2(invite);
-        await this.client.rest.put(Routes7.inviteTargetUsers(code), {
+        await this.client.rest.put(Routes105.inviteTargetUsers(code), {
           files: [
             {
               key: "target_users_file",
@@ -70784,7 +70784,7 @@ var require_GuildInviteManager = __commonJS({
        */
       async fetchTargetUsersJobStatus(invite) {
         const code = resolveInviteCode2(invite);
-        const job = await this.client.rest.get(Routes7.inviteTargetUsersJobStatus(code));
+        const job = await this.client.rest.get(Routes105.inviteTargetUsersJobStatus(code));
         return _transformAPIInviteTargetUsersJobStatus(job);
       }
     };
@@ -70802,7 +70802,7 @@ var require_GuildMemberManager = __commonJS({
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
     var { GatewayRateLimitError } = require_dist();
     var { DiscordSnowflake } = require_cjs();
-    var { Routes: Routes7, GatewayOpcodes, GatewayDispatchEvents } = require_v106();
+    var { Routes: Routes105, GatewayOpcodes, GatewayDispatchEvents } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsError: DiscordjsError2, DiscordjsTypeError: DiscordjsTypeError2, DiscordjsRangeError: DiscordjsRangeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var BaseGuildVoiceChannel = require_BaseGuildVoiceChannel();
@@ -70910,7 +70910,7 @@ var require_GuildMemberManager = __commonJS({
           }
           resolvedOptions.roles = resolvedRoles;
         }
-        const data = await this.client.rest.put(Routes7.guildMember(this.guild.id, userId), { body: resolvedOptions });
+        const data = await this.client.rest.put(Routes105.guildMember(this.guild.id, userId), { body: resolvedOptions });
         return data instanceof ArrayBuffer ? options.fetchWhenExisting === false ? null : this.fetch(userId) : this._add(data);
       }
       /**
@@ -70985,7 +70985,7 @@ var require_GuildMemberManager = __commonJS({
           const existing = this.cache.get(user);
           if (existing && !existing.partial) return existing;
         }
-        const data = await this.client.rest.get(Routes7.guildMember(this.guild.id, user));
+        const data = await this.client.rest.get(Routes105.guildMember(this.guild.id, user));
         return this._add(data, cache);
       }
       async _fetchMany({
@@ -71069,7 +71069,7 @@ var require_GuildMemberManager = __commonJS({
        * @returns {Promise<Collection<Snowflake, GuildMember>>}
        */
       async search({ query: query2, limit, cache = true } = {}) {
-        const data = await this.client.rest.get(Routes7.guildMembersSearch(this.guild.id), {
+        const data = await this.client.rest.get(Routes105.guildMembersSearch(this.guild.id), {
           query: makeURLSearchParams2({ query: query2, limit })
         });
         return data.reduce((col, member) => col.set(member.user.id, this._add(member, cache)), new Collection2());
@@ -71088,7 +71088,7 @@ var require_GuildMemberManager = __commonJS({
        */
       async list({ after, limit, cache = true } = {}) {
         const query2 = makeURLSearchParams2({ limit, after });
-        const data = await this.client.rest.get(Routes7.guildMembers(this.guild.id), { query: query2 });
+        const data = await this.client.rest.get(Routes105.guildMembers(this.guild.id), { query: query2 });
         return data.reduce((col, member) => col.set(member.user.id, this._add(member, cache)), new Collection2());
       }
       /**
@@ -71138,7 +71138,7 @@ var require_GuildMemberManager = __commonJS({
         if (id === this.client.user.id) {
           const keys = Object.keys(options);
           if (keys.length === 1 && keys[0] === "nick") {
-            endpoint = Routes7.guildMember(this.guild.id, "@me");
+            endpoint = Routes105.guildMember(this.guild.id, "@me");
             if (!deprecatedEmittedForEditSoleNickname) {
               process3.emitWarning(
                 // eslint-disable-next-line max-len
@@ -71149,7 +71149,7 @@ var require_GuildMemberManager = __commonJS({
             }
           }
         }
-        endpoint ??= Routes7.guildMember(this.guild.id, id);
+        endpoint ??= Routes105.guildMember(this.guild.id, id);
         const d = await this.client.rest.patch(endpoint, { body: options, reason });
         const clone2 = this.cache.get(id)?._clone();
         clone2?._patch(d);
@@ -71172,7 +71172,7 @@ var require_GuildMemberManager = __commonJS({
        * @returns {Promise<GuildMember>}
        */
       async editMe({ reason, ...options }) {
-        const data = await this.client.rest.patch(Routes7.guildMember(this.guild.id, "@me"), {
+        const data = await this.client.rest.patch(Routes105.guildMember(this.guild.id, "@me"), {
           body: {
             ...options,
             banner: options.banner && await resolveImage(options.banner),
@@ -71229,7 +71229,7 @@ var require_GuildMemberManager = __commonJS({
         if (resolvedRoles.length) {
           query2.include_roles = dry ? resolvedRoles.join(",") : resolvedRoles;
         }
-        const endpoint = Routes7.guildPrune(this.guild.id);
+        const endpoint = Routes105.guildPrune(this.guild.id);
         const { pruned } = await (dry ? this.client.rest.get(endpoint, { query: makeURLSearchParams2(query2), reason }) : this.client.rest.post(endpoint, { body: { ...query2, compute_prune_count }, reason }));
         return pruned;
       }
@@ -71250,7 +71250,7 @@ var require_GuildMemberManager = __commonJS({
       async kick(user, reason) {
         const id = this.client.users.resolveId(user);
         if (!id) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "user", "UserResolvable");
-        await this.client.rest.delete(Routes7.guildMember(this.guild.id, id), { reason });
+        await this.client.rest.delete(Routes105.guildMember(this.guild.id, id), { reason });
         return this.resolve(user) ?? this.client.users.resolve(user) ?? id;
       }
       /**
@@ -71318,7 +71318,7 @@ var require_GuildMemberManager = __commonJS({
         const { user, role, reason } = options;
         const userId = this.resolveId(user);
         const roleId = this.guild.roles.resolveId(role);
-        await this.client.rest.put(Routes7.guildMemberRole(this.guild.id, userId, roleId), { reason });
+        await this.client.rest.put(Routes105.guildMemberRole(this.guild.id, userId, roleId), { reason });
         return this.resolve(user) ?? this.client.users.resolve(user) ?? userId;
       }
       /**
@@ -71330,7 +71330,7 @@ var require_GuildMemberManager = __commonJS({
         const { user, role, reason } = options;
         const userId = this.resolveId(user);
         const roleId = this.guild.roles.resolveId(role);
-        await this.client.rest.delete(Routes7.guildMemberRole(this.guild.id, userId, roleId), { reason });
+        await this.client.rest.delete(Routes105.guildMemberRole(this.guild.id, userId, roleId), { reason });
         return this.resolve(user) ?? this.client.users.resolve(user) ?? userId;
       }
     };
@@ -71344,7 +71344,7 @@ var require_GuildScheduledEventManager = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { GuildScheduledEventEntityType: GuildScheduledEventEntityType2, Routes: Routes7 } = require_v106();
+    var { GuildScheduledEventEntityType: GuildScheduledEventEntityType4, Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { GuildScheduledEvent } = require_GuildScheduledEvent();
@@ -71425,7 +71425,7 @@ var require_GuildScheduledEventManager = __commonJS({
           recurrenceRule
         } = options;
         let entity_metadata, channel_id;
-        if (entityType === GuildScheduledEventEntityType2.External) {
+        if (entityType === GuildScheduledEventEntityType4.External) {
           channel_id = channel === void 0 ? channel : null;
           entity_metadata = { location: entityMetadata?.location };
         } else {
@@ -71433,7 +71433,7 @@ var require_GuildScheduledEventManager = __commonJS({
           if (!channel_id) throw new DiscordjsError2(ErrorCodes2.GuildVoiceChannelResolve);
           entity_metadata = entityMetadata === void 0 ? entityMetadata : null;
         }
-        const data = await this.client.rest.post(Routes7.guildScheduledEvents(this.guild.id), {
+        const data = await this.client.rest.post(Routes105.guildScheduledEvents(this.guild.id), {
           body: {
             channel_id,
             name,
@@ -71476,12 +71476,12 @@ var require_GuildScheduledEventManager = __commonJS({
             const existing = this.cache.get(id);
             if (existing) return existing;
           }
-          const data2 = await this.client.rest.get(Routes7.guildScheduledEvent(this.guild.id, id), {
+          const data2 = await this.client.rest.get(Routes105.guildScheduledEvent(this.guild.id, id), {
             query: makeURLSearchParams2({ with_user_count: options.withUserCount ?? true })
           });
           return this._add(data2, options.cache);
         }
-        const data = await this.client.rest.get(Routes7.guildScheduledEvents(this.guild.id), {
+        const data = await this.client.rest.get(Routes105.guildScheduledEvents(this.guild.id), {
           query: makeURLSearchParams2({ with_user_count: options.withUserCount ?? true })
         });
         return data.reduce(
@@ -71539,7 +71539,7 @@ var require_GuildScheduledEventManager = __commonJS({
             location: entityMetadata.location
           };
         }
-        const data = await this.client.rest.patch(Routes7.guildScheduledEvent(this.guild.id, guildScheduledEventId), {
+        const data = await this.client.rest.patch(Routes105.guildScheduledEvent(this.guild.id, guildScheduledEventId), {
           body: {
             channel_id: channel === void 0 ? channel : this.guild.channels.resolveId(channel),
             name,
@@ -71565,7 +71565,7 @@ var require_GuildScheduledEventManager = __commonJS({
       async delete(guildScheduledEvent) {
         const guildScheduledEventId = this.resolveId(guildScheduledEvent);
         if (!guildScheduledEventId) throw new DiscordjsError2(ErrorCodes2.GuildScheduledEventResolve);
-        await this.client.rest.delete(Routes7.guildScheduledEvent(this.guild.id, guildScheduledEventId));
+        await this.client.rest.delete(Routes105.guildScheduledEvent(this.guild.id, guildScheduledEventId));
       }
       /**
        * Options used to fetch subscribers of a guild scheduled event
@@ -71598,7 +71598,7 @@ var require_GuildScheduledEventManager = __commonJS({
           before: options.before,
           after: options.after
         });
-        const data = await this.client.rest.get(Routes7.guildScheduledEventUsers(this.guild.id, guildScheduledEventId), {
+        const data = await this.client.rest.get(Routes105.guildScheduledEventUsers(this.guild.id, guildScheduledEventId), {
           query: query2
         });
         return data.reduce(
@@ -71756,7 +71756,7 @@ var require_GuildSoundboardSoundManager = __commonJS({
     "use strict";
     var { Collection: Collection2 } = require_dist6();
     var { lazy: lazy2 } = require_dist();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { SoundboardSound: SoundboardSound2 } = require_SoundboardSound();
@@ -71825,7 +71825,7 @@ var require_GuildSoundboardSoundManager = __commonJS({
         const resolvedContentType = contentType ?? resolvedFile.contentType ?? fileTypeMime()(resolvedFile.data)[0];
         const sound = resolveBase64(resolvedFile.data, resolvedContentType);
         const body = { emoji_id: emojiId, emoji_name: emojiName, name, sound, volume };
-        const soundboardSound = await this.client.rest.post(Routes7.guildSoundboardSounds(this.guild.id), {
+        const soundboardSound = await this.client.rest.post(Routes105.guildSoundboardSounds(this.guild.id), {
           body,
           reason
         });
@@ -71851,7 +71851,7 @@ var require_GuildSoundboardSoundManager = __commonJS({
         if (!soundId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "soundboardSound", "SoundboardSoundResolvable");
         const { emojiId, emojiName, name, reason, volume } = options;
         const body = { emoji_id: emojiId, emoji_name: emojiName, name, volume };
-        const data = await this.client.rest.patch(Routes7.guildSoundboardSound(this.guild.id, soundId), {
+        const data = await this.client.rest.patch(Routes105.guildSoundboardSound(this.guild.id, soundId), {
           body,
           reason
         });
@@ -71872,7 +71872,7 @@ var require_GuildSoundboardSoundManager = __commonJS({
       async delete(soundboardSound, reason) {
         const soundId = this.resolveId(soundboardSound);
         if (!soundId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "soundboardSound", "SoundboardSoundResolvable");
-        await this.client.rest.delete(Routes7.guildSoundboardSound(this.guild.id, soundId), { reason });
+        await this.client.rest.delete(Routes105.guildSoundboardSound(this.guild.id, soundId), { reason });
       }
       /**
        * Options used to fetch a soundboard sound.
@@ -71913,11 +71913,11 @@ var require_GuildSoundboardSoundManager = __commonJS({
           const existing = this.cache.get(soundboardSound);
           if (existing) return existing;
         }
-        const data = await this.client.rest.get(Routes7.guildSoundboardSound(this.guild.id, soundboardSound));
+        const data = await this.client.rest.get(Routes105.guildSoundboardSound(this.guild.id, soundboardSound));
         return this._add(data, cache);
       }
       async _fetchMany({ cache } = {}) {
-        const data = await this.client.rest.get(Routes7.guildSoundboardSounds(this.guild.id));
+        const data = await this.client.rest.get(Routes105.guildSoundboardSounds(this.guild.id));
         return data.items.reduce((coll, sound) => coll.set(sound.sound_id, this._add(sound, cache)), new Collection2());
       }
     };
@@ -71930,7 +71930,7 @@ var require_GuildStickerManager = __commonJS({
   "node_modules/discord.js/src/managers/GuildStickerManager.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var MessagePayload = require_MessagePayload();
@@ -71977,7 +71977,7 @@ var require_GuildStickerManager = __commonJS({
         if (!resolvedFile) throw new DiscordjsTypeError2(ErrorCodes2.ReqResourceType);
         file2 = { ...resolvedFile, key: "file" };
         const body = { name, tags, description: description ?? "" };
-        const sticker = await this.client.rest.post(Routes7.guildStickers(this.guild.id), {
+        const sticker = await this.client.rest.post(Routes105.guildStickers(this.guild.id), {
           appendToFormData: true,
           body,
           files: [file2],
@@ -72016,7 +72016,7 @@ var require_GuildStickerManager = __commonJS({
       async edit(sticker, options = {}) {
         const stickerId = this.resolveId(sticker);
         if (!stickerId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "sticker", "StickerResolvable");
-        const d = await this.client.rest.patch(Routes7.guildSticker(this.guild.id, stickerId), {
+        const d = await this.client.rest.patch(Routes105.guildSticker(this.guild.id, stickerId), {
           body: options,
           reason: options.reason
         });
@@ -72037,7 +72037,7 @@ var require_GuildStickerManager = __commonJS({
       async delete(sticker, reason) {
         sticker = this.resolveId(sticker);
         if (!sticker) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "sticker", "StickerResolvable");
-        await this.client.rest.delete(Routes7.guildSticker(this.guild.id, sticker), { reason });
+        await this.client.rest.delete(Routes105.guildSticker(this.guild.id, sticker), { reason });
       }
       /**
        * Obtains one or more stickers from Discord, or the sticker cache if they're already available.
@@ -72061,10 +72061,10 @@ var require_GuildStickerManager = __commonJS({
             const existing = this.cache.get(id);
             if (existing) return existing;
           }
-          const sticker = await this.client.rest.get(Routes7.guildSticker(this.guild.id, id));
+          const sticker = await this.client.rest.get(Routes105.guildSticker(this.guild.id, id));
           return this._add(sticker, cache);
         }
-        const data = await this.client.rest.get(Routes7.guildStickers(this.guild.id));
+        const data = await this.client.rest.get(Routes105.guildStickers(this.guild.id));
         return new Collection2(data.map((sticker) => [sticker.id, this._add(sticker, cache)]));
       }
       /**
@@ -72075,7 +72075,7 @@ var require_GuildStickerManager = __commonJS({
       async fetchUser(sticker) {
         sticker = this.resolve(sticker);
         if (!sticker) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "sticker", "StickerResolvable");
-        const data = await this.client.rest.get(Routes7.guildSticker(this.guild.id, sticker.id));
+        const data = await this.client.rest.get(Routes105.guildSticker(this.guild.id, sticker.id));
         sticker._patch(data);
         return sticker.user;
       }
@@ -72332,12 +72332,12 @@ var require_RoleManager = __commonJS({
     var process3 = __require("node:process");
     var { Collection: Collection2 } = require_dist6();
     var { DiscordAPIError: DiscordAPIError2 } = require_dist5();
-    var { RESTJSONErrorCodes: RESTJSONErrorCodes2, Routes: Routes7 } = require_v106();
+    var { RESTJSONErrorCodes: RESTJSONErrorCodes2, Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { Role } = require_Role();
     var { resolveImage } = require_DataResolver();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var { setPosition, resolveColor } = require_Util();
     var cacheWarningEmitted = false;
     var deprecationEmittedForCreate = false;
@@ -72380,7 +72380,7 @@ var require_RoleManager = __commonJS({
        */
       async fetch(id, { cache = true, force = false } = {}) {
         if (!id) {
-          const data = await this.client.rest.get(Routes7.guildRoles(this.guild.id));
+          const data = await this.client.rest.get(Routes105.guildRoles(this.guild.id));
           const roles = new Collection2();
           for (const role of data) roles.set(role.id, this._add(role, cache));
           return roles;
@@ -72390,7 +72390,7 @@ var require_RoleManager = __commonJS({
           if (existing) return existing;
         }
         try {
-          const data = await this.client.rest.get(Routes7.guildRole(this.guild.id, id));
+          const data = await this.client.rest.get(Routes105.guildRole(this.guild.id, id));
           return this._add(data, cache);
         } catch (error62) {
           if (error62 instanceof DiscordAPIError2 && error62.code === RESTJSONErrorCodes2.UnknownRole) {
@@ -72406,7 +72406,7 @@ var require_RoleManager = __commonJS({
        * @returns {Promise<Collection<Snowflake, number>>} A collection mapping role ids to their respective member counts.
        */
       async fetchMemberCounts() {
-        const data = await this.client.rest.get(Routes7.guildRoleMemberCounts(this.guild.id));
+        const data = await this.client.rest.get(Routes105.guildRoleMemberCounts(this.guild.id));
         return new Collection2(Object.entries(data));
       }
       /**
@@ -72506,7 +72506,7 @@ var require_RoleManager = __commonJS({
       async create(options = {}) {
         let { permissions, icon } = options;
         const { name, color, hoist, position, mentionable, reason, unicodeEmoji } = options;
-        if (permissions !== void 0) permissions = new PermissionsBitField3(permissions);
+        if (permissions !== void 0) permissions = new PermissionsBitField4(permissions);
         if (icon) {
           const guildEmojiURL = this.guild.emojis.resolve(icon)?.imageURL();
           icon = guildEmojiURL ? await resolveImage(guildEmojiURL) : await resolveImage(icon);
@@ -72528,7 +72528,7 @@ var require_RoleManager = __commonJS({
             tertiary_color: null
           };
         }
-        const data = await this.client.rest.post(Routes7.guildRoles(this.guild.id), {
+        const data = await this.client.rest.post(Routes105.guildRoles(this.guild.id), {
           body: {
             name,
             colors,
@@ -72596,12 +72596,12 @@ var require_RoleManager = __commonJS({
           name: options.name,
           colors,
           hoist: options.hoist,
-          permissions: options.permissions === void 0 ? void 0 : new PermissionsBitField3(options.permissions),
+          permissions: options.permissions === void 0 ? void 0 : new PermissionsBitField4(options.permissions),
           mentionable: options.mentionable,
           icon,
           unicode_emoji: options.unicodeEmoji
         };
-        const d = await this.client.rest.patch(Routes7.guildRole(this.guild.id, role.id), { body, reason: options.reason });
+        const d = await this.client.rest.patch(Routes105.guildRole(this.guild.id, role.id), { body, reason: options.reason });
         const clone2 = role._clone();
         clone2._patch(d);
         return clone2;
@@ -72619,7 +72619,7 @@ var require_RoleManager = __commonJS({
        */
       async delete(role, reason) {
         const id = this.resolveId(role);
-        await this.client.rest.delete(Routes7.guildRole(this.guild.id, id), { reason });
+        await this.client.rest.delete(Routes105.guildRole(this.guild.id, id), { reason });
         this.client.actions.GuildRoleDelete.handle({ guild_id: this.guild.id, role_id: id });
       }
       /**
@@ -72643,7 +72643,7 @@ var require_RoleManager = __commonJS({
           relative,
           this.guild._sortedRoles(),
           this.client,
-          Routes7.guildRoles(this.guild.id),
+          Routes105.guildRoles(this.guild.id),
           reason
         );
         this.client.actions.GuildRolesPositionUpdate.handle({
@@ -72672,7 +72672,7 @@ var require_RoleManager = __commonJS({
           id: this.resolveId(rolePosition.role),
           position: rolePosition.position
         }));
-        await this.client.rest.patch(Routes7.guildRoles(this.guild.id), { body: rolePositions });
+        await this.client.rest.patch(Routes105.guildRoles(this.guild.id), { body: rolePositions });
         return this.client.actions.GuildRolesPositionUpdate.handle({
           guild_id: this.guild.id,
           roles: rolePositions
@@ -72742,7 +72742,7 @@ var require_RoleManager = __commonJS({
 var require_StageInstanceManager = __commonJS({
   "node_modules/discord.js/src/managers/StageInstanceManager.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { StageInstance } = require_StageInstance();
@@ -72791,7 +72791,7 @@ var require_StageInstanceManager = __commonJS({
         if (typeof options !== "object") throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "options", "object", true);
         const { guildScheduledEvent, topic, privacyLevel, sendStartNotification } = options;
         const guildScheduledEventId = guildScheduledEvent && this.guild.scheduledEvents.resolveId(guildScheduledEvent);
-        const data = await this.client.rest.post(Routes7.stageInstances(), {
+        const data = await this.client.rest.post(Routes105.stageInstances(), {
           body: {
             channel_id: channelId,
             topic,
@@ -72820,7 +72820,7 @@ var require_StageInstanceManager = __commonJS({
           const existing = this.cache.find((stageInstance) => stageInstance.channelId === channelId);
           if (existing) return existing;
         }
-        const data = await this.client.rest.get(Routes7.stageInstance(channelId));
+        const data = await this.client.rest.get(Routes105.stageInstance(channelId));
         return this._add(data, cache);
       }
       /**
@@ -72845,7 +72845,7 @@ var require_StageInstanceManager = __commonJS({
         const channelId = this.guild.channels.resolveId(channel);
         if (!channelId) throw new DiscordjsError2(ErrorCodes2.StageChannelResolve);
         let { topic, privacyLevel } = options;
-        const data = await this.client.rest.patch(Routes7.stageInstance(channelId), {
+        const data = await this.client.rest.patch(Routes105.stageInstance(channelId), {
           body: {
             topic,
             privacy_level: privacyLevel
@@ -72866,7 +72866,7 @@ var require_StageInstanceManager = __commonJS({
       async delete(channel) {
         const channelId = this.guild.channels.resolveId(channel);
         if (!channelId) throw new DiscordjsError2(ErrorCodes2.StageChannelResolve);
-        await this.client.rest.delete(Routes7.stageInstance(channelId));
+        await this.client.rest.delete(Routes105.stageInstance(channelId));
       }
     };
     module2.exports = StageInstanceManager;
@@ -72877,7 +72877,7 @@ var require_StageInstanceManager = __commonJS({
 var require_VoiceStateManager = __commonJS({
   "node_modules/discord.js/src/managers/VoiceStateManager.js"(exports2, module2) {
     "use strict";
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var VoiceState = require_VoiceState();
     var VoiceStateManager = class extends CachedManager {
@@ -72914,7 +72914,7 @@ var require_VoiceStateManager = __commonJS({
           const existing = this.cache.get(id === "@me" ? this.client.user.id : id);
           if (existing) return existing;
         }
-        const data = await this.client.rest.get(Routes7.guildVoiceState(this.guild.id, id));
+        const data = await this.client.rest.get(Routes105.guildVoiceState(this.guild.id, id));
         return this._add(data, cache);
       }
     };
@@ -72947,7 +72947,7 @@ var require_Guild = __commonJS({
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
     var { DiscordSnowflake } = require_cjs();
-    var { ChannelType: ChannelType5, GuildPremiumTier, Routes: Routes7, GuildFeature } = require_v106();
+    var { ChannelType: ChannelType21, GuildPremiumTier, Routes: Routes105, GuildFeature: GuildFeature5 } = require_v106();
     var AnonymousGuild = require_AnonymousGuild();
     var GuildAuditLogs = require_GuildAuditLogs();
     var { GuildOnboarding } = require_GuildOnboarding();
@@ -73274,7 +73274,7 @@ var require_Guild = __commonJS({
        * @readonly
        */
       get maximumBitrate() {
-        if (this.features.includes(GuildFeature.VIPRegions)) {
+        if (this.features.includes(GuildFeature5.VIPRegions)) {
           return 384e3;
         }
         switch (this.premiumTier) {
@@ -73308,7 +73308,7 @@ var require_Guild = __commonJS({
        *   .catch(console.error);
        */
       async fetchIntegrations() {
-        const data = await this.client.rest.get(Routes7.guildIntegrations(this.id));
+        const data = await this.client.rest.get(Routes105.guildIntegrations(this.id));
         return data.reduce(
           (collection, integration) => collection.set(integration.id, new Integration(this.client, integration, this)),
           new Collection2()
@@ -73320,7 +73320,7 @@ var require_Guild = __commonJS({
        * @returns {Promise<Collection<string, GuildTemplate>>}
        */
       async fetchTemplates() {
-        const templates = await this.client.rest.get(Routes7.guildTemplates(this.id));
+        const templates = await this.client.rest.get(Routes105.guildTemplates(this.id));
         return templates.reduce((col, data) => col.set(data.code, new GuildTemplate2(this.client, data)), new Collection2());
       }
       /**
@@ -73328,7 +73328,7 @@ var require_Guild = __commonJS({
        * @returns {Promise<WelcomeScreen>}
        */
       async fetchWelcomeScreen() {
-        const data = await this.client.rest.get(Routes7.guildWelcomeScreen(this.id));
+        const data = await this.client.rest.get(Routes105.guildWelcomeScreen(this.id));
         return new WelcomeScreen(this, data);
       }
       /**
@@ -73338,7 +73338,7 @@ var require_Guild = __commonJS({
        * @returns {Promise<GuildTemplate>}
        */
       async createTemplate(name, description) {
-        const data = await this.client.rest.post(Routes7.guildTemplates(this.id), { body: { name, description } });
+        const data = await this.client.rest.post(Routes105.guildTemplates(this.id), { body: { name, description } });
         return new GuildTemplate2(this.client, data);
       }
       /**
@@ -73346,7 +73346,7 @@ var require_Guild = __commonJS({
        * @returns {Promise<GuildPreview>}
        */
       async fetchPreview() {
-        const data = await this.client.rest.get(Routes7.guildPreview(this.id));
+        const data = await this.client.rest.get(Routes105.guildPreview(this.id));
         return new GuildPreview2(this.client, data);
       }
       /**
@@ -73368,7 +73368,7 @@ var require_Guild = __commonJS({
        *   .catch(console.error);
        */
       async fetchVanityData() {
-        const data = await this.client.rest.get(Routes7.guildVanityUrl(this.id));
+        const data = await this.client.rest.get(Routes105.guildVanityUrl(this.id));
         this.vanityURLCode = data.code;
         this.vanityURLUses = data.uses;
         return data;
@@ -73383,7 +73383,7 @@ var require_Guild = __commonJS({
        *   .catch(console.error);
        */
       async fetchWebhooks() {
-        const apiHooks = await this.client.rest.get(Routes7.guildWebhooks(this.id));
+        const apiHooks = await this.client.rest.get(Routes105.guildWebhooks(this.id));
         const hooks = new Collection2();
         for (const hook of apiHooks) hooks.set(hook.id, new Webhook2(this.client, hook));
         return hooks;
@@ -73424,7 +73424,7 @@ var require_Guild = __commonJS({
        *   .catch(console.error);
        */
       async fetchWidgetSettings() {
-        const data = await this.client.rest.get(Routes7.guildWidgetSettings(this.id));
+        const data = await this.client.rest.get(Routes105.guildWidgetSettings(this.id));
         this.widgetEnabled = data.enabled;
         this.widgetChannelId = data.channel_id;
         return {
@@ -73471,7 +73471,7 @@ var require_Guild = __commonJS({
           if (!userId) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "user", "UserResolvable");
           query2.set("user_id", userId);
         }
-        const data = await this.client.rest.get(Routes7.guildAuditLog(this.id), { query: query2 });
+        const data = await this.client.rest.get(Routes105.guildAuditLog(this.id), { query: query2 });
         return new GuildAuditLogs(this, data);
       }
       /**
@@ -73479,7 +73479,7 @@ var require_Guild = __commonJS({
        * @returns {Promise<GuildOnboarding>}
        */
       async fetchOnboarding() {
-        const data = await this.client.rest.get(Routes7.guildOnboarding(this.id));
+        const data = await this.client.rest.get(Routes105.guildOnboarding(this.id));
         return new GuildOnboarding(this.client, data);
       }
       /**
@@ -73553,7 +73553,7 @@ var require_Guild = __commonJS({
         safetyAlertsChannel,
         ...options
       }) {
-        const data = await this.client.rest.patch(Routes7.guild(this.id), {
+        const data = await this.client.rest.patch(Routes105.guild(this.id), {
           body: {
             ...options,
             verification_level: verificationLevel,
@@ -73619,7 +73619,7 @@ var require_Guild = __commonJS({
        * @returns {Promise<GuildOnboarding>}
        */
       async editOnboarding(options) {
-        const newData = await this.client.rest.put(Routes7.guildOnboarding(this.id), {
+        const newData = await this.client.rest.put(Routes105.guildOnboarding(this.id), {
           body: {
             prompts: options.prompts?.map((prompt) => ({
               // Currently, the prompt ids are required even for new ones (which won't be used)
@@ -73707,7 +73707,7 @@ var require_Guild = __commonJS({
             description: welcomeChannelData.description
           };
         });
-        const patchData = await this.client.rest.patch(Routes7.guildWelcomeScreen(this.id), {
+        const patchData = await this.client.rest.patch(Routes105.guildWelcomeScreen(this.id), {
           body: {
             welcome_channels,
             description,
@@ -73951,7 +73951,7 @@ var require_Guild = __commonJS({
        * @returns {Promise<Guild>}
        */
       async setWidgetSettings(settings, reason) {
-        await this.client.rest.patch(Routes7.guildWidgetSettings(this.id), {
+        await this.client.rest.patch(Routes105.guildWidgetSettings(this.id), {
           body: {
             enabled: settings.enabled,
             channel_id: this.channels.resolveId(settings.channel)
@@ -73969,7 +73969,7 @@ var require_Guild = __commonJS({
        * @deprecated API related to guild ownership may no longer be used.
        */
       async setMFALevel(level, reason) {
-        await this.client.rest.post(Routes7.guildMFA(this.id), {
+        await this.client.rest.post(Routes105.guildMFA(this.id), {
           body: {
             level
           },
@@ -73988,7 +73988,7 @@ var require_Guild = __commonJS({
        */
       async leave() {
         if (this.ownerId === this.client.user.id) throw new DiscordjsError2(ErrorCodes2.GuildOwned);
-        await this.client.rest.delete(Routes7.userGuild(this.id));
+        await this.client.rest.delete(Routes105.userGuild(this.id));
         return this;
       }
       /**
@@ -74002,7 +74002,7 @@ var require_Guild = __commonJS({
        *   .catch(console.error);
        */
       async delete() {
-        await this.client.rest.delete(Routes7.guild(this.id));
+        await this.client.rest.delete(Routes105.guild(this.id));
         return this;
       }
       /**
@@ -74011,8 +74011,8 @@ var require_Guild = __commonJS({
        * @returns {Promise<Guild>}
        */
       async disableInvites(disabled = true) {
-        const features = this.features.filter((feature) => feature !== GuildFeature.InvitesDisabled);
-        if (disabled) features.push(GuildFeature.InvitesDisabled);
+        const features = this.features.filter((feature) => feature !== GuildFeature5.InvitesDisabled);
+        if (disabled) features.push(GuildFeature5.InvitesDisabled);
         return this.edit({ features });
       }
       /**
@@ -74083,7 +74083,7 @@ var require_Guild = __commonJS({
        * @private
        */
       _sortedChannels(channel) {
-        const channelIsCategory = channel.type === ChannelType5.GuildCategory;
+        const channelIsCategory = channel.type === ChannelType21.GuildCategory;
         const types = getSortableGroupTypes(channel.type);
         return discordSort(
           this.channels.cache.filter(
@@ -74101,12 +74101,12 @@ var require_OAuth2Guild = __commonJS({
   "node_modules/discord.js/src/structures/OAuth2Guild.js"(exports2, module2) {
     "use strict";
     var BaseGuild = require_BaseGuild();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var OAuth2Guild = class extends BaseGuild {
       constructor(client, data) {
         super(client, data);
         this.owner = data.owner;
-        this.permissions = new PermissionsBitField3(BigInt(data.permissions)).freeze();
+        this.permissions = new PermissionsBitField4(BigInt(data.permissions)).freeze();
       }
     };
     module2.exports = OAuth2Guild;
@@ -74121,7 +74121,7 @@ var require_GuildManager = __commonJS({
     var { setTimeout: setTimeout2, clearTimeout: clearTimeout2 } = __require("node:timers");
     var { Collection: Collection2 } = require_dist6();
     var { makeURLSearchParams: makeURLSearchParams2 } = require_dist5();
-    var { GatewayOpcodes, Routes: Routes7, RouteBases } = require_v106();
+    var { GatewayOpcodes, Routes: Routes105, RouteBases } = require_v106();
     var CachedManager = require_CachedManager();
     var { ErrorCodes: ErrorCodes2, DiscordjsError: DiscordjsError2 } = require_errors2();
     var ShardClientUtil2 = require_ShardClientUtil();
@@ -74134,7 +74134,7 @@ var require_GuildManager = __commonJS({
     var { Role } = require_Role();
     var { resolveImage } = require_DataResolver();
     var Events4 = require_Events();
-    var PermissionsBitField3 = require_PermissionsBitField();
+    var PermissionsBitField4 = require_PermissionsBitField();
     var SystemChannelFlagsBitField = require_SystemChannelFlagsBitField();
     var { _transformAPIIncidentsData } = require_Transformers();
     var { resolveColor } = require_Util();
@@ -74269,7 +74269,7 @@ var require_GuildManager = __commonJS({
         systemChannelId,
         systemChannelFlags
       }) {
-        const data = await this.client.rest.post(Routes7.guilds(), {
+        const data = await this.client.rest.post(Routes105.guilds(), {
           body: {
             name,
             icon: icon && await resolveImage(icon),
@@ -74279,7 +74279,7 @@ var require_GuildManager = __commonJS({
             roles: roles.map(({ color, permissions, ...options }) => ({
               ...options,
               color: color && resolveColor(color),
-              permissions: permissions === void 0 ? void 0 : PermissionsBitField3.resolve(permissions).toString()
+              permissions: permissions === void 0 ? void 0 : PermissionsBitField4.resolve(permissions).toString()
             })),
             channels: channels.map(
               ({
@@ -74298,8 +74298,8 @@ var require_GuildManager = __commonJS({
                 video_quality_mode: videoQualityMode,
                 permission_overwrites: permissionOverwrites?.map(({ allow, deny, ...permissionOverwriteOptions }) => ({
                   ...permissionOverwriteOptions,
-                  allow: allow === void 0 ? void 0 : PermissionsBitField3.resolve(allow).toString(),
-                  deny: deny === void 0 ? void 0 : PermissionsBitField3.resolve(deny).toString()
+                  allow: allow === void 0 ? void 0 : PermissionsBitField4.resolve(allow).toString(),
+                  deny: deny === void 0 ? void 0 : PermissionsBitField4.resolve(deny).toString()
                 })),
                 rate_limit_per_user: rateLimitPerUser
               })
@@ -74352,13 +74352,13 @@ var require_GuildManager = __commonJS({
             const existing = this.cache.get(id);
             if (existing) return existing;
           }
-          const data2 = await this.client.rest.get(Routes7.guild(id), {
+          const data2 = await this.client.rest.get(Routes105.guild(id), {
             query: makeURLSearchParams2({ with_counts: options.withCounts ?? true })
           });
           data2.shardId = ShardClientUtil2.shardIdForGuildId(id, this.client.options.shardCount);
           return this._add(data2, options.cache);
         }
-        const data = await this.client.rest.get(Routes7.userGuilds(), { query: makeURLSearchParams2(options) });
+        const data = await this.client.rest.get(Routes105.userGuilds(), { query: makeURLSearchParams2(options) });
         return data.reduce((coll, guild) => coll.set(guild.id, new OAuth2Guild(this.client, guild)), new Collection2());
       }
       /**
@@ -74433,7 +74433,7 @@ var require_GuildManager = __commonJS({
        */
       async setIncidentActions(guild, { invitesDisabledUntil, dmsDisabledUntil }) {
         const guildId = this.resolveId(guild);
-        const data = await this.client.rest.put(Routes7.guildIncidentActions(guildId), {
+        const data = await this.client.rest.put(Routes105.guildIncidentActions(guildId), {
           body: {
             invites_disabled_until: invitesDisabledUntil && new Date(invitesDisabledUntil).toISOString(),
             dms_disabled_until: dmsDisabledUntil && new Date(dmsDisabledUntil).toISOString()
@@ -74454,7 +74454,7 @@ var require_GuildManager = __commonJS({
        */
       widgetImageURL(guild, style) {
         const urlSearchParams = String(makeURLSearchParams2({ style }));
-        return `${RouteBases.api}${Routes7.guildWidgetImage(this.resolveId(guild))}${urlSearchParams ? `?${urlSearchParams}` : ""}`;
+        return `${RouteBases.api}${Routes105.guildWidgetImage(this.resolveId(guild))}${urlSearchParams ? `?${urlSearchParams}` : ""}`;
       }
     };
     module2.exports = GuildManager2;
@@ -74465,7 +74465,7 @@ var require_GuildManager = __commonJS({
 var require_UserManager = __commonJS({
   "node_modules/discord.js/src/managers/UserManager.js"(exports2, module2) {
     "use strict";
-    var { ChannelType: ChannelType5, Routes: Routes7 } = require_v106();
+    var { ChannelType: ChannelType21, Routes: Routes105 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { GuildMember } = require_GuildMember();
@@ -74500,7 +74500,7 @@ var require_UserManager = __commonJS({
       dmChannel(userId) {
         const expectedRecipientIds = [userId, this.client.user.id];
         return this.client.channels.cache.find(
-          (channel) => channel.type === ChannelType5.DM && channel.recipientId === userId && channel.recipientIds.every((id) => expectedRecipientIds.includes(id))
+          (channel) => channel.type === ChannelType21.DM && channel.recipientId === userId && channel.recipientIds.every((id) => expectedRecipientIds.includes(id))
         ) ?? null;
       }
       /**
@@ -74515,7 +74515,7 @@ var require_UserManager = __commonJS({
           const dmChannel = this.dmChannel(id);
           if (dmChannel && !dmChannel.partial) return dmChannel;
         }
-        const data = await this.client.rest.post(Routes7.userChannels(), { body: { recipient_id: id } });
+        const data = await this.client.rest.post(Routes105.userChannels(), { body: { recipient_id: id } });
         return this.client.channels._add(data, null, { cache });
       }
       /**
@@ -74527,7 +74527,7 @@ var require_UserManager = __commonJS({
         const id = this.resolveId(user);
         const dmChannel = this.dmChannel(id);
         if (!dmChannel) throw new DiscordjsError2(ErrorCodes2.UserNoDMChannel);
-        await this.client.rest.delete(Routes7.channel(dmChannel.id));
+        await this.client.rest.delete(Routes105.channel(dmChannel.id));
         this.client.channels._remove(dmChannel.id);
         return dmChannel;
       }
@@ -74543,7 +74543,7 @@ var require_UserManager = __commonJS({
           const existing = this.cache.get(id);
           if (existing && !existing.partial) return existing;
         }
-        const data = await this.client.rest.get(Routes7.user(id));
+        const data = await this.client.rest.get(Routes105.user(id));
         return this._add(data, cache);
       }
       /**
@@ -74784,7 +74784,7 @@ var require_Widget = __commonJS({
   "node_modules/discord.js/src/structures/Widget.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection2 } = require_dist6();
-    var { Routes: Routes7 } = require_v106();
+    var { Routes: Routes105 } = require_v106();
     var Base = require_Base();
     var WidgetMember = require_WidgetMember();
     var Widget2 = class extends Base {
@@ -74824,7 +74824,7 @@ var require_Widget = __commonJS({
        * @returns {Promise<Widget>}
        */
       async fetch() {
-        const data = await this.client.rest.get(Routes7.guildWidgetJSON(this.id));
+        const data = await this.client.rest.get(Routes105.guildWidgetJSON(this.id));
         this._patch(data);
         return this;
       }
@@ -105962,6 +105962,9 @@ var Metrics = class {
   }
 };
 
+// src/resolvers.ts
+var import_discord4 = __toESM(require_src(), 1);
+
 // src/tooling.ts
 var import_discord3 = __toESM(require_src(), 1);
 
@@ -106171,24 +106174,53 @@ Arguments: ${JSON.stringify(result.args)}`
     return { content };
   } catch (error62) {
     failed = true;
-    return { isError: true, content: [{ type: "text", text: describeError(error62) }] };
+    return { isError: true, content: [{ type: "text", text: describeError(error62, spec.access) }] };
   } finally {
     const duration3 = performance.now() - started;
     runtime.metrics.record(spec.name, duration3, failed);
     runtime.logger.debug(`${spec.name} ${failed ? "failed" : "ok"} in ${Math.round(duration3)}ms`);
   }
 }
-function describeError(error62) {
+function describeError(error62, access) {
   if (error62 instanceof ToolError) return error62.message;
   if (error62 instanceof import_discord3.DiscordAPIError) {
-    const hint = discordErrorHint(error62.code);
-    return `Discord API error ${error62.code}: ${error62.message}${hint ? ` (${hint})` : ""}`;
+    const hint = discordErrorHint(error62);
+    const details = flattenDiscordErrors(error62.rawError);
+    const rejected = typeof error62.status === "number" && error62.status >= 400 && error62.status < 500;
+    return [
+      `Discord API error ${error62.code} (HTTP ${error62.status}) on ${error62.method} ${error62.url.replace(/^https?:\/\/[^/]+\/api\/v\d+/, "")}: ${error62.message}`,
+      details.length > 0 ? `Details: ${details.join("; ")}` : void 0,
+      hint ? `Hint: ${hint}` : void 0,
+      access === "read" ? void 0 : rejected ? "Discord rejected the request: nothing was changed." : "The outcome is unknown: read the current state before retrying."
+    ].filter(Boolean).join("\n");
   }
-  if (error62 instanceof Error) return error62.message;
-  return String(error62);
+  const message = error62 instanceof Error ? error62.message.trim() : String(error62).trim();
+  const text = message || `${error62 instanceof Error ? error62.name : "Error"} with no message`;
+  return access === "read" ? text : `${text}
+The action may or may not have been applied: read the current state before retrying.`;
 }
-function discordErrorHint(code) {
-  switch (code) {
+function flattenDiscordErrors(raw, path2 = "") {
+  if (!raw || typeof raw !== "object") return [];
+  const record2 = raw;
+  const lines = [];
+  if (Array.isArray(record2._errors)) {
+    for (const entry of record2._errors) {
+      if (entry.message) lines.push(`${path2 || "request"}: ${entry.message}`);
+    }
+  }
+  const nested = record2.errors && typeof record2.errors === "object" ? record2.errors : record2;
+  for (const [key, value] of Object.entries(nested)) {
+    if (key === "_errors" || key === "message" || key === "code" || key === "errors") continue;
+    lines.push(...flattenDiscordErrors(value, path2 ? `${path2}.${key}` : key));
+  }
+  return lines;
+}
+function discordErrorHint(error62) {
+  const text = JSON.stringify(error62.rawError ?? "");
+  if (error62.code === import_discord3.RESTJSONErrorCodes.InvalidFormBodyOrContentType && /"type"/.test(text) && /Value must be one of/.test(text)) {
+    return "this channel type is not available here: announcement, forum and stage channels need the Community feature (enable_community_mode).";
+  }
+  switch (error62.code) {
     case import_discord3.RESTJSONErrorCodes.MissingPermissions:
       return "the bot lacks the required permission, or its highest role is below the target";
     case import_discord3.RESTJSONErrorCodes.MissingAccess:
@@ -106198,12 +106230,15 @@ function discordErrorHint(code) {
     case import_discord3.RESTJSONErrorCodes.UnknownMember:
     case import_discord3.RESTJSONErrorCodes.UnknownRole:
       return "check the id, it may be wrong or the object may have been deleted";
+    case import_discord3.RESTJSONErrorCodes.InvalidFormBodyOrContentType:
+      return "one of the values is not accepted: see the details above";
     default:
       return void 0;
   }
 }
 
 // src/resolvers.ts
+var SNOWFLAKE = /^\d{17,20}$/;
 var Resolvers = class {
   constructor(client, defaultGuildId, allowlist) {
     this.client = client;
@@ -106232,12 +106267,29 @@ var Resolvers = class {
       guilds.length === 0 ? "The bot is not in any guild. Invite it first." : "guild_id is required because the bot is in several guilds. Use list_guilds."
     );
   }
-  async channel(channelId) {
-    const channel = await this.client.channels.fetch(channelId);
+  /** A channel by id, or by exact name (case-insensitive, a leading # is ignored) when the name is unambiguous. */
+  async channel(ref, guildId) {
+    if (!SNOWFLAKE.test(ref)) return this.channelByName(ref, guildId);
+    const channel = await this.client.channels.fetch(ref);
     if (!channel || channel.isDMBased()) {
-      throw new ToolError(`Guild channel ${channelId} not found.`);
+      throw new ToolError(`Guild channel ${ref} not found.`);
     }
     return channel;
+  }
+  channelByName(name, guildId) {
+    const wanted = name.replace(/^#/, "").toLowerCase();
+    const guilds = guildId || this.defaultGuildId ? [this.guild(guildId)] : this.visibleGuilds();
+    const matches = guilds.flatMap(
+      (guild) => [...guild.channels.cache.values()].filter((channel) => channel.name.toLowerCase() === wanted)
+    );
+    return this.single(matches, "channel", name, (channel) => `${channel.id} (${import_discord4.ChannelType[channel.type]})`);
+  }
+  single(matches, kind, name, describe3) {
+    const [only] = matches;
+    if (matches.length === 1 && only) return only;
+    throw new ToolError(
+      matches.length === 0 ? `No ${kind} named "${name}". Use the id, or list the ${kind}s first.` : `Several ${kind}s are named "${name}": ${matches.map(describe3).join(", ")}. Use the id.`
+    );
   }
   async messageChannel(channelId) {
     const channel = await this.channel(channelId);
@@ -106249,9 +106301,17 @@ var Resolvers = class {
   async member(userId, guildId) {
     return this.guild(guildId).members.fetch(userId);
   }
-  async role(roleId, guildId) {
-    const role = await this.guild(guildId).roles.fetch(roleId);
-    if (!role) throw new ToolError(`Role ${roleId} not found.`);
+  /** A role by id, or by exact name (case-insensitive; "@everyone" is the guild's everyone role). */
+  async role(ref, guildId) {
+    const guild = this.guild(guildId);
+    if (!SNOWFLAKE.test(ref)) {
+      const wanted = ref.replace(/^@(?!everyone$)/, "").toLowerCase();
+      if (wanted === "@everyone") return guild.roles.everyone;
+      const matches = [...guild.roles.cache.values()].filter((role2) => role2.name.toLowerCase() === wanted);
+      return this.single(matches, "role", ref, (role2) => role2.id);
+    }
+    const role = await guild.roles.fetch(ref);
+    if (!role) throw new ToolError(`Role ${ref} not found.`);
     return role;
   }
 };
@@ -114300,42 +114360,18 @@ var EMPTY_COMPLETION_RESULT = {
   }
 };
 
-// src/tools/advanced.ts
-var import_discord5 = __toESM(require_src(), 1);
-
-// src/media.ts
-import { isIP } from "node:net";
-var MAX_BYTES = 8 * 1024 * 1024;
-function assertPublicHttpUrl(rawUrl) {
-  const url2 = new URL(rawUrl);
-  if (url2.protocol !== "https:" && url2.protocol !== "http:") {
-    throw new ToolError("Only http(s) URLs are supported.");
-  }
-  const host = url2.hostname.replace(/^\[|\]$/g, "").toLowerCase();
-  const privateIpv4 = /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
-  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".internal") || isIP(host) === 4 && privateIpv4.test(host) || isIP(host) === 6 && (host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80"))) {
-    throw new ToolError("URLs pointing to local or private addresses are refused.");
-  }
-  return url2;
-}
-async function urlToDataUri(rawUrl) {
-  const url2 = assertPublicHttpUrl(rawUrl);
-  const response = await fetch(url2, { redirect: "error", signal: AbortSignal.timeout(15e3) });
-  if (!response.ok) throw new ToolError(`Could not download ${url2.href}: HTTP ${response.status}.`);
-  const declared = Number(response.headers.get("content-length") ?? 0);
-  if (declared > MAX_BYTES) throw new ToolError("File is larger than 8 MB.");
-  const bytes = Buffer.from(await response.arrayBuffer());
-  if (bytes.length > MAX_BYTES) throw new ToolError("File is larger than 8 MB.");
-  const mime = response.headers.get("content-type")?.split(";")[0]?.trim() || "application/octet-stream";
-  return `data:${mime};base64,${bytes.toString("base64")}`;
-}
+// src/tools/advanced/add-guild-member.ts
+var import_discord6 = __toESM(require_src(), 1);
 
 // src/schemas.ts
-var import_discord4 = __toESM(require_src(), 1);
+var import_discord5 = __toESM(require_src(), 1);
 var snowflake = external_exports.string().regex(/^\d{17,20}$/, "must be a Discord id (17-20 digits)");
 var guildIdField = snowflake.optional().describe("Guild (server) id. Optional if the bot is in a single guild or DISCORD_GUILD_ID is set.");
+var channelRef = external_exports.string().min(1).max(100).describe("Channel id, or exact channel name when unambiguous.");
+var roleRef = external_exports.string().min(1).max(100).describe('Role id, or exact role name when unambiguous ("@everyone" works).');
+var verboseField = external_exports.boolean().default(false).describe("Return every field instead of the short summary (id, name, color, position).");
 var reasonField = external_exports.string().max(512).optional().describe("Reason recorded in the guild audit log.");
-var permissionNames = Object.keys(import_discord4.PermissionFlagsBits);
+var permissionNames = Object.keys(import_discord5.PermissionFlagsBits);
 var permissionName = external_exports.enum(permissionNames);
 var hexColor = external_exports.string().regex(/^#?[0-9a-fA-F]{6}$/, "must be a hex color such as #5865F2");
 function parseHexColor(value) {
@@ -114373,246 +114409,349 @@ function toApiEmbed(embed) {
 }
 var freeObject = external_exports.looseObject({});
 
-// src/tools/advanced.ts
+// src/tools/advanced/add-guild-member.ts
+var addGuildMemberTool = ({ client, resolve }) => defineTool({
+  name: "add_guild_member",
+  title: "Add user to guild",
+  description: "Add a user to the guild using an OAuth2 access token with the guilds.join scope that the user gave your application. The token is a secret: never log or repeat it.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake,
+    access_token: external_exports.string().min(1),
+    nickname: external_exports.string().max(32).optional(),
+    role_ids: external_exports.array(snowflake).optional(),
+    mute: external_exports.boolean().optional(),
+    deafen: external_exports.boolean().optional()
+  },
+  handler: async ({ guild_id, user_id, access_token, nickname, role_ids, mute, deafen }) => client.rest.put(import_discord6.Routes.guildMember(resolve.guild(guild_id).id, user_id), {
+    body: { access_token, nick: nickname, roles: role_ids, mute, deaf: deafen }
+  })
+});
+
+// src/tools/advanced/add-invite-target-users-bulk.ts
+var import_discord8 = __toESM(require_src(), 1);
+
+// src/tools/advanced/shared.ts
+var import_discord7 = __toESM(require_src(), 1);
 var MAX_TARGET_USERS = 1e3;
-var advancedTools = ({ client, resolve }) => {
+async function postPlatformWebhook(client, webhookId, platform, payload, threadId, headers) {
+  const webhook = await client.fetchWebhook(webhookId);
+  if (!webhook.token) throw new ToolError(`Webhook ${webhookId} has no token the bot can use.`);
+  const query2 = new URLSearchParams({ wait: "true" });
+  if (threadId) query2.set("thread_id", threadId);
+  return client.rest.post(import_discord7.Routes.webhookPlatform(webhook.id, webhook.token, platform), {
+    body: payload,
+    query: query2,
+    headers,
+    auth: false
+  });
+}
+function prepare({ client }) {
   const applicationId = client.application.id;
-  return [
-    defineTool({
-      name: "edit_member",
-      title: "Edit member",
-      description: "Change several attributes of a member in one call: nickname, roles (replaces all), server mute/deafen, voice channel (null disconnects), timeout end (null removes) and member flags. Each attribute needs its own permission.",
-      access: "write",
-      input: {
-        guild_id: guildIdField,
-        user_id: snowflake,
-        nickname: external_exports.string().max(32).nullable().optional(),
-        role_ids: external_exports.array(snowflake).max(250).optional(),
-        mute: external_exports.boolean().optional(),
-        deafen: external_exports.boolean().optional(),
-        voice_channel_id: snowflake.nullable().optional(),
-        timeout_until: external_exports.iso.datetime({ offset: true }).nullable().optional().describe("Up to 28 days ahead."),
-        flags: external_exports.number().int().optional().describe("Member flags bitfield; only BYPASSES_VERIFICATION (4) is editable."),
-        reason: reasonField
-      },
-      handler: async ({ guild_id, user_id, reason, ...fields }) => client.rest.patch(import_discord5.Routes.guildMember(resolve.guild(guild_id).id, user_id), {
-        body: {
-          nick: fields.nickname,
-          roles: fields.role_ids,
-          mute: fields.mute,
-          deaf: fields.deafen,
-          channel_id: fields.voice_channel_id,
-          communication_disabled_until: fields.timeout_until,
-          flags: fields.flags
-        },
-        reason
-      })
-    }),
-    defineTool({
-      name: "add_guild_member",
-      title: "Add user to guild",
-      description: "Add a user to the guild using an OAuth2 access token with the guilds.join scope that the user gave your application. The token is a secret: never log or repeat it.",
-      access: "write",
-      input: {
-        guild_id: guildIdField,
-        user_id: snowflake,
-        access_token: external_exports.string().min(1),
-        nickname: external_exports.string().max(32).optional(),
-        role_ids: external_exports.array(snowflake).optional(),
-        mute: external_exports.boolean().optional(),
-        deafen: external_exports.boolean().optional()
-      },
-      handler: async ({ guild_id, user_id, access_token, nickname, role_ids, mute, deafen }) => client.rest.put(import_discord5.Routes.guildMember(resolve.guild(guild_id).id, user_id), {
-        body: { access_token, nick: nickname, roles: role_ids, mute, deaf: deafen }
-      })
-    }),
-    defineTool({
-      name: "edit_bot_guild_profile",
-      title: "Edit bot's server profile",
-      description: "Change the bot's own nickname, bio, avatar or banner inside one guild (images by URL, null resets).",
-      access: "write",
-      input: {
-        guild_id: guildIdField,
-        nickname: external_exports.string().max(32).nullable().optional(),
-        bio: external_exports.string().max(190).nullable().optional(),
-        avatar_url: external_exports.url().nullable().optional(),
-        banner_url: external_exports.url().nullable().optional(),
-        reason: reasonField
-      },
-      handler: async ({ guild_id, nickname, bio, avatar_url, banner_url, reason }) => client.rest.patch(import_discord5.Routes.guildMember(resolve.guild(guild_id).id, "@me"), {
-        body: {
-          nick: nickname,
-          bio,
-          avatar: avatar_url ? await urlToDataUri(avatar_url) : avatar_url,
-          banner: banner_url ? await urlToDataUri(banner_url) : banner_url
-        },
-        reason
-      })
-    }),
-    defineTool({
-      name: "edit_sticker",
-      title: "Edit sticker",
-      description: "Rename a custom sticker or change its description or tags.",
-      access: "write",
-      input: {
-        guild_id: guildIdField,
-        sticker_id: snowflake,
-        name: external_exports.string().min(2).max(30).optional(),
-        description: external_exports.string().max(100).nullable().optional(),
-        tags: external_exports.string().min(2).max(200).optional(),
-        reason: reasonField
-      },
-      handler: async ({ guild_id, sticker_id, reason, ...body }) => client.rest.patch(import_discord5.Routes.guildSticker(resolve.guild(guild_id).id, sticker_id), { body, reason })
-    }),
-    defineTool({
-      name: "edit_template",
-      title: "Edit guild template",
-      description: "Change the name or description of a guild template.",
-      access: "write",
-      input: {
-        guild_id: guildIdField,
-        code: external_exports.string().min(1),
-        name: external_exports.string().min(1).max(100).optional(),
-        description: external_exports.string().max(120).nullable().optional()
-      },
-      handler: async ({ guild_id, code, ...body }) => client.rest.patch(import_discord5.Routes.guildTemplate(resolve.guild(guild_id).id, code), { body })
-    }),
-    defineTool({
-      name: "create_guild_from_template",
-      title: "Create guild from template",
-      description: "Create a new guild owned by the bot from a template code (only while the bot is in fewer than 10 guilds).",
-      access: "write",
-      input: { code: external_exports.string().min(1), name: external_exports.string().min(2).max(100), icon_url: external_exports.url().optional() },
-      handler: async ({ code, name, icon_url }) => client.rest.post(import_discord5.Routes.template(code), {
-        body: { name, icon: icon_url ? await urlToDataUri(icon_url) : void 0 }
-      })
-    }),
-    defineTool({
-      name: "edit_stage_instance",
-      title: "Edit stage",
-      description: "Change the topic of a running stage.",
-      access: "write",
-      input: { channel_id: snowflake, topic: external_exports.string().min(1).max(120), reason: reasonField },
-      handler: async ({ channel_id, topic, reason }) => client.rest.patch(import_discord5.Routes.stageInstance(channel_id), { body: { topic }, reason })
-    }),
-    defineTool({
-      name: "edit_application_emoji",
-      title: "Rename application emoji",
-      description: "Rename an application-owned emoji.",
-      access: "write",
-      input: { emoji_id: snowflake, name: external_exports.string().min(2).max(32).regex(/^\w+$/) },
-      handler: async ({ emoji_id, name }) => client.rest.patch(import_discord5.Routes.applicationEmoji(applicationId, emoji_id), { body: { name } })
-    }),
-    defineTool({
-      name: "edit_member_verification_form",
-      title: "Edit membership screening",
-      description: "Edit the membership screening (rules gate) of a community guild. form_fields, when given, replaces all fields (Discord form field objects).",
-      access: "write",
-      input: {
-        guild_id: guildIdField,
-        enabled: external_exports.boolean().optional(),
-        description: external_exports.string().max(300).nullable().optional(),
-        form_fields: external_exports.array(freeObject).max(5).optional()
-      },
-      handler: async ({ guild_id, ...body }) => client.rest.patch(import_discord5.Routes.guildMemberVerification(resolve.guild(guild_id).id), { body })
-    }),
-    defineTool({
-      name: "leave_thread",
-      title: "Leave thread",
-      description: "Make the bot leave a thread.",
-      access: "write",
-      input: { thread_id: snowflake },
-      handler: async ({ thread_id }) => {
-        await client.rest.delete(import_discord5.Routes.threadMembers(thread_id, "@me"));
-        return `Left thread ${thread_id}.`;
-      }
-    }),
-    defineTool({
-      name: "execute_webhook_slack",
-      title: "Post Slack-format payload to webhook",
-      description: "Send a Slack incoming-webhook payload (text, attachments, blocks...) through a webhook the bot owns. Slack's channel, icon_emoji and mrkdwn fields are not supported by Discord.",
-      access: "write",
-      input: { webhook_id: snowflake, payload: freeObject, thread_id: snowflake.optional() },
-      handler: async ({ webhook_id, payload, thread_id }) => postPlatformWebhook(webhook_id, "slack", payload, thread_id)
-    }),
-    defineTool({
-      name: "execute_webhook_github",
-      title: "Post GitHub-format payload to webhook",
-      description: "Send a GitHub webhook event payload through a webhook the bot owns, so Discord renders it like GitHub's own integration. Pass the event name as github_event.",
-      access: "write",
-      input: {
-        webhook_id: snowflake,
-        github_event: external_exports.string().min(1).describe("Value of the X-GitHub-Event header, e.g. push or issues."),
-        payload: freeObject,
-        thread_id: snowflake.optional()
-      },
-      handler: async ({ webhook_id, github_event, payload, thread_id }) => postPlatformWebhook(webhook_id, "github", payload, thread_id, { "X-GitHub-Event": github_event })
-    }),
-    defineTool({
-      name: "set_invite_target_users",
-      title: "Set invite target users",
-      description: "Restrict an invite to a list of users (replaces the current list). Uploads a CSV with a user_id header. Needs to be the inviter or have Manage Server.",
-      access: "write",
-      input: { code: external_exports.string().min(1), user_ids: external_exports.array(snowflake).min(1).max(MAX_TARGET_USERS) },
-      handler: async ({ code, user_ids }) => {
-        const csv = `user_id
-${user_ids.join("\n")}
-`;
-        await client.rest.put(import_discord5.Routes.inviteTargetUsers(code), {
-          files: [
-            { name: "target_users.csv", key: "target_users_file", contentType: "text/csv", data: Buffer.from(csv) }
-          ]
-        });
-        return `Invite ${code} is now restricted to ${user_ids.length} users. Use get_invite_target_users_job_status to follow processing.`;
-      }
-    }),
-    defineTool({
-      name: "add_invite_target_users_bulk",
-      title: "Add many invite target users",
-      description: "Allow up to 1000 more users to use a targeted invite.",
-      access: "write",
-      input: { code: external_exports.string().min(1), user_ids: external_exports.array(snowflake).min(1).max(MAX_TARGET_USERS) },
-      handler: async ({ code, user_ids }) => {
-        await client.rest.post(import_discord5.Routes.inviteTargetUsersBulkAdd(code), { body: { user_ids } });
-        return `Added ${user_ids.length} users to invite ${code}.`;
-      }
-    }),
-    defineTool({
-      name: "remove_invite_target_users_bulk",
-      title: "Remove many invite target users",
-      description: "Stop allowing up to 1000 users to use a targeted invite.",
-      access: "write",
-      input: { code: external_exports.string().min(1), user_ids: external_exports.array(snowflake).min(1).max(MAX_TARGET_USERS) },
-      handler: async ({ code, user_ids }) => {
-        await client.rest.post(import_discord5.Routes.inviteTargetUsersBulkDelete(code), { body: { user_ids } });
-        return `Removed ${user_ids.length} users from invite ${code}.`;
-      }
-    }),
-    defineTool({
-      name: "get_invite_target_users_job_status",
-      title: "Get invite target users job status",
-      description: "Check the processing status of the last target-users upload of an invite (status 0 unspecified, 1 processing, 2 completed, 3 failed).",
-      access: "read",
-      input: { code: external_exports.string().min(1) },
-      handler: async ({ code }) => client.rest.get(import_discord5.Routes.inviteTargetUsersJobStatus(code))
-    })
-  ];
-  async function postPlatformWebhook(webhookId, platform, payload, threadId, headers) {
-    const webhook = await client.fetchWebhook(webhookId);
-    if (!webhook.token) throw new ToolError(`Webhook ${webhookId} has no token the bot can use.`);
-    const query2 = new URLSearchParams({ wait: "true" });
-    if (threadId) query2.set("thread_id", threadId);
-    return client.rest.post(import_discord5.Routes.webhookPlatform(webhook.id, webhook.token, platform), {
-      body: payload,
-      query: query2,
-      headers,
-      auth: false
-    });
+  return { applicationId };
+}
+
+// src/tools/advanced/add-invite-target-users-bulk.ts
+var addInviteTargetUsersBulkTool = ({ client }) => defineTool({
+  name: "add_invite_target_users_bulk",
+  title: "Add many invite target users",
+  description: "Allow up to 1000 more users to use a targeted invite.",
+  access: "write",
+  input: { code: external_exports.string().min(1), user_ids: external_exports.array(snowflake).min(1).max(MAX_TARGET_USERS) },
+  handler: async ({ code, user_ids }) => {
+    await client.rest.post(import_discord8.Routes.inviteTargetUsersBulkAdd(code), { body: { user_ids } });
+    return `Added ${user_ids.length} users to invite ${code}.`;
   }
+});
+
+// src/tools/advanced/create-guild-from-template.ts
+var import_discord9 = __toESM(require_src(), 1);
+
+// src/media.ts
+import { isIP } from "node:net";
+var MAX_BYTES = 8 * 1024 * 1024;
+function assertPublicHttpUrl(rawUrl) {
+  const url2 = new URL(rawUrl);
+  if (url2.protocol !== "https:" && url2.protocol !== "http:") {
+    throw new ToolError("Only http(s) URLs are supported.");
+  }
+  const host = url2.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+  const privateIpv4 = /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".internal") || isIP(host) === 4 && privateIpv4.test(host) || isIP(host) === 6 && (host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80"))) {
+    throw new ToolError("URLs pointing to local or private addresses are refused.");
+  }
+  return url2;
+}
+async function urlToDataUri(rawUrl) {
+  const url2 = assertPublicHttpUrl(rawUrl);
+  const response = await fetch(url2, { redirect: "error", signal: AbortSignal.timeout(15e3) });
+  if (!response.ok) throw new ToolError(`Could not download ${url2.href}: HTTP ${response.status}.`);
+  const declared = Number(response.headers.get("content-length") ?? 0);
+  if (declared > MAX_BYTES) throw new ToolError("File is larger than 8 MB.");
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length > MAX_BYTES) throw new ToolError("File is larger than 8 MB.");
+  const mime = response.headers.get("content-type")?.split(";")[0]?.trim() || "application/octet-stream";
+  return `data:${mime};base64,${bytes.toString("base64")}`;
+}
+
+// src/tools/advanced/create-guild-from-template.ts
+var createGuildFromTemplateTool = ({ client }) => defineTool({
+  name: "create_guild_from_template",
+  title: "Create guild from template",
+  description: "Create a new guild owned by the bot from a template code (only while the bot is in fewer than 10 guilds).",
+  access: "write",
+  input: { code: external_exports.string().min(1), name: external_exports.string().min(2).max(100), icon_url: external_exports.url().optional() },
+  handler: async ({ code, name, icon_url }) => client.rest.post(import_discord9.Routes.template(code), {
+    body: { name, icon: icon_url ? await urlToDataUri(icon_url) : void 0 }
+  })
+});
+
+// src/tools/advanced/edit-application-emoji.ts
+var import_discord10 = __toESM(require_src(), 1);
+var editApplicationEmojiTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare(ctx);
+  return defineTool({
+    name: "edit_application_emoji",
+    title: "Rename application emoji",
+    description: "Rename an application-owned emoji.",
+    access: "write",
+    input: { emoji_id: snowflake, name: external_exports.string().min(2).max(32).regex(/^\w+$/) },
+    handler: async ({ emoji_id, name }) => client.rest.patch(import_discord10.Routes.applicationEmoji(applicationId, emoji_id), { body: { name } })
+  });
 };
 
-// src/tools/applications.ts
-var import_discord6 = __toESM(require_src(), 1);
+// src/tools/advanced/edit-bot-guild-profile.ts
+var import_discord11 = __toESM(require_src(), 1);
+var editBotGuildProfileTool = ({ client, resolve }) => defineTool({
+  name: "edit_bot_guild_profile",
+  title: "Edit bot's server profile",
+  description: "Change the bot's own nickname, bio, avatar or banner inside one guild (images by URL, null resets).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    nickname: external_exports.string().max(32).nullable().optional(),
+    bio: external_exports.string().max(190).nullable().optional(),
+    avatar_url: external_exports.url().nullable().optional(),
+    banner_url: external_exports.url().nullable().optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, nickname, bio, avatar_url, banner_url, reason }) => client.rest.patch(import_discord11.Routes.guildMember(resolve.guild(guild_id).id, "@me"), {
+    body: {
+      nick: nickname,
+      bio,
+      avatar: avatar_url ? await urlToDataUri(avatar_url) : avatar_url,
+      banner: banner_url ? await urlToDataUri(banner_url) : banner_url
+    },
+    reason
+  })
+});
+
+// src/tools/advanced/edit-member.ts
+var import_discord12 = __toESM(require_src(), 1);
+var editMemberTool = ({ client, resolve }) => defineTool({
+  name: "edit_member",
+  title: "Edit member",
+  description: "Change several attributes of a member in one call: nickname, roles (replaces all), server mute/deafen, voice channel (null disconnects), timeout end (null removes) and member flags. Each attribute needs its own permission.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake,
+    nickname: external_exports.string().max(32).nullable().optional(),
+    role_ids: external_exports.array(snowflake).max(250).optional(),
+    mute: external_exports.boolean().optional(),
+    deafen: external_exports.boolean().optional(),
+    voice_channel_id: snowflake.nullable().optional(),
+    timeout_until: external_exports.iso.datetime({ offset: true }).nullable().optional().describe("Up to 28 days ahead."),
+    flags: external_exports.number().int().optional().describe("Member flags bitfield; only BYPASSES_VERIFICATION (4) is editable."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, user_id, reason, ...fields }) => client.rest.patch(import_discord12.Routes.guildMember(resolve.guild(guild_id).id, user_id), {
+    body: {
+      nick: fields.nickname,
+      roles: fields.role_ids,
+      mute: fields.mute,
+      deaf: fields.deafen,
+      channel_id: fields.voice_channel_id,
+      communication_disabled_until: fields.timeout_until,
+      flags: fields.flags
+    },
+    reason
+  })
+});
+
+// src/tools/advanced/edit-member-verification-form.ts
+var import_discord13 = __toESM(require_src(), 1);
+var editMemberVerificationFormTool = ({ client, resolve }) => defineTool({
+  name: "edit_member_verification_form",
+  title: "Edit membership screening",
+  description: "Edit the membership screening (rules gate) of a community guild. form_fields, when given, replaces all fields (Discord form field objects).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    enabled: external_exports.boolean().optional(),
+    description: external_exports.string().max(300).nullable().optional(),
+    form_fields: external_exports.array(freeObject).max(5).optional()
+  },
+  handler: async ({ guild_id, ...body }) => client.rest.patch(import_discord13.Routes.guildMemberVerification(resolve.guild(guild_id).id), { body })
+});
+
+// src/tools/advanced/edit-stage-instance.ts
+var import_discord14 = __toESM(require_src(), 1);
+var editStageInstanceTool = ({ client }) => defineTool({
+  name: "edit_stage_instance",
+  title: "Edit stage",
+  description: "Change the topic of a running stage.",
+  access: "write",
+  input: { channel_id: snowflake, topic: external_exports.string().min(1).max(120), reason: reasonField },
+  handler: async ({ channel_id, topic, reason }) => client.rest.patch(import_discord14.Routes.stageInstance(channel_id), { body: { topic }, reason })
+});
+
+// src/tools/advanced/edit-sticker.ts
+var import_discord15 = __toESM(require_src(), 1);
+var editStickerTool = ({ client, resolve }) => defineTool({
+  name: "edit_sticker",
+  title: "Edit sticker",
+  description: "Rename a custom sticker or change its description or tags.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    sticker_id: snowflake,
+    name: external_exports.string().min(2).max(30).optional(),
+    description: external_exports.string().max(100).nullable().optional(),
+    tags: external_exports.string().min(2).max(200).optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, sticker_id, reason, ...body }) => client.rest.patch(import_discord15.Routes.guildSticker(resolve.guild(guild_id).id, sticker_id), { body, reason })
+});
+
+// src/tools/advanced/edit-template.ts
+var import_discord16 = __toESM(require_src(), 1);
+var editTemplateTool = ({ client, resolve }) => defineTool({
+  name: "edit_template",
+  title: "Edit guild template",
+  description: "Change the name or description of a guild template.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    code: external_exports.string().min(1),
+    name: external_exports.string().min(1).max(100).optional(),
+    description: external_exports.string().max(120).nullable().optional()
+  },
+  handler: async ({ guild_id, code, ...body }) => client.rest.patch(import_discord16.Routes.guildTemplate(resolve.guild(guild_id).id, code), { body })
+});
+
+// src/tools/advanced/execute-webhook-github.ts
+var executeWebhookGithubTool = ({ client }) => defineTool({
+  name: "execute_webhook_github",
+  title: "Post GitHub-format payload to webhook",
+  description: "Send a GitHub webhook event payload through a webhook the bot owns, so Discord renders it like GitHub's own integration. Pass the event name as github_event.",
+  access: "write",
+  input: {
+    webhook_id: snowflake,
+    github_event: external_exports.string().min(1).describe("Value of the X-GitHub-Event header, e.g. push or issues."),
+    payload: freeObject,
+    thread_id: snowflake.optional()
+  },
+  handler: async ({ webhook_id, github_event, payload, thread_id }) => postPlatformWebhook(client, webhook_id, "github", payload, thread_id, { "X-GitHub-Event": github_event })
+});
+
+// src/tools/advanced/execute-webhook-slack.ts
+var executeWebhookSlackTool = ({ client }) => defineTool({
+  name: "execute_webhook_slack",
+  title: "Post Slack-format payload to webhook",
+  description: "Send a Slack incoming-webhook payload (text, attachments, blocks...) through a webhook the bot owns. Slack's channel, icon_emoji and mrkdwn fields are not supported by Discord.",
+  access: "write",
+  input: { webhook_id: snowflake, payload: freeObject, thread_id: snowflake.optional() },
+  handler: async ({ webhook_id, payload, thread_id }) => postPlatformWebhook(client, webhook_id, "slack", payload, thread_id)
+});
+
+// src/tools/advanced/get-invite-target-users-job-status.ts
+var import_discord17 = __toESM(require_src(), 1);
+var getInviteTargetUsersJobStatusTool = ({ client }) => defineTool({
+  name: "get_invite_target_users_job_status",
+  title: "Get invite target users job status",
+  description: "Check the processing status of the last target-users upload of an invite (status 0 unspecified, 1 processing, 2 completed, 3 failed).",
+  access: "read",
+  input: { code: external_exports.string().min(1) },
+  handler: async ({ code }) => client.rest.get(import_discord17.Routes.inviteTargetUsersJobStatus(code))
+});
+
+// src/tools/advanced/leave-thread.ts
+var import_discord18 = __toESM(require_src(), 1);
+var leaveThreadTool = ({ client }) => defineTool({
+  name: "leave_thread",
+  title: "Leave thread",
+  description: "Make the bot leave a thread.",
+  access: "write",
+  input: { thread_id: snowflake },
+  handler: async ({ thread_id }) => {
+    await client.rest.delete(import_discord18.Routes.threadMembers(thread_id, "@me"));
+    return `Left thread ${thread_id}.`;
+  }
+});
+
+// src/tools/advanced/remove-invite-target-users-bulk.ts
+var import_discord19 = __toESM(require_src(), 1);
+var removeInviteTargetUsersBulkTool = ({ client }) => defineTool({
+  name: "remove_invite_target_users_bulk",
+  title: "Remove many invite target users",
+  description: "Stop allowing up to 1000 users to use a targeted invite.",
+  access: "write",
+  input: { code: external_exports.string().min(1), user_ids: external_exports.array(snowflake).min(1).max(MAX_TARGET_USERS) },
+  handler: async ({ code, user_ids }) => {
+    await client.rest.post(import_discord19.Routes.inviteTargetUsersBulkDelete(code), { body: { user_ids } });
+    return `Removed ${user_ids.length} users from invite ${code}.`;
+  }
+});
+
+// src/tools/advanced/set-invite-target-users.ts
+var import_discord20 = __toESM(require_src(), 1);
+var setInviteTargetUsersTool = ({ client }) => defineTool({
+  name: "set_invite_target_users",
+  title: "Set invite target users",
+  description: "Restrict an invite to a list of users (replaces the current list). Uploads a CSV with a user_id header. Needs to be the inviter or have Manage Server.",
+  access: "write",
+  input: { code: external_exports.string().min(1), user_ids: external_exports.array(snowflake).min(1).max(MAX_TARGET_USERS) },
+  handler: async ({ code, user_ids }) => {
+    const csv = `user_id
+${user_ids.join("\n")}
+`;
+    await client.rest.put(import_discord20.Routes.inviteTargetUsers(code), {
+      files: [
+        { name: "target_users.csv", key: "target_users_file", contentType: "text/csv", data: Buffer.from(csv) }
+      ]
+    });
+    return `Invite ${code} is now restricted to ${user_ids.length} users. Use get_invite_target_users_job_status to follow processing.`;
+  }
+});
+
+// src/tools/advanced/index.ts
+var advancedTools = (context) => [
+  editMemberTool(context),
+  addGuildMemberTool(context),
+  editBotGuildProfileTool(context),
+  editStickerTool(context),
+  editTemplateTool(context),
+  createGuildFromTemplateTool(context),
+  editStageInstanceTool(context),
+  editApplicationEmojiTool(context),
+  editMemberVerificationFormTool(context),
+  leaveThreadTool(context),
+  executeWebhookSlackTool(context),
+  executeWebhookGithubTool(context),
+  setInviteTargetUsersTool(context),
+  addInviteTargetUsersBulkTool(context),
+  removeInviteTargetUsersBulkTool(context),
+  getInviteTargetUsersJobStatusTool(context)
+];
+
+// src/tools/applications/consume-entitlement.ts
+var import_discord22 = __toESM(require_src(), 1);
+
+// src/tools/applications/shared.ts
+var import_discord21 = __toESM(require_src(), 1);
 var COMMAND_TYPES = { chat_input: 1, user: 2, message: 3 };
 var commandFields = {
   name: external_exports.string().min(1).max(32).describe("Lowercase, no spaces for chat_input commands."),
@@ -114632,348 +114771,545 @@ function commandBody(input2) {
     nsfw: input2.nsfw
   };
 }
-var applicationTools = ({ client, resolve }) => {
+function prepare2({ client }) {
   const applicationId = client.application.id;
-  const commandsRoute = (guildId) => guildId ? import_discord6.Routes.applicationGuildCommands(applicationId, guildId) : import_discord6.Routes.applicationCommands(applicationId);
-  const commandRoute = (commandId, guildId) => guildId ? import_discord6.Routes.applicationGuildCommand(applicationId, guildId, commandId) : import_discord6.Routes.applicationCommand(applicationId, commandId);
-  return [
-    defineTool({
-      name: "get_application_info",
-      title: "Get application info",
-      description: "Read the bot application's settings: description, tags, install params, flags.",
-      access: "read",
-      input: {},
-      handler: async () => client.rest.get(import_discord6.Routes.currentApplication())
-    }),
-    defineTool({
-      name: "edit_application_info",
-      title: "Edit application info",
-      description: "Edit the bot application's description, tags or custom install URL.",
-      access: "write",
-      input: {
-        description: external_exports.string().max(400).optional(),
-        tags: external_exports.array(external_exports.string().max(20)).max(5).optional(),
-        custom_install_url: external_exports.url().optional()
-      },
-      handler: async (body) => client.rest.patch(import_discord6.Routes.currentApplication(), { body })
-    }),
-    defineTool({
-      name: "list_application_commands",
-      title: "List slash commands",
-      description: "List the bot's global slash/context-menu commands, or those of one guild when guild_id is given.",
-      access: "read",
-      input: { guild_id: guildIdField.describe("Guild commands; omit for global commands.") },
-      handler: async ({ guild_id }) => client.rest.get(commandsRoute(guild_id))
-    }),
-    defineTool({
-      name: "create_application_command",
-      title: "Create slash command",
-      description: "Register a slash command or context-menu command (globally, or in one guild for instant availability). The MCP server does not answer interactions: pair this with a bot that handles them.",
-      access: "write",
-      input: { guild_id: guildIdField.describe("Register in this guild only; omit for global."), ...commandFields },
-      handler: async ({ guild_id, ...command }) => client.rest.post(commandsRoute(guild_id), { body: commandBody(command) })
-    }),
-    defineTool({
-      name: "edit_application_command",
-      title: "Edit slash command",
-      description: "Edit a registered command.",
-      access: "write",
-      input: {
-        guild_id: guildIdField.describe("Guild of the command; omit for a global command."),
-        command_id: snowflake,
-        ...Object.fromEntries(Object.entries(commandFields).map(([key, schema]) => [key, schema.optional()]))
-      },
-      handler: async ({ guild_id, command_id, ...command }) => client.rest.patch(commandRoute(command_id, guild_id), { body: commandBody(command) })
-    }),
-    defineTool({
-      name: "delete_application_command",
-      title: "Delete slash command",
-      description: "Delete a registered command.",
-      access: "destructive",
-      input: {
-        guild_id: guildIdField.describe("Guild of the command; omit for a global command."),
-        command_id: snowflake
-      },
-      handler: async ({ guild_id, command_id }) => {
-        await client.rest.delete(commandRoute(command_id, guild_id));
-        return `Deleted command ${command_id}.`;
-      }
-    }),
-    defineTool({
-      name: "overwrite_application_commands",
-      title: "Replace all slash commands",
-      description: "Bulk-overwrite ALL commands of a scope (global, or one guild) with the given list. Commands not listed are deleted.",
-      access: "destructive",
-      input: {
-        guild_id: guildIdField.describe("Overwrite this guild's commands; omit for global."),
-        commands: external_exports.array(external_exports.object(commandFields)).max(100)
-      },
-      handler: async ({ guild_id, commands }) => client.rest.put(commandsRoute(guild_id), { body: commands.map(commandBody) })
-    }),
-    defineTool({
-      name: "get_command_permissions",
-      title: "Get command permissions",
-      description: "Read the permission overwrites of the bot's commands in a guild (all commands, or one).",
-      access: "read",
-      input: { guild_id: guildIdField, command_id: snowflake.optional() },
-      handler: async ({ guild_id, command_id }) => {
-        const guild = resolve.guild(guild_id);
-        const route = command_id ? import_discord6.Routes.applicationCommandPermissions(applicationId, guild.id, command_id) : import_discord6.Routes.guildApplicationCommandsPermissions(applicationId, guild.id);
-        return client.rest.get(route);
-      }
-    }),
-    defineTool({
-      name: "get_role_connection_metadata",
-      title: "Get role connection metadata",
-      description: "Read the linked-role metadata schema of the application.",
-      access: "read",
-      input: {},
-      handler: async () => client.rest.get(import_discord6.Routes.applicationRoleConnectionMetadata(applicationId))
-    }),
-    defineTool({
-      name: "set_role_connection_metadata",
-      title: "Set role connection metadata",
-      description: "Replace the application's linked-role metadata records (max 5).",
-      access: "write",
-      input: {
-        records: external_exports.array(
-          external_exports.object({
-            type: external_exports.number().int().min(1).max(8),
-            key: external_exports.string().regex(/^[a-z0-9_]{1,50}$/),
-            name: external_exports.string().min(1).max(100),
-            description: external_exports.string().min(1).max(200)
-          })
-        ).max(5)
-      },
-      handler: async ({ records }) => client.rest.put(import_discord6.Routes.applicationRoleConnectionMetadata(applicationId), { body: records })
-    }),
-    defineTool({
-      name: "list_application_emojis",
-      title: "List application emojis",
-      description: "List the emojis owned by the application (usable in any guild).",
-      access: "read",
-      input: {},
-      handler: async () => client.rest.get(import_discord6.Routes.applicationEmojis(applicationId))
-    }),
-    defineTool({
-      name: "create_application_emoji",
-      title: "Create application emoji",
-      description: "Create an application-owned emoji from an image URL.",
-      access: "write",
-      input: { name: external_exports.string().min(2).max(32).regex(/^\w+$/), image_url: external_exports.url() },
-      handler: async ({ name, image_url }) => client.rest.post(import_discord6.Routes.applicationEmojis(applicationId), {
-        body: { name, image: await urlToDataUri(image_url) }
-      })
-    }),
-    defineTool({
-      name: "delete_application_emoji",
-      title: "Delete application emoji",
-      description: "Delete an application-owned emoji.",
-      access: "destructive",
-      input: { emoji_id: snowflake },
-      handler: async ({ emoji_id }) => {
-        await client.rest.delete(import_discord6.Routes.applicationEmoji(applicationId, emoji_id));
-        return `Deleted application emoji ${emoji_id}.`;
-      }
-    }),
-    defineTool({
-      name: "list_skus",
-      title: "List SKUs",
-      description: "List the premium offers (SKUs) of the application.",
-      access: "read",
-      input: {},
-      handler: async () => client.rest.get(import_discord6.Routes.skus(applicationId))
-    }),
-    defineTool({
-      name: "list_entitlements",
-      title: "List entitlements",
-      description: "List purchases/entitlements of the application, optionally filtered.",
-      access: "read",
-      input: {
-        user_id: snowflake.optional(),
-        guild_id: snowflake.optional(),
-        sku_ids: external_exports.array(snowflake).optional(),
-        exclude_ended: external_exports.boolean().optional(),
-        limit: external_exports.number().int().min(1).max(100).default(50)
-      },
-      handler: async ({ user_id, guild_id, sku_ids, exclude_ended, limit }) => {
-        const query2 = new URLSearchParams({ limit: String(limit) });
-        if (user_id) query2.set("user_id", user_id);
-        if (guild_id) query2.set("guild_id", guild_id);
-        if (sku_ids?.length) query2.set("sku_ids", sku_ids.join(","));
-        if (exclude_ended !== void 0) query2.set("exclude_ended", String(exclude_ended));
-        return client.rest.get(import_discord6.Routes.entitlements(applicationId), { query: query2 });
-      }
-    }),
-    defineTool({
-      name: "create_test_entitlement",
-      title: "Create test entitlement",
-      description: "Grant a test entitlement of a SKU to a user or guild, to test premium features.",
-      access: "write",
-      input: { sku_id: snowflake, owner_id: snowflake, owner_type: external_exports.enum(["guild", "user"]) },
-      handler: async ({ sku_id, owner_id, owner_type }) => client.rest.post(import_discord6.Routes.entitlements(applicationId), {
-        body: { sku_id, owner_id, owner_type: owner_type === "guild" ? 1 : 2 }
-      })
-    }),
-    defineTool({
-      name: "delete_test_entitlement",
-      title: "Delete test entitlement",
-      description: "Delete a test entitlement.",
-      access: "destructive",
-      input: { entitlement_id: snowflake },
-      handler: async ({ entitlement_id }) => {
-        await client.rest.delete(import_discord6.Routes.entitlement(applicationId, entitlement_id));
-        return `Deleted entitlement ${entitlement_id}.`;
-      }
-    }),
-    defineTool({
-      name: "consume_entitlement",
-      title: "Consume entitlement",
-      description: "Mark a one-time purchase entitlement as consumed.",
-      access: "write",
-      input: { entitlement_id: snowflake },
-      handler: async ({ entitlement_id }) => {
-        await client.rest.post(import_discord6.Routes.consumeEntitlement(applicationId, entitlement_id));
-        return `Consumed entitlement ${entitlement_id}.`;
-      }
-    })
-  ];
+  const commandsRoute = (guildId) => guildId ? import_discord21.Routes.applicationGuildCommands(applicationId, guildId) : import_discord21.Routes.applicationCommands(applicationId);
+  const commandRoute = (commandId, guildId) => guildId ? import_discord21.Routes.applicationGuildCommand(applicationId, guildId, commandId) : import_discord21.Routes.applicationCommand(applicationId, commandId);
+  return { applicationId, commandsRoute, commandRoute };
+}
+
+// src/tools/applications/consume-entitlement.ts
+var consumeEntitlementTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "consume_entitlement",
+    title: "Consume entitlement",
+    description: "Mark a one-time purchase entitlement as consumed.",
+    access: "write",
+    input: { entitlement_id: snowflake },
+    handler: async ({ entitlement_id }) => {
+      await client.rest.post(import_discord22.Routes.consumeEntitlement(applicationId, entitlement_id));
+      return `Consumed entitlement ${entitlement_id}.`;
+    }
+  });
 };
 
-// src/tools/automod.ts
-var import_discord7 = __toESM(require_src(), 1);
+// src/tools/applications/create-application-command.ts
+var createApplicationCommandTool = (ctx) => {
+  const { client } = ctx;
+  const { commandsRoute } = prepare2(ctx);
+  return defineTool({
+    name: "create_application_command",
+    title: "Create slash command",
+    description: "Register a slash command or context-menu command (globally, or in one guild for instant availability). The MCP server does not answer interactions: pair this with a bot that handles them.",
+    access: "write",
+    input: { guild_id: guildIdField.describe("Register in this guild only; omit for global."), ...commandFields },
+    handler: async ({ guild_id, ...command }) => client.rest.post(commandsRoute(guild_id), { body: commandBody(command) })
+  });
+};
+
+// src/tools/applications/create-application-emoji.ts
+var import_discord23 = __toESM(require_src(), 1);
+var createApplicationEmojiTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "create_application_emoji",
+    title: "Create application emoji",
+    description: "Create an application-owned emoji from an image URL.",
+    access: "write",
+    input: { name: external_exports.string().min(2).max(32).regex(/^\w+$/), image_url: external_exports.url() },
+    handler: async ({ name, image_url }) => client.rest.post(import_discord23.Routes.applicationEmojis(applicationId), {
+      body: { name, image: await urlToDataUri(image_url) }
+    })
+  });
+};
+
+// src/tools/applications/create-test-entitlement.ts
+var import_discord24 = __toESM(require_src(), 1);
+var createTestEntitlementTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "create_test_entitlement",
+    title: "Create test entitlement",
+    description: "Grant a test entitlement of a SKU to a user or guild, to test premium features.",
+    access: "write",
+    input: { sku_id: snowflake, owner_id: snowflake, owner_type: external_exports.enum(["guild", "user"]) },
+    handler: async ({ sku_id, owner_id, owner_type }) => client.rest.post(import_discord24.Routes.entitlements(applicationId), {
+      body: { sku_id, owner_id, owner_type: owner_type === "guild" ? 1 : 2 }
+    })
+  });
+};
+
+// src/tools/applications/delete-application-command.ts
+var deleteApplicationCommandTool = (ctx) => {
+  const { client } = ctx;
+  const { commandRoute } = prepare2(ctx);
+  return defineTool({
+    name: "delete_application_command",
+    title: "Delete slash command",
+    description: "Delete a registered command.",
+    access: "destructive",
+    input: {
+      guild_id: guildIdField.describe("Guild of the command; omit for a global command."),
+      command_id: snowflake
+    },
+    handler: async ({ guild_id, command_id }) => {
+      await client.rest.delete(commandRoute(command_id, guild_id));
+      return `Deleted command ${command_id}.`;
+    }
+  });
+};
+
+// src/tools/applications/delete-application-emoji.ts
+var import_discord25 = __toESM(require_src(), 1);
+var deleteApplicationEmojiTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "delete_application_emoji",
+    title: "Delete application emoji",
+    description: "Delete an application-owned emoji.",
+    access: "destructive",
+    input: { emoji_id: snowflake },
+    handler: async ({ emoji_id }) => {
+      await client.rest.delete(import_discord25.Routes.applicationEmoji(applicationId, emoji_id));
+      return `Deleted application emoji ${emoji_id}.`;
+    }
+  });
+};
+
+// src/tools/applications/delete-test-entitlement.ts
+var import_discord26 = __toESM(require_src(), 1);
+var deleteTestEntitlementTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "delete_test_entitlement",
+    title: "Delete test entitlement",
+    description: "Delete a test entitlement.",
+    access: "destructive",
+    input: { entitlement_id: snowflake },
+    handler: async ({ entitlement_id }) => {
+      await client.rest.delete(import_discord26.Routes.entitlement(applicationId, entitlement_id));
+      return `Deleted entitlement ${entitlement_id}.`;
+    }
+  });
+};
+
+// src/tools/applications/edit-application-command.ts
+var editApplicationCommandTool = (ctx) => {
+  const { client } = ctx;
+  const { commandRoute } = prepare2(ctx);
+  return defineTool({
+    name: "edit_application_command",
+    title: "Edit slash command",
+    description: "Edit a registered command.",
+    access: "write",
+    input: {
+      guild_id: guildIdField.describe("Guild of the command; omit for a global command."),
+      command_id: snowflake,
+      ...Object.fromEntries(Object.entries(commandFields).map(([key, schema]) => [key, schema.optional()]))
+    },
+    handler: async ({ guild_id, command_id, ...command }) => client.rest.patch(commandRoute(command_id, guild_id), { body: commandBody(command) })
+  });
+};
+
+// src/tools/applications/edit-application-info.ts
+var import_discord27 = __toESM(require_src(), 1);
+var editApplicationInfoTool = ({ client }) => defineTool({
+  name: "edit_application_info",
+  title: "Edit application info",
+  description: "Edit the bot application's description, tags or custom install URL.",
+  access: "write",
+  input: {
+    description: external_exports.string().max(400).optional(),
+    tags: external_exports.array(external_exports.string().max(20)).max(5).optional(),
+    custom_install_url: external_exports.url().optional()
+  },
+  handler: async (body) => client.rest.patch(import_discord27.Routes.currentApplication(), { body })
+});
+
+// src/tools/applications/get-application-info.ts
+var import_discord28 = __toESM(require_src(), 1);
+var getApplicationInfoTool = ({ client }) => defineTool({
+  name: "get_application_info",
+  title: "Get application info",
+  description: "Read the bot application's settings: description, tags, install params, flags.",
+  access: "read",
+  input: {},
+  handler: async () => client.rest.get(import_discord28.Routes.currentApplication())
+});
+
+// src/tools/applications/get-command-permissions.ts
+var import_discord29 = __toESM(require_src(), 1);
+var getCommandPermissionsTool = (ctx) => {
+  const { client, resolve } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "get_command_permissions",
+    title: "Get command permissions",
+    description: "Read the permission overwrites of the bot's commands in a guild (all commands, or one).",
+    access: "read",
+    input: { guild_id: guildIdField, command_id: snowflake.optional() },
+    handler: async ({ guild_id, command_id }) => {
+      const guild = resolve.guild(guild_id);
+      const route = command_id ? import_discord29.Routes.applicationCommandPermissions(applicationId, guild.id, command_id) : import_discord29.Routes.guildApplicationCommandsPermissions(applicationId, guild.id);
+      return client.rest.get(route);
+    }
+  });
+};
+
+// src/tools/applications/get-role-connection-metadata.ts
+var import_discord30 = __toESM(require_src(), 1);
+var getRoleConnectionMetadataTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "get_role_connection_metadata",
+    title: "Get role connection metadata",
+    description: "Read the linked-role metadata schema of the application.",
+    access: "read",
+    input: {},
+    handler: async () => client.rest.get(import_discord30.Routes.applicationRoleConnectionMetadata(applicationId))
+  });
+};
+
+// src/tools/applications/list-application-commands.ts
+var listApplicationCommandsTool = (ctx) => {
+  const { client } = ctx;
+  const { commandsRoute } = prepare2(ctx);
+  return defineTool({
+    name: "list_application_commands",
+    title: "List slash commands",
+    description: "List the bot's global slash/context-menu commands, or those of one guild when guild_id is given.",
+    access: "read",
+    input: { guild_id: guildIdField.describe("Guild commands; omit for global commands.") },
+    handler: async ({ guild_id }) => client.rest.get(commandsRoute(guild_id))
+  });
+};
+
+// src/tools/applications/list-application-emojis.ts
+var import_discord31 = __toESM(require_src(), 1);
+var listApplicationEmojisTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "list_application_emojis",
+    title: "List application emojis",
+    description: "List the emojis owned by the application (usable in any guild).",
+    access: "read",
+    input: {},
+    handler: async () => client.rest.get(import_discord31.Routes.applicationEmojis(applicationId))
+  });
+};
+
+// src/tools/applications/list-entitlements.ts
+var import_discord32 = __toESM(require_src(), 1);
+var listEntitlementsTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "list_entitlements",
+    title: "List entitlements",
+    description: "List purchases/entitlements of the application, optionally filtered.",
+    access: "read",
+    input: {
+      user_id: snowflake.optional(),
+      guild_id: snowflake.optional(),
+      sku_ids: external_exports.array(snowflake).optional(),
+      exclude_ended: external_exports.boolean().optional(),
+      limit: external_exports.number().int().min(1).max(100).default(50)
+    },
+    handler: async ({ user_id, guild_id, sku_ids, exclude_ended, limit }) => {
+      const query2 = new URLSearchParams({ limit: String(limit) });
+      if (user_id) query2.set("user_id", user_id);
+      if (guild_id) query2.set("guild_id", guild_id);
+      if (sku_ids?.length) query2.set("sku_ids", sku_ids.join(","));
+      if (exclude_ended !== void 0) query2.set("exclude_ended", String(exclude_ended));
+      return client.rest.get(import_discord32.Routes.entitlements(applicationId), { query: query2 });
+    }
+  });
+};
+
+// src/tools/applications/list-skus.ts
+var import_discord33 = __toESM(require_src(), 1);
+var listSkusTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "list_skus",
+    title: "List SKUs",
+    description: "List the premium offers (SKUs) of the application.",
+    access: "read",
+    input: {},
+    handler: async () => client.rest.get(import_discord33.Routes.skus(applicationId))
+  });
+};
+
+// src/tools/applications/overwrite-application-commands.ts
+var overwriteApplicationCommandsTool = (ctx) => {
+  const { client } = ctx;
+  const { commandsRoute } = prepare2(ctx);
+  return defineTool({
+    name: "overwrite_application_commands",
+    title: "Replace all slash commands",
+    description: "Bulk-overwrite ALL commands of a scope (global, or one guild) with the given list. Commands not listed are deleted.",
+    access: "destructive",
+    input: {
+      guild_id: guildIdField.describe("Overwrite this guild's commands; omit for global."),
+      commands: external_exports.array(external_exports.object(commandFields)).max(100)
+    },
+    handler: async ({ guild_id, commands }) => client.rest.put(commandsRoute(guild_id), { body: commands.map(commandBody) })
+  });
+};
+
+// src/tools/applications/set-role-connection-metadata.ts
+var import_discord34 = __toESM(require_src(), 1);
+var setRoleConnectionMetadataTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare2(ctx);
+  return defineTool({
+    name: "set_role_connection_metadata",
+    title: "Set role connection metadata",
+    description: "Replace the application's linked-role metadata records (max 5).",
+    access: "write",
+    input: {
+      records: external_exports.array(
+        external_exports.object({
+          type: external_exports.number().int().min(1).max(8),
+          key: external_exports.string().regex(/^[a-z0-9_]{1,50}$/),
+          name: external_exports.string().min(1).max(100),
+          description: external_exports.string().min(1).max(200)
+        })
+      ).max(5)
+    },
+    handler: async ({ records }) => client.rest.put(import_discord34.Routes.applicationRoleConnectionMetadata(applicationId), { body: records })
+  });
+};
+
+// src/tools/applications/index.ts
+var applicationTools = (context) => [
+  getApplicationInfoTool(context),
+  editApplicationInfoTool(context),
+  listApplicationCommandsTool(context),
+  createApplicationCommandTool(context),
+  editApplicationCommandTool(context),
+  deleteApplicationCommandTool(context),
+  overwriteApplicationCommandsTool(context),
+  getCommandPermissionsTool(context),
+  getRoleConnectionMetadataTool(context),
+  setRoleConnectionMetadataTool(context),
+  listApplicationEmojisTool(context),
+  createApplicationEmojiTool(context),
+  deleteApplicationEmojiTool(context),
+  listSkusTool(context),
+  listEntitlementsTool(context),
+  createTestEntitlementTool(context),
+  deleteTestEntitlementTool(context),
+  consumeEntitlementTool(context)
+];
+
+// src/tools/automod/create-automod-rule.ts
+var import_discord36 = __toESM(require_src(), 1);
+
+// src/tools/automod/shared.ts
+var import_discord35 = __toESM(require_src(), 1);
 var TRIGGERS = {
-  keyword: import_discord7.AutoModerationRuleTriggerType.Keyword,
-  spam: import_discord7.AutoModerationRuleTriggerType.Spam,
-  mention_spam: import_discord7.AutoModerationRuleTriggerType.MentionSpam
+  keyword: import_discord35.AutoModerationRuleTriggerType.Keyword,
+  spam: import_discord35.AutoModerationRuleTriggerType.Spam,
+  mention_spam: import_discord35.AutoModerationRuleTriggerType.MentionSpam
 };
 function serializeRule(rule) {
   return {
     id: rule.id,
     name: rule.name,
     enabled: rule.enabled,
-    trigger: import_discord7.AutoModerationRuleTriggerType[rule.triggerType],
+    trigger: import_discord35.AutoModerationRuleTriggerType[rule.triggerType],
     keyword_filter: rule.triggerMetadata.keywordFilter,
     regex_patterns: rule.triggerMetadata.regexPatterns,
     allow_list: rule.triggerMetadata.allowList,
     mention_total_limit: rule.triggerMetadata.mentionTotalLimit,
-    actions: rule.actions.map((action) => import_discord7.AutoModerationActionType[action.type]),
+    actions: rule.actions.map((action) => import_discord35.AutoModerationActionType[action.type]),
     exempt_role_ids: [...rule.exemptRoles.keys()],
     exempt_channel_ids: [...rule.exemptChannels.keys()]
   };
 }
-var autoModTools = ({ resolve }) => [
-  defineTool({
-    name: "list_automod_rules",
-    title: "List AutoMod rules",
-    description: "List the AutoMod rules of a guild.",
-    access: "read",
-    untrusted: true,
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => (await resolve.guild(guild_id).autoModerationRules.fetch()).map(serializeRule)
-  }),
-  defineTool({
-    name: "create_automod_rule",
-    title: "Create AutoMod rule",
-    description: "Create an AutoMod rule that blocks messages (and optionally alerts a channel or times the author out). Triggers: 'keyword' (keyword_filter and/or regex_patterns), 'spam' (suspected spam), 'mention_spam' (mention_total_limit).",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(1).max(100),
-      trigger: external_exports.enum(["keyword", "spam", "mention_spam"]),
-      keyword_filter: external_exports.array(external_exports.string().max(60)).max(1e3).optional().describe("Supports * wildcards."),
-      regex_patterns: external_exports.array(external_exports.string().max(260)).max(10).optional(),
-      allow_list: external_exports.array(external_exports.string().max(60)).max(100).optional(),
-      mention_total_limit: external_exports.number().int().min(1).max(50).optional(),
-      block_message: external_exports.boolean().default(true),
-      alert_channel_id: snowflake.optional().describe("Send an alert to this channel when the rule triggers."),
-      timeout_seconds: external_exports.number().int().min(1).max(2419200).optional(),
-      exempt_role_ids: external_exports.array(snowflake).max(20).optional(),
-      exempt_channel_ids: external_exports.array(snowflake).max(50).optional(),
-      enabled: external_exports.boolean().default(true),
-      reason: reasonField
-    },
-    handler: async ({
-      guild_id,
-      trigger,
-      keyword_filter,
-      regex_patterns,
-      allow_list,
-      mention_total_limit,
-      ...rest
-    }) => {
-      const actions = [];
-      if (rest.block_message) actions.push({ type: import_discord7.AutoModerationActionType.BlockMessage });
-      if (rest.alert_channel_id) {
-        actions.push({ type: import_discord7.AutoModerationActionType.SendAlertMessage, metadata: { channel: rest.alert_channel_id } });
-      }
-      if (rest.timeout_seconds) {
-        actions.push({ type: import_discord7.AutoModerationActionType.Timeout, metadata: { durationSeconds: rest.timeout_seconds } });
-      }
-      if (actions.length === 0) throw new ToolError("The rule needs at least one action.");
-      const rule = await resolve.guild(guild_id).autoModerationRules.create({
-        name: rest.name,
-        eventType: import_discord7.AutoModerationRuleEventType.MessageSend,
-        triggerType: TRIGGERS[trigger],
-        triggerMetadata: {
-          keywordFilter: keyword_filter,
-          regexPatterns: regex_patterns,
-          allowList: allow_list,
-          mentionTotalLimit: mention_total_limit
-        },
-        actions,
-        enabled: rest.enabled,
-        exemptRoles: rest.exempt_role_ids,
-        exemptChannels: rest.exempt_channel_ids,
-        reason: rest.reason
-      });
-      return serializeRule(rule);
+
+// src/tools/automod/create-automod-rule.ts
+var createAutomodRuleTool = ({ resolve }) => defineTool({
+  name: "create_automod_rule",
+  title: "Create AutoMod rule",
+  description: "Create an AutoMod rule that blocks messages (and optionally alerts a channel or times the author out). Triggers: 'keyword' (keyword_filter and/or regex_patterns), 'spam' (suspected spam), 'mention_spam' (mention_total_limit).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(1).max(100),
+    trigger: external_exports.enum(["keyword", "spam", "mention_spam"]),
+    keyword_filter: external_exports.array(external_exports.string().max(60)).max(1e3).optional().describe("Supports * wildcards."),
+    regex_patterns: external_exports.array(external_exports.string().max(260)).max(10).optional(),
+    allow_list: external_exports.array(external_exports.string().max(60)).max(100).optional(),
+    mention_total_limit: external_exports.number().int().min(1).max(50).optional(),
+    block_message: external_exports.boolean().default(true),
+    alert_channel_id: snowflake.optional().describe("Send an alert to this channel when the rule triggers."),
+    timeout_seconds: external_exports.number().int().min(1).max(2419200).optional(),
+    exempt_role_ids: external_exports.array(snowflake).max(20).optional(),
+    exempt_channel_ids: external_exports.array(snowflake).max(50).optional(),
+    enabled: external_exports.boolean().default(true),
+    reason: reasonField
+  },
+  handler: async ({
+    guild_id,
+    trigger,
+    keyword_filter,
+    regex_patterns,
+    allow_list,
+    mention_total_limit,
+    ...rest
+  }) => {
+    const actions = [];
+    if (rest.block_message) actions.push({ type: import_discord36.AutoModerationActionType.BlockMessage });
+    if (rest.alert_channel_id) {
+      actions.push({ type: import_discord36.AutoModerationActionType.SendAlertMessage, metadata: { channel: rest.alert_channel_id } });
     }
-  }),
-  defineTool({
-    name: "edit_automod_rule",
-    title: "Edit AutoMod rule",
-    description: "Rename, enable/disable or change the keywords of an AutoMod rule.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      rule_id: snowflake,
-      name: external_exports.string().min(1).max(100).optional(),
-      enabled: external_exports.boolean().optional(),
-      keyword_filter: external_exports.array(external_exports.string().max(60)).max(1e3).optional(),
-      regex_patterns: external_exports.array(external_exports.string().max(260)).max(10).optional(),
-      allow_list: external_exports.array(external_exports.string().max(60)).max(100).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, rule_id, name, enabled, keyword_filter, regex_patterns, allow_list, reason }) => {
-      const hasMetadata = keyword_filter || regex_patterns || allow_list;
-      const rule = await resolve.guild(guild_id).autoModerationRules.edit(rule_id, {
-        name,
-        enabled,
-        triggerMetadata: hasMetadata ? { keywordFilter: keyword_filter, regexPatterns: regex_patterns, allowList: allow_list } : void 0,
-        reason
-      });
-      return serializeRule(rule);
+    if (rest.timeout_seconds) {
+      actions.push({ type: import_discord36.AutoModerationActionType.Timeout, metadata: { durationSeconds: rest.timeout_seconds } });
     }
-  }),
-  defineTool({
-    name: "delete_automod_rule",
-    title: "Delete AutoMod rule",
-    description: "Permanently delete an AutoMod rule.",
-    access: "destructive",
-    input: { guild_id: guildIdField, rule_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, rule_id, reason }) => {
-      await resolve.guild(guild_id).autoModerationRules.delete(rule_id, reason);
-      return `Deleted AutoMod rule ${rule_id}.`;
-    }
-  })
+    if (actions.length === 0) throw new ToolError("The rule needs at least one action.");
+    const rule = await resolve.guild(guild_id).autoModerationRules.create({
+      name: rest.name,
+      eventType: import_discord36.AutoModerationRuleEventType.MessageSend,
+      triggerType: TRIGGERS[trigger],
+      triggerMetadata: {
+        keywordFilter: keyword_filter,
+        regexPatterns: regex_patterns,
+        allowList: allow_list,
+        mentionTotalLimit: mention_total_limit
+      },
+      actions,
+      enabled: rest.enabled,
+      exemptRoles: rest.exempt_role_ids,
+      exemptChannels: rest.exempt_channel_ids,
+      reason: rest.reason
+    });
+    return serializeRule(rule);
+  }
+});
+
+// src/tools/automod/delete-automod-rule.ts
+var deleteAutomodRuleTool = ({ resolve }) => defineTool({
+  name: "delete_automod_rule",
+  title: "Delete AutoMod rule",
+  description: "Permanently delete an AutoMod rule.",
+  access: "destructive",
+  input: { guild_id: guildIdField, rule_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, rule_id, reason }) => {
+    await resolve.guild(guild_id).autoModerationRules.delete(rule_id, reason);
+    return `Deleted AutoMod rule ${rule_id}.`;
+  }
+});
+
+// src/tools/automod/edit-automod-rule.ts
+var editAutomodRuleTool = ({ resolve }) => defineTool({
+  name: "edit_automod_rule",
+  title: "Edit AutoMod rule",
+  description: "Rename, enable/disable or change the keywords of an AutoMod rule.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    rule_id: snowflake,
+    name: external_exports.string().min(1).max(100).optional(),
+    enabled: external_exports.boolean().optional(),
+    keyword_filter: external_exports.array(external_exports.string().max(60)).max(1e3).optional(),
+    regex_patterns: external_exports.array(external_exports.string().max(260)).max(10).optional(),
+    allow_list: external_exports.array(external_exports.string().max(60)).max(100).optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, rule_id, name, enabled, keyword_filter, regex_patterns, allow_list, reason }) => {
+    const hasMetadata = keyword_filter || regex_patterns || allow_list;
+    const rule = await resolve.guild(guild_id).autoModerationRules.edit(rule_id, {
+      name,
+      enabled,
+      triggerMetadata: hasMetadata ? { keywordFilter: keyword_filter, regexPatterns: regex_patterns, allowList: allow_list } : void 0,
+      reason
+    });
+    return serializeRule(rule);
+  }
+});
+
+// src/tools/automod/list-automod-rules.ts
+var listAutomodRulesTool = ({ resolve }) => defineTool({
+  name: "list_automod_rules",
+  title: "List AutoMod rules",
+  description: "List the AutoMod rules of a guild.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => (await resolve.guild(guild_id).autoModerationRules.fetch()).map(serializeRule)
+});
+
+// src/tools/automod/index.ts
+var autoModTools = (context) => [
+  listAutomodRulesTool(context),
+  createAutomodRuleTool(context),
+  editAutomodRuleTool(context),
+  deleteAutomodRuleTool(context)
 ];
 
-// src/tools/channels.ts
-var import_discord9 = __toESM(require_src(), 1);
+// src/tools/builder/create-emojis-bulk.ts
+var createEmojisBulkTool = ({ resolve }) => defineTool({
+  name: "create_emojis_bulk",
+  title: "Create several emojis from image URLs",
+  description: "Upload many custom emojis in one call from any public image URLs (PNG, JPG, GIF; Discord limits each file to 256 KB, and the server has an emoji slot limit). Each entry is independent: the reply lists which were created, skipped (name already exists) or failed and why, so you can retry only the failed ones.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    emojis: external_exports.array(
+      external_exports.object({
+        name: external_exports.string().min(2).max(32).regex(/^\w+$/, "letters, digits and underscores only"),
+        image_url: external_exports.url(),
+        role_ids: external_exports.array(snowflake).optional().describe("Restrict usage to these roles.")
+      })
+    ).min(1).max(50),
+    skip_existing: external_exports.boolean().default(true).describe("Skip names that already exist instead of creating duplicates."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, emojis, skip_existing, reason }) => {
+    const guild = resolve.guild(guild_id);
+    const results = [];
+    for (const entry of emojis) {
+      if (skip_existing && guild.emojis.cache.some((emoji3) => emoji3.name === entry.name)) {
+        results.push({ name: entry.name, status: "skipped", detail: "an emoji with this name already exists" });
+        continue;
+      }
+      try {
+        const emoji3 = await guild.emojis.create({
+          attachment: await urlToDataUri(entry.image_url),
+          name: entry.name,
+          roles: entry.role_ids,
+          reason
+        });
+        results.push({ name: entry.name, status: "created", id: emoji3.id, usage: emoji3.toString() });
+      } catch (error62) {
+        results.push({
+          name: entry.name,
+          status: "failed",
+          detail: error62 instanceof Error ? error62.message : String(error62)
+        });
+      }
+    }
+    const count = (status) => results.filter((result) => result.status === status).length;
+    return { created: count("created"), skipped: count("skipped"), failed: count("failed"), results };
+  }
+});
+
+// src/tools/builder/create-scheduled-events-bulk.ts
+var import_discord39 = __toESM(require_src(), 1);
 
 // src/serializers.ts
-var import_discord8 = __toESM(require_src(), 1);
+var import_discord37 = __toESM(require_src(), 1);
 function serializeGuild(guild) {
   return {
     id: guild.id,
@@ -114988,7 +115324,7 @@ function serializeChannel(channel) {
   return {
     id: channel.id,
     name: channel.name,
-    type: import_discord8.ChannelType[channel.type],
+    type: import_discord37.ChannelType[channel.type],
     parent_id: channel.parentId,
     position: "position" in channel ? channel.position : null,
     topic: "topic" in channel ? channel.topic : null,
@@ -115006,6 +115342,9 @@ function serializeMember(member) {
     joined_at: member.joinedAt?.toISOString() ?? null,
     timed_out_until: member.communicationDisabledUntil?.toISOString() ?? null
   };
+}
+function serializeRoleBrief(role) {
+  return { id: role.id, name: role.name, color: role.hexColor, position: role.position };
 }
 function serializeRole(role) {
   return {
@@ -115028,6 +115367,8 @@ function serializeMessage2(message) {
       username: message.author.username,
       bot: message.author.bot
     },
+    type: import_discord37.MessageType[message.type],
+    system: message.system,
     content: message.content,
     created_at: message.createdAt.toISOString(),
     edited_at: message.editedAt?.toISOString() ?? null,
@@ -115065,325 +115406,1594 @@ function serializeBan(ban) {
     reason: ban.reason
   };
 }
+function serializeEvent(event) {
+  return {
+    id: event.id,
+    name: event.name,
+    description: event.description,
+    status: import_discord37.GuildScheduledEventStatus[event.status],
+    entity_type: import_discord37.GuildScheduledEventEntityType[event.entityType],
+    channel_id: event.channelId,
+    location: event.entityMetadata?.location ?? null,
+    starts_at: event.scheduledStartAt?.toISOString() ?? null,
+    ends_at: event.scheduledEndAt?.toISOString() ?? null,
+    interested_users: event.userCount,
+    url: event.url
+  };
+}
 
-// src/tools/channels.ts
-var CHANNEL_KINDS = {
-  text: import_discord9.ChannelType.GuildText,
-  voice: import_discord9.ChannelType.GuildVoice,
-  category: import_discord9.ChannelType.GuildCategory,
-  announcement: import_discord9.ChannelType.GuildAnnouncement,
-  forum: import_discord9.ChannelType.GuildForum,
-  stage: import_discord9.ChannelType.GuildStageVoice
+// src/tools/builder/shared.ts
+var import_discord38 = __toESM(require_src(), 1);
+var isoDate = external_exports.iso.datetime({ offset: true }).describe("ISO 8601 date-time, e.g. 2026-12-31T20:00:00Z.");
+var ENTITY_TYPES = {
+  voice: import_discord38.GuildScheduledEventEntityType.Voice,
+  stage: import_discord38.GuildScheduledEventEntityType.StageInstance,
+  external: import_discord38.GuildScheduledEventEntityType.External
 };
-var channelKind = external_exports.enum(
-  Object.keys(CHANNEL_KINDS)
-);
+var VERIFICATION_ORDER = [
+  import_discord38.GuildVerificationLevel.None,
+  import_discord38.GuildVerificationLevel.Low,
+  import_discord38.GuildVerificationLevel.Medium,
+  import_discord38.GuildVerificationLevel.High,
+  import_discord38.GuildVerificationLevel.VeryHigh
+];
+var POWERFUL_PERMISSIONS = [
+  "Administrator",
+  "ManageGuild",
+  "ManageRoles",
+  "ManageChannels",
+  "ManageWebhooks",
+  "BanMembers",
+  "KickMembers",
+  "ManageMessages",
+  "MentionEveryone",
+  "ModerateMembers"
+];
+function isMutableFeature(feature) {
+  return ["COMMUNITY", "DISCOVERABLE", "INVITES_DISABLED", "RAID_ALERTS_DISABLED"].includes(feature);
+}
+
+// src/tools/builder/create-scheduled-events-bulk.ts
+var createScheduledEventsBulkTool = ({ resolve }) => defineTool({
+  name: "create_scheduled_events_bulk",
+  title: "Create several scheduled events",
+  description: "Create many scheduled events in one call, each optionally repeated (repeat_every_days + repeat_times) for a recurring schedule. Everything is validated first; if a creation fails the events created so far are deleted. Voice and stage events need a channel (id or name); external events need location and ends_at.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    events: external_exports.array(
+      external_exports.object({
+        name: external_exports.string().min(1).max(100),
+        entity_type: external_exports.enum(["voice", "stage", "external"]),
+        starts_at: isoDate,
+        ends_at: isoDate.optional(),
+        channel: channelRef.optional(),
+        location: external_exports.string().max(100).optional(),
+        description: external_exports.string().max(1e3).optional(),
+        image_url: external_exports.url().optional(),
+        repeat_every_days: external_exports.number().int().min(1).max(365).optional(),
+        repeat_times: external_exports.number().int().min(2).max(52).optional().describe("Total number of occurrences, including the first.")
+      })
+    ).min(1).max(50),
+    dry_run: external_exports.boolean().default(false),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, events, dry_run, reason }) => {
+    const guild = resolve.guild(guild_id);
+    const planned = [];
+    for (const event of events) {
+      if (event.entity_type === "external" && (!event.location || !event.ends_at)) {
+        throw new ToolError(
+          `Event "${event.name}": external events require location and ends_at. Nothing was created.`
+        );
+      }
+      if (event.entity_type !== "external" && !event.channel) {
+        throw new ToolError(
+          `Event "${event.name}": ${event.entity_type} events require a channel. Nothing was created.`
+        );
+      }
+      if (Boolean(event.repeat_every_days) !== Boolean(event.repeat_times)) {
+        throw new ToolError(`Event "${event.name}": repeat_every_days and repeat_times go together.`);
+      }
+      const channelId = event.channel ? (await resolve.channel(event.channel, guild.id)).id : void 0;
+      const step = (event.repeat_every_days ?? 0) * 24 * 3600 * 1e3;
+      for (let index = 0; index < (event.repeat_times ?? 1); index++) {
+        const shift = (date5) => new Date(new Date(date5).getTime() + index * step).toISOString();
+        planned.push({
+          ...event,
+          channelId,
+          starts_at: shift(event.starts_at),
+          ends_at: event.ends_at ? shift(event.ends_at) : void 0
+        });
+      }
+    }
+    if (planned.length > 100)
+      throw new ToolError(`That expands to ${planned.length} events (maximum 100). Nothing was created.`);
+    if (dry_run)
+      return { dry_run: true, would_create: planned.map((e) => ({ name: e.name, starts_at: e.starts_at })) };
+    const created = [];
+    try {
+      for (const event of planned) {
+        created.push(
+          await guild.scheduledEvents.create({
+            name: event.name,
+            scheduledStartTime: event.starts_at,
+            scheduledEndTime: event.ends_at,
+            privacyLevel: import_discord39.GuildScheduledEventPrivacyLevel.GuildOnly,
+            entityType: ENTITY_TYPES[event.entity_type],
+            channel: event.channelId,
+            entityMetadata: event.location ? { location: event.location } : void 0,
+            description: event.description,
+            image: event.image_url,
+            reason
+          })
+        );
+      }
+    } catch (error62) {
+      let removed = 0;
+      for (const event of created)
+        removed += await guild.scheduledEvents.delete(event.id).then(
+          () => 1,
+          () => 0
+        );
+      const message = error62 instanceof Error ? error62.message : String(error62);
+      throw new ToolError(
+        `Creation failed: ${message}. Removed ${removed} of ${created.length} events created before the failure.`
+      );
+    }
+    return created.map(serializeEvent);
+  }
+});
+
+// src/tools/guilds/has-community.ts
+var import_discord40 = __toESM(require_src(), 1);
+function hasCommunity(guild) {
+  return guild.features.includes(import_discord40.GuildFeature.Community);
+}
+
+// src/tools/builder/community.ts
+var import_discord41 = __toESM(require_src(), 1);
+async function resolveTextChannels(resolve, guild, rulesRef, updatesRef) {
+  const rules = rulesRef ? await resolve.channel(rulesRef, guild.id) : void 0;
+  const updates = updatesRef ? await resolve.channel(updatesRef, guild.id) : void 0;
+  for (const channel of [rules, updates]) {
+    if (channel && channel.type !== import_discord41.ChannelType.GuildText) {
+      throw new ToolError(
+        `#${channel.name} is not a text channel. Community needs text channels for rules and updates.`
+      );
+    }
+  }
+  return { rules, updates };
+}
+function describePlan(guild, channels, options) {
+  const describe3 = (existing, create) => existing ? `existing #${existing.name}` : options.create_missing_channels ? create : "MISSING";
+  return {
+    rules_channel: describe3(channels.rules, `create #${options.rules_channel_name}`),
+    updates_channel: describe3(channels.updates, `create private #${options.updates_channel_name}`),
+    verification_level: import_discord41.GuildVerificationLevel[minimumVerification(guild)],
+    explicit_content_filter: "AllMembers"
+  };
+}
+function minimumVerification(guild) {
+  return VERIFICATION_ORDER.indexOf(guild.verificationLevel) >= 1 ? guild.verificationLevel : import_discord41.GuildVerificationLevel.Low;
+}
+async function enableCommunity(client, guild, channels, plan, options) {
+  if (!channels.rules && !options.create_missing_channels) {
+    throw new ToolError("No rules channel given and create_missing_channels is false.");
+  }
+  if (!channels.updates && !options.create_missing_channels) {
+    throw new ToolError("No updates channel given and create_missing_channels is false.");
+  }
+  const created = [];
+  try {
+    const rules = channels.rules ?? await createRulesChannel(guild, options);
+    if (!channels.rules) created.push(rules.id);
+    const updates = channels.updates ?? await createUpdatesChannel(guild, options);
+    if (!channels.updates) created.push(updates.id);
+    await client.rest.patch(import_discord41.Routes.guild(guild.id), {
+      body: {
+        features: [.../* @__PURE__ */ new Set([...guild.features.filter(isMutableFeature), import_discord41.GuildFeature.Community])],
+        rules_channel_id: rules.id,
+        public_updates_channel_id: updates.id,
+        verification_level: minimumVerification(guild),
+        explicit_content_filter: import_discord41.GuildExplicitContentFilter.AllMembers,
+        default_message_notifications: guild.defaultMessageNotifications ?? import_discord41.GuildDefaultMessageNotifications.OnlyMentions
+      },
+      reason: options.reason
+    });
+    return { enabled: true, applied: plan, rules_channel_id: rules.id, updates_channel_id: updates.id };
+  } catch (error62) {
+    let removed = 0;
+    for (const id of created) {
+      removed += await guild.channels.delete(id, options.reason).then(
+        () => 1,
+        () => 0
+      );
+    }
+    const message = error62 instanceof Error ? error62.message : String(error62);
+    throw new ToolError(
+      `Community mode was NOT enabled: ${message}. Removed ${removed} of ${created.length} channels created for it.`
+    );
+  }
+}
+function createRulesChannel(guild, options) {
+  return guild.channels.create({
+    name: options.rules_channel_name,
+    type: import_discord41.ChannelType.GuildText,
+    permissionOverwrites: [{ id: guild.id, deny: [import_discord41.PermissionFlagsBits.SendMessages] }],
+    reason: options.reason
+  });
+}
+function createUpdatesChannel(guild, options) {
+  const me = guild.members.me;
+  return guild.channels.create({
+    name: options.updates_channel_name,
+    type: import_discord41.ChannelType.GuildText,
+    permissionOverwrites: [
+      { id: guild.id, deny: [import_discord41.PermissionFlagsBits.ViewChannel] },
+      ...me ? [{ id: me.id, allow: [import_discord41.PermissionFlagsBits.ViewChannel, import_discord41.PermissionFlagsBits.SendMessages] }] : []
+    ],
+    reason: options.reason
+  });
+}
+
+// src/tools/builder/enable-community-mode.ts
+var enableCommunityModeTool = ({ client, resolve }) => defineTool({
+  name: "enable_community_mode",
+  title: "Enable community mode",
+  description: "Turn on the Community feature, which unlocks announcement channels, forums, stages, onboarding and the welcome screen. Discord requires a rules channel, a moderator updates channel, a verification level of at least low and the explicit content filter on all members. Pass existing channels (id or name), or let the tool create missing ones. With dry_run it only reports what is missing and what it would change.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    rules_channel: channelRef.optional().describe("Existing text channel used for the rules."),
+    updates_channel: channelRef.optional().describe("Existing text channel for Discord's community updates."),
+    create_missing_channels: external_exports.boolean().default(true).describe("Create the rules and updates channels if not given."),
+    rules_channel_name: external_exports.string().min(1).max(100).default("rules"),
+    updates_channel_name: external_exports.string().min(1).max(100).default("moderator-only"),
+    dry_run: external_exports.boolean().default(false),
+    reason: reasonField
+  },
+  handler: async (args) => {
+    const guild = resolve.guild(args.guild_id);
+    if (hasCommunity(guild)) return { already_enabled: true, features: guild.features };
+    const { rules, updates } = await resolveTextChannels(resolve, guild, args.rules_channel, args.updates_channel);
+    const plan = describePlan(guild, { rules, updates }, args);
+    if (args.dry_run) return { dry_run: true, would_apply: plan };
+    return enableCommunity(client, guild, { rules, updates }, plan, args);
+  }
+});
+
+// src/tools/builder/export-layout.ts
+var import_discord43 = __toESM(require_src(), 1);
+
+// src/tools/channels/channel-kinds.ts
+var import_discord42 = __toESM(require_src(), 1);
+var CHANNEL_KINDS = {
+  text: import_discord42.ChannelType.GuildText,
+  voice: import_discord42.ChannelType.GuildVoice,
+  category: import_discord42.ChannelType.GuildCategory,
+  announcement: import_discord42.ChannelType.GuildAnnouncement,
+  forum: import_discord42.ChannelType.GuildForum,
+  stage: import_discord42.ChannelType.GuildStageVoice
+};
+var channelKind = external_exports.enum(Object.keys(CHANNEL_KINDS));
+var COMMUNITY_ONLY_KINDS = {
+  announcement: "text",
+  forum: "text",
+  stage: "voice"
+};
+
+// src/tools/builder/export-layout.ts
+function exportLayout(guild) {
+  const roleName = (id) => id === guild.id ? "@everyone" : guild.roles.cache.get(id)?.name ?? null;
+  const kindOf = (type) => Object.entries(CHANNEL_KINDS).find(([, value]) => value === type)?.[0];
+  const channels = [...guild.channels.cache.values()].filter((channel) => !channel.isThread());
+  const toSpec = (channel) => {
+    const kind = kindOf(channel.type);
+    if (!kind || kind === "category") return void 0;
+    const overwrites = "permissionOverwrites" in channel ? channel.permissionOverwrites.cache.filter((overwrite) => overwrite.type === 0 && roleName(overwrite.id) !== null).map((overwrite) => ({
+      role: roleName(overwrite.id),
+      allow: overwrite.allow.toArray(),
+      deny: overwrite.deny.toArray()
+    })) : [];
+    return {
+      name: channel.name,
+      kind,
+      topic: "topic" in channel && channel.topic ? channel.topic : void 0,
+      nsfw: "nsfw" in channel && channel.nsfw ? true : void 0,
+      slowmode_seconds: "rateLimitPerUser" in channel && channel.rateLimitPerUser ? channel.rateLimitPerUser : void 0,
+      bitrate: kind === "voice" && "bitrate" in channel ? channel.bitrate : void 0,
+      user_limit: "userLimit" in channel && channel.userLimit ? channel.userLimit : void 0,
+      permissions: overwrites.length > 0 ? overwrites : void 0,
+      forum: kind === "forum" && "availableTags" in channel ? {
+        tags: channel.availableTags.map((tag) => ({
+          name: tag.name,
+          moderated: tag.moderated || void 0,
+          emoji: tag.emoji?.name ?? void 0
+        }))
+      } : void 0
+    };
+  };
+  const sortByPosition = (a, b) => a.rawPosition - b.rawPosition;
+  const specs = (list) => list.sort(sortByPosition).map(toSpec).filter((spec) => spec !== void 0);
+  const loose = specs(channels.filter((channel) => channel.type !== import_discord43.ChannelType.GuildCategory && !channel.parentId));
+  const categories = channels.filter((channel) => channel.type === import_discord43.ChannelType.GuildCategory).sort(sortByPosition).map((category) => ({
+    name: category.name,
+    permissions: [...category.permissionOverwrites.cache.values()].filter((overwrite) => overwrite.type === 0 && roleName(overwrite.id) !== null).map((overwrite) => ({
+      role: roleName(overwrite.id),
+      allow: overwrite.allow.toArray(),
+      deny: overwrite.deny.toArray()
+    })),
+    channels: specs(channels.filter((channel) => channel.parentId === category.id))
+  }));
+  const roles = [...guild.roles.cache.values()].filter((role) => role.id !== guild.id && !role.managed).sort((a, b) => b.position - a.position).map((role) => ({
+    name: role.name,
+    color: role.color ? role.hexColor : void 0,
+    hoist: role.hoist || void 0,
+    mentionable: role.mentionable || void 0,
+    permissions: role.permissions.toArray()
+  }));
+  return {
+    exported_from: guild.name,
+    layout: { roles, categories: [...loose.length > 0 ? [{ channels: loose }] : [], ...categories] }
+  };
+}
+
+// src/tools/builder/export-server.ts
+var exportServerTool = ({ resolve }) => defineTool({
+  name: "export_server",
+  title: "Export server layout",
+  description: "Export the roles, categories, channels (with topics, limits, forum settings) and permission overwrites of a guild as a layout object that import_server can recreate in the same or another guild. Roles in permission overwrites are referenced by name. Members, messages and settings are not exported.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => exportLayout(resolve.guild(guild_id))
+});
+
+// src/tools/builder/get-server-health.ts
+var import_discord44 = __toESM(require_src(), 1);
+var getServerHealthTool = ({ resolve }) => defineTool({
+  name: "get_server_health",
+  title: "Get server review facts",
+  description: "Collect facts that are tedious to gather with several calls, without judging them: who holds powerful permissions (and @everyone), roles above the bot, roles with no members, channels without a topic, empty categories, incomplete forums, verification and filter levels, community status and AutoMod rule count. You decide what matters.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => {
+    const guild = resolve.guild(guild_id);
+    const me = guild.members.me;
+    const botTop = me?.roles.highest.position ?? 0;
+    const roles = [...guild.roles.cache.values()].filter((role) => role.id !== guild.id);
+    let memberSource = "gateway cache";
+    try {
+      if (guild.memberCount <= 1e4) {
+        await guild.members.fetch();
+        memberSource = "fetched";
+      }
+    } catch {
+      memberSource = "gateway cache (members could not be fetched)";
+    }
+    const powerful = (permissions) => POWERFUL_PERMISSIONS.filter((name) => permissions.has(name));
+    const channels = [...guild.channels.cache.values()].filter((channel) => !channel.isThread());
+    const automod = await guild.autoModerationRules.fetch().then(
+      (rules) => rules.size,
+      () => null
+    );
+    return {
+      settings: {
+        verification_level: import_discord44.GuildVerificationLevel[guild.verificationLevel],
+        explicit_content_filter: import_discord44.GuildExplicitContentFilter[guild.explicitContentFilter],
+        mfa_level: guild.mfaLevel,
+        community: hasCommunity(guild),
+        rules_channel_id: guild.rulesChannelId,
+        automod_rule_count: automod
+      },
+      everyone_powerful_permissions: powerful(guild.roles.everyone.permissions),
+      roles_with_powerful_permissions: roles.filter((role) => !role.managed).map((role) => ({
+        id: role.id,
+        name: role.name,
+        members: role.members.size,
+        permissions: powerful(role.permissions)
+      })).filter((role) => role.permissions.length > 0),
+      roles_at_or_above_bot: roles.filter((role) => !role.managed && role.position >= botTop).map((role) => ({ id: role.id, name: role.name })),
+      roles_without_members: roles.filter((role) => !role.managed && role.members.size === 0).map((role) => ({ id: role.id, name: role.name })),
+      member_data: memberSource,
+      channels_without_topic: channels.filter(
+        (channel) => [import_discord44.ChannelType.GuildText, import_discord44.ChannelType.GuildAnnouncement, import_discord44.ChannelType.GuildForum].includes(channel.type)
+      ).filter((channel) => !("topic" in channel && channel.topic)).map((channel) => ({ id: channel.id, name: channel.name })),
+      empty_categories: channels.filter(
+        (channel) => channel.type === import_discord44.ChannelType.GuildCategory && !channels.some((other) => other.parentId === channel.id)
+      ).map((channel) => ({ id: channel.id, name: channel.name })),
+      forums: channels.filter((channel) => channel.type === import_discord44.ChannelType.GuildForum).map((channel) => ({
+        id: channel.id,
+        name: channel.name,
+        has_guidelines: Boolean("topic" in channel && channel.topic),
+        tag_count: "availableTags" in channel ? channel.availableTags.length : 0,
+        has_default_reaction: "defaultReactionEmoji" in channel && channel.defaultReactionEmoji !== null
+      })),
+      note: "Channels the bot cannot view are not listed (Discord hides them from bots without View Channel)."
+    };
+  }
+});
+
+// src/tools/builder/layout/create.ts
+var import_discord46 = __toESM(require_src(), 1);
+
+// src/tools/channels/forum.ts
+var import_discord45 = __toESM(require_src(), 1);
+
+// src/tools/emojis/resolve-emoji.ts
+var CUSTOM_EMOJI = /^<?a?:?(\w{2,32}):(\d{17,20})>?$/;
+function resolveEmoji(guild, value) {
+  const trimmed = value.trim();
+  const custom2 = CUSTOM_EMOJI.exec(trimmed);
+  if (custom2) return { emoji_id: custom2[2], emoji_name: custom2[1], emoji_animated: trimmed.startsWith("<a:") };
+  if (/^\d{17,20}$/.test(trimmed)) {
+    const known = guild.emojis.cache.get(trimmed);
+    return { emoji_id: trimmed, emoji_name: known?.name ?? void 0, emoji_animated: known?.animated ?? void 0 };
+  }
+  const named = guild.emojis.cache.find((emoji3) => emoji3.name === trimmed);
+  if (named)
+    return { emoji_id: named.id, emoji_name: named.name ?? void 0, emoji_animated: named.animated ?? false };
+  return { emoji_name: trimmed };
+}
+
+// src/tools/channels/forum.ts
+var forumSettings = external_exports.object({
+  guidelines: external_exports.string().max(4096).optional().describe("Post guidelines shown at the top of the forum (stored as the channel topic, up to 4096 characters)."),
+  tags: external_exports.array(
+    external_exports.object({
+      name: external_exports.string().min(1).max(20),
+      emoji: external_exports.string().optional().describe("Unicode emoji, custom emoji id, or name of a custom emoji."),
+      moderated: external_exports.boolean().optional().describe("Only moderators can apply this tag.")
+    })
+  ).max(20).optional(),
+  require_tag: external_exports.boolean().optional().describe("Posts must have at least one tag."),
+  default_reaction: external_exports.string().optional().describe("Emoji members use to react to posts (unicode, custom emoji id, or name of a custom emoji)."),
+  sort_order: external_exports.enum(["latest_activity", "creation_date"]).optional(),
+  layout: external_exports.enum(["list", "gallery"]).optional(),
+  post_slowmode_seconds: external_exports.number().int().min(0).max(21600).optional().describe("Slowmode copied to each new post."),
+  first_post: external_exports.object({
+    title: external_exports.string().min(1).max(100),
+    content: external_exports.string().min(1).max(2e3),
+    tag_names: external_exports.array(external_exports.string()).max(5).optional().describe("Names of tags (defined in tags) to apply.")
+  }).optional().describe("Start the conversation with a first post.")
+});
+function forumChecklist(guild, channel) {
+  const everyone = channel.permissionsFor(guild.roles.everyone);
+  const items = [
+    [
+      "recommended permissions (@everyone can view and post)",
+      Boolean(everyone?.has(import_discord45.PermissionFlagsBits.ViewChannel) && everyone.has(import_discord45.PermissionFlagsBits.SendMessages))
+    ],
+    ["post guidelines", Boolean(channel.topic)],
+    ["tags", channel.availableTags.length > 0],
+    ["default reaction", channel.defaultReactionEmoji !== null],
+    ["first post", channel.threads.cache.size > 0]
+  ];
+  return {
+    done: items.filter(([, ok]) => ok).map(([name]) => name),
+    missing: items.filter(([, ok]) => !ok).map(([name]) => name)
+  };
+}
+async function applyForumSettings(guild, channel, settings, reason) {
+  const emojiFor = (value) => {
+    const { emoji_id, emoji_name } = resolveEmoji(guild, value);
+    return emoji_id ? { id: emoji_id, name: null } : { id: null, name: emoji_name ?? null };
+  };
+  const flags = settings.require_tag === void 0 ? void 0 : toggleFlag(channel, settings.require_tag);
+  const edits = {
+    topic: settings.guidelines,
+    availableTags: settings.tags?.map((tag) => ({
+      name: tag.name,
+      moderated: tag.moderated ?? false,
+      emoji: tag.emoji ? emojiFor(tag.emoji) : null
+    })),
+    defaultReactionEmoji: settings.default_reaction ? emojiFor(settings.default_reaction) : void 0,
+    defaultSortOrder: settings.sort_order === void 0 ? void 0 : settings.sort_order === "latest_activity" ? import_discord45.SortOrderType.LatestActivity : import_discord45.SortOrderType.CreationDate,
+    defaultForumLayout: settings.layout === void 0 ? void 0 : settings.layout === "list" ? import_discord45.ForumLayoutType.ListView : import_discord45.ForumLayoutType.GalleryView,
+    defaultThreadRateLimitPerUser: settings.post_slowmode_seconds,
+    flags,
+    reason
+  };
+  const hasEdits = Object.values(edits).some((value) => value !== void 0 && value !== reason);
+  const edited = hasEdits ? await channel.edit(edits) : channel;
+  if (settings.first_post) {
+    const wanted = settings.first_post.tag_names ?? [];
+    const appliedTags = wanted.map((name) => {
+      const tag = edited.availableTags.find((candidate) => candidate.name.toLowerCase() === name.toLowerCase());
+      if (!tag) throw new ToolError(`first_post uses the tag "${name}", which is not defined in tags.`);
+      return tag.id;
+    });
+    await edited.threads.create({
+      name: settings.first_post.title,
+      message: { content: settings.first_post.content },
+      appliedTags,
+      reason
+    });
+  }
+  return forumChecklist(guild, edited);
+}
+function toggleFlag(channel, requireTag) {
+  const current = channel.flags.bitfield;
+  return requireTag ? current | import_discord45.ChannelFlags.RequireTag : current & ~import_discord45.ChannelFlags.RequireTag;
+}
+
+// src/tools/roles/arrange-roles-below.ts
+async function arrangeRolesBelow(guild, roleIds, belowPosition) {
+  const top = belowPosition - 1;
+  if (top < roleIds.length) {
+    throw new ToolError(
+      `Not enough room below position ${belowPosition} for ${roleIds.length} roles. Move the bot's role higher.`
+    );
+  }
+  await guild.roles.setPositions(roleIds.map((role, index) => ({ role, position: top - index })));
+}
+
+// src/tools/builder/layout/create.ts
+async function createRoles(guild, specs, existing, created, reason) {
+  const roleIds = new Map(existing);
+  roleIds.set("@everyone", guild.id);
+  for (const spec of specs) {
+    const role = await guild.roles.create({
+      name: spec.name,
+      colors: spec.color === void 0 ? void 0 : { primaryColor: parseHexColor(spec.color) },
+      hoist: spec.hoist,
+      mentionable: spec.mentionable,
+      permissions: spec.permissions,
+      reason
+    });
+    created.roles.push(role.id);
+    roleIds.set(spec.name.toLowerCase(), role.id);
+  }
+  const botTop = guild.members.me?.roles.highest.position;
+  if (created.roles.length > 0 && botTop) await arrangeRolesBelow(guild, created.roles, botTop);
+  return roleIds;
+}
+async function createChannels(guild, categories, roleIds, created, reason) {
+  const overwrites = (specs) => (specs ?? []).map((spec) => ({
+    id: roleIds.get(spec.role.toLowerCase()) ?? guild.id,
+    allow: new import_discord46.PermissionsBitField(spec.allow ?? []),
+    deny: new import_discord46.PermissionsBitField(spec.deny ?? [])
+  }));
+  for (const category of categories) {
+    let parent;
+    if (category.name) {
+      parent = await guild.channels.create({
+        name: category.name,
+        type: import_discord46.ChannelType.GuildCategory,
+        permissionOverwrites: overwrites(category.permissions),
+        reason
+      });
+      created.channels.push(parent.id);
+    }
+    for (const spec of category.channels) {
+      const channel = await guild.channels.create({
+        name: spec.name,
+        type: CHANNEL_KINDS[spec.kind],
+        topic: spec.topic,
+        nsfw: spec.nsfw,
+        rateLimitPerUser: spec.slowmode_seconds,
+        bitrate: spec.bitrate,
+        userLimit: spec.user_limit,
+        parent: parent?.id,
+        permissionOverwrites: overwrites(spec.permissions),
+        reason
+      });
+      created.channels.push(channel.id);
+      if (channel.type === import_discord46.ChannelType.GuildForum) {
+        await applyForumSettings(guild, channel, spec.forum ?? {}, reason);
+      }
+    }
+  }
+}
+
+// src/tools/builder/layout/plan.ts
+function planLayout(guild, layout, options) {
+  const downgraded = [];
+  const categories = downgradeKinds(guild, layout.categories, options, downgraded);
+  const existingRoles = new Map(guild.roles.cache.map((role) => [role.name.toLowerCase(), role.id]));
+  const wanted = layout.roles ?? [];
+  const newRoles = wanted.filter((role) => !existingRoles.has(role.name.toLowerCase()));
+  const reusedRoles = wanted.filter((role) => existingRoles.has(role.name.toLowerCase())).map((role) => role.name);
+  assertOverwriteRolesExist(
+    categories,
+    /* @__PURE__ */ new Set([...existingRoles.keys(), ...newRoles.map((r) => r.name.toLowerCase())])
+  );
+  return { categories, newRoles, reusedRoles, existingRoles, downgraded };
+}
+function downgradeKinds(guild, categories, options, downgraded) {
+  const community = hasCommunity(guild);
+  return categories.map((category) => ({
+    ...category,
+    channels: category.channels.map((channel) => {
+      const fallback = COMMUNITY_ONLY_KINDS[channel.kind];
+      if (!fallback || community) return channel;
+      if (!options.downgradeKinds) {
+        throw new ToolError(
+          `Channel "${channel.name}" is a ${channel.kind} channel, which needs the Community feature. Nothing was created. Enable community mode, or allow downgrading these channels.`
+        );
+      }
+      downgraded.push(`${channel.name}: ${channel.kind} -> ${fallback}`);
+      return { ...channel, kind: fallback };
+    })
+  }));
+}
+function assertOverwriteRolesExist(categories, knownRoles) {
+  const known = /* @__PURE__ */ new Set([...knownRoles, "@everyone"]);
+  for (const specs of categories.flatMap((c) => [c.permissions, ...c.channels.map((ch) => ch.permissions)])) {
+    for (const overwrite of specs ?? []) {
+      if (!known.has(overwrite.role.toLowerCase())) {
+        throw new ToolError(
+          `A permission overwrite names the role "${overwrite.role}", which does not exist and is not in the layout.`
+        );
+      }
+    }
+  }
+}
+
+// src/tools/builder/layout/rollback.ts
+async function rollBack(guild, created, error62, reason) {
+  const message = error62 instanceof Error ? error62.message : String(error62);
+  const succeeded = () => 1;
+  const failed = () => 0;
+  let removed = 0;
+  for (const id of [...created.channels].reverse())
+    removed += await guild.channels.delete(id, reason).then(succeeded, failed);
+  for (const id of [...created.roles].reverse())
+    removed += await guild.roles.delete(id, reason).then(succeeded, failed);
+  throw new ToolError(
+    `Creation failed: ${message}. Rolled back ${removed} of ${created.channels.length + created.roles.length} created items.`
+  );
+}
+
+// src/tools/builder/layout/apply.ts
+async function applyLayout(guild, layout, options) {
+  const plan = planLayout(guild, layout, options);
+  const summary = {
+    dry_run: options.dryRun,
+    roles_to_create: plan.newRoles.map((role) => role.name),
+    roles_reused: plan.reusedRoles,
+    categories: plan.categories.filter((category) => category.name).length,
+    channels: plan.categories.reduce((sum, category) => sum + category.channels.length, 0),
+    downgraded: plan.downgraded
+  };
+  if (options.dryRun) return summary;
+  const created = { roles: [], channels: [] };
+  try {
+    const roleIds = await createRoles(guild, plan.newRoles, plan.existingRoles, created, options.reason);
+    await createChannels(guild, plan.categories, roleIds, created, options.reason);
+  } catch (error62) {
+    if (!options.rollback) {
+      const message = error62 instanceof Error ? error62.message : String(error62);
+      throw new ToolError(`Creation failed midway: ${message}. Nothing was rolled back.`);
+    }
+    return rollBack(guild, created, error62, options.reason);
+  }
+  return summary;
+}
+
+// src/tools/builder/layout/schema.ts
+var overwriteSpec = external_exports.object({
+  role: external_exports.string().describe('Role name or "@everyone".'),
+  allow: external_exports.array(permissionName).optional(),
+  deny: external_exports.array(permissionName).optional()
+});
+var channelSpec = external_exports.object({
+  name: external_exports.string().min(1).max(100),
+  kind: channelKind.default("text"),
+  topic: external_exports.string().max(1024).optional(),
+  nsfw: external_exports.boolean().optional(),
+  slowmode_seconds: external_exports.number().int().min(0).max(21600).optional(),
+  bitrate: external_exports.number().int().min(8e3).optional(),
+  user_limit: external_exports.number().int().min(0).max(99).optional(),
+  permissions: external_exports.array(overwriteSpec).optional(),
+  forum: forumSettings.optional()
+});
+var categorySpec = external_exports.object({
+  name: external_exports.string().min(1).max(100).optional().describe("Category name; leave out for channels without a category."),
+  permissions: external_exports.array(overwriteSpec).optional(),
+  channels: external_exports.array(channelSpec).max(50)
+});
+var roleSpec = external_exports.object({
+  name: external_exports.string().min(1).max(100),
+  color: hexColor.optional(),
+  hoist: external_exports.boolean().optional(),
+  mentionable: external_exports.boolean().optional(),
+  permissions: external_exports.array(permissionName).optional()
+});
+var layoutSchema = external_exports.object({
+  roles: external_exports.array(roleSpec).max(250).optional(),
+  categories: external_exports.array(categorySpec).max(50)
+});
+
+// src/tools/builder/import-server.ts
+var importServerTool = ({ resolve }) => defineTool({
+  name: "import_server",
+  title: "Import server layout",
+  description: "Create the roles, categories and channels of a layout (as produced by export_server, or written by you): { roles?: [{name, color?, hoist?, mentionable?, permissions?}], categories: [{name?, permissions?, channels: [{name, kind, topic?, nsfw?, slowmode_seconds?, bitrate?, user_limit?, permissions?: [{role, allow?, deny?}], forum?}]}] }. Everything is validated first; if a step fails the items created so far are deleted again. Roles that already exist by name are reused. Community-only channel kinds fail unless downgrade_unavailable_kinds is true. Use dry_run to see the plan.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    layout: freeObject.describe("The layout object described above."),
+    dry_run: external_exports.boolean().default(false),
+    downgrade_unavailable_kinds: external_exports.boolean().default(false).describe("Replace announcement/forum by text and stage by voice when the guild lacks Community."),
+    rollback: external_exports.boolean().default(true),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, layout, dry_run, downgrade_unavailable_kinds, rollback, reason }) => {
+    const parsed = layoutSchema.safeParse(layout);
+    if (!parsed.success) {
+      const problems = parsed.error.issues.map((issue2) => `${issue2.path.join(".")}: ${issue2.message}`).join("; ");
+      throw new ToolError(`The layout is not valid: ${problems}. Nothing was created.`);
+    }
+    return applyLayout(resolve.guild(guild_id), parsed.data, {
+      dryRun: dry_run,
+      downgradeKinds: downgrade_unavailable_kinds,
+      rollback,
+      reason
+    });
+  }
+});
+
+// src/tools/builder/set-server-guide.ts
+var import_discord48 = __toESM(require_src(), 1);
+
+// src/tools/platform/onboarding.ts
+var import_discord47 = __toESM(require_src(), 1);
+var onboardingOption = external_exports.object({
+  title: external_exports.string().min(1).max(50),
+  description: external_exports.string().max(100).optional(),
+  channel_ids: external_exports.array(snowflake).max(25).optional().describe("Channels members who pick this option can see."),
+  role_ids: external_exports.array(snowflake).max(25).optional().describe("Roles given to members who pick this option."),
+  emoji: external_exports.string().optional().describe("Unicode emoji, custom emoji id, or the name of a custom emoji of the server.")
+});
+var onboardingPrompt = external_exports.object({
+  id: snowflake.optional().describe("Existing prompt id to keep; leave out for a new prompt (an id is generated)."),
+  title: external_exports.string().min(1).max(100),
+  type: external_exports.enum(["multiple_choice", "dropdown"]).default("multiple_choice"),
+  single_select: external_exports.boolean().default(false),
+  required: external_exports.boolean().default(false),
+  in_onboarding: external_exports.boolean().default(true).describe("Show during onboarding (otherwise only in Channels & Roles)."),
+  options: external_exports.array(onboardingOption).min(1).max(50)
+});
+function buildOnboardingPrompts(guild, prompts) {
+  return prompts.map((prompt) => ({
+    id: prompt.id ?? import_discord47.SnowflakeUtil.generate().toString(),
+    title: prompt.title,
+    type: prompt.type === "multiple_choice" ? 0 : 1,
+    single_select: prompt.single_select,
+    required: prompt.required,
+    in_onboarding: prompt.in_onboarding,
+    options: prompt.options.map((option) => ({
+      id: import_discord47.SnowflakeUtil.generate().toString(),
+      title: option.title,
+      description: option.description ?? null,
+      channel_ids: option.channel_ids ?? [],
+      role_ids: option.role_ids ?? [],
+      ...option.emoji ? resolveEmoji(guild, option.emoji) : {}
+    }))
+  }));
+}
+
+// src/tools/builder/set-server-guide.ts
+var setServerGuideTool = ({ client, resolve }) => defineTool({
+  name: "set_server_guide",
+  title: "Set welcome screen and onboarding",
+  description: "Configure the welcome screen and the onboarding in one call (both need the Community feature). Onboarding prompt and option ids are generated for you, and emojis can be given as unicode, a custom emoji id, or the name of a custom emoji. Channels can be given by id or name. Leave a part out to keep it unchanged.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    welcome_screen: external_exports.object({
+      enabled: external_exports.boolean().optional(),
+      description: external_exports.string().max(140).optional(),
+      channels: external_exports.array(
+        external_exports.object({ channel: channelRef, description: external_exports.string().min(1).max(50), emoji: external_exports.string().optional() })
+      ).max(5).optional()
+    }).optional(),
+    onboarding: external_exports.object({
+      enabled: external_exports.boolean().optional(),
+      mode: external_exports.union([external_exports.literal(0), external_exports.literal(1)]).optional().describe("0 = default, 1 = advanced."),
+      default_channels: external_exports.array(channelRef).optional(),
+      prompts: external_exports.array(onboardingPrompt).max(15).optional()
+    }).optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, welcome_screen, onboarding, reason }) => {
+    const guild = resolve.guild(guild_id);
+    if (!hasCommunity(guild)) {
+      throw new ToolError(
+        "The welcome screen and onboarding need the Community feature. Use enable_community_mode first. Nothing was changed."
+      );
+    }
+    const result = {};
+    if (welcome_screen) {
+      const channels = welcome_screen.channels ? await Promise.all(
+        welcome_screen.channels.map(async (entry) => {
+          const channel = await resolve.channel(entry.channel, guild.id);
+          const emoji3 = entry.emoji ? resolveEmoji(guild, entry.emoji) : {};
+          return {
+            channel_id: channel.id,
+            description: entry.description,
+            emoji_id: emoji3.emoji_id ?? null,
+            emoji_name: emoji3.emoji_name ?? null
+          };
+        })
+      ) : void 0;
+      result.welcome_screen = await client.rest.patch(import_discord48.Routes.guildWelcomeScreen(guild.id), {
+        body: {
+          enabled: welcome_screen.enabled,
+          description: welcome_screen.description,
+          welcome_channels: channels
+        },
+        reason
+      });
+    }
+    if (onboarding) {
+      const defaults = onboarding.default_channels ? await Promise.all(onboarding.default_channels.map(async (ref) => (await resolve.channel(ref, guild.id)).id)) : void 0;
+      result.onboarding = await client.rest.put(import_discord48.Routes.guildOnboarding(guild.id), {
+        body: {
+          enabled: onboarding.enabled,
+          mode: onboarding.mode,
+          default_channel_ids: defaults,
+          prompts: onboarding.prompts ? buildOnboardingPrompts(guild, onboarding.prompts) : void 0
+        },
+        reason
+      });
+    }
+    return result;
+  }
+});
+
+// src/tools/builder/index.ts
+var builderTools = (context) => [
+  enableCommunityModeTool(context),
+  setServerGuideTool(context),
+  exportServerTool(context),
+  importServerTool(context),
+  createScheduledEventsBulkTool(context),
+  createEmojisBulkTool(context),
+  getServerHealthTool(context)
+];
+
+// src/tools/channels/clone-channel.ts
+var cloneChannelTool = ({ resolve }) => defineTool({
+  name: "clone_channel",
+  title: "Clone channel",
+  description: "Duplicate a channel with its settings and permission overwrites.",
+  access: "write",
+  input: { channel_id: channelRef, name: external_exports.string().min(1).max(100).optional(), reason: reasonField },
+  handler: async ({ channel_id, name, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    if (channel.isThread()) throw new ToolError("Threads cannot be cloned.");
+    return serializeChannel(await channel.clone({ name, reason }));
+  }
+});
+
+// src/tools/channels/create-channel.ts
+var import_discord50 = __toESM(require_src(), 1);
+
+// src/tools/channels/shared.ts
+var import_discord49 = __toESM(require_src(), 1);
+var overwriteInput = external_exports.object({
+  role: external_exports.string().optional().describe('Role id, role name or "@everyone".'),
+  member_id: snowflake.optional().describe("Member id (use instead of role)."),
+  allow: external_exports.array(permissionName).optional(),
+  deny: external_exports.array(permissionName).optional()
+});
+function resolveOverwrites(guild, inputs) {
+  return (inputs ?? []).map((input2) => {
+    let id;
+    if (input2.member_id) {
+      id = input2.member_id;
+    } else if (input2.role) {
+      const wanted = input2.role.toLowerCase();
+      const role = input2.role === "@everyone" || input2.role === guild.id ? guild.roles.everyone : guild.roles.cache.get(input2.role) ?? guild.roles.cache.find((candidate) => candidate.name.toLowerCase() === wanted);
+      if (!role) throw new ToolError(`Role "${input2.role}" not found. Create it first or use list_roles.`);
+      id = role.id;
+    } else {
+      throw new ToolError("Each permission overwrite needs a role or a member_id.");
+    }
+    return { id, allow: input2.allow ?? [], deny: input2.deny ?? [] };
+  });
+}
+function assertCommunityIfNeeded(guild, kinds) {
+  const needed = [...new Set(kinds)].filter((kind) => kind in COMMUNITY_ONLY_KINDS);
+  if (needed.length > 0 && !guild.features.includes(import_discord49.GuildFeature.Community)) {
+    throw new ToolError(
+      `Channel kinds ${needed.join(", ")} require the Community feature, which this guild does not have. Enable community mode first (enable_community_mode), or use text and voice channels. Nothing was created.`
+    );
+  }
+}
+function describeSetup(setup) {
+  return setup.missing.length === 0 ? { complete: true, done: setup.done } : {
+    complete: false,
+    done: setup.done,
+    missing: setup.missing,
+    next: "Finish the missing items with edit_channel (forum)."
+  };
+}
+var channelDetails = {
+  topic: external_exports.string().max(1024).optional(),
+  nsfw: external_exports.boolean().optional(),
+  slowmode_seconds: external_exports.number().int().min(0).max(21600).optional(),
+  bitrate: external_exports.number().int().min(8e3).optional().describe("Voice channels only, in bits per second."),
+  user_limit: external_exports.number().int().min(0).max(99).optional().describe("Voice channels only (0 = unlimited)."),
+  permissions: external_exports.array(overwriteInput).max(100).optional().describe("Permission overwrites applied at creation."),
+  forum: forumSettings.optional().describe("Forum channels only: guidelines, tags, default reaction, layout, first post.")
+};
 function assertPermissionOverwritable(channel) {
   if (!("permissionOverwrites" in channel)) {
     throw new ToolError(`Channel ${channel.id} does not support permission overwrites.`);
   }
 }
-var channelTools = ({ resolve }) => [
-  defineTool({
-    name: "list_channels",
-    title: "List channels",
-    description: "List all channels of a guild (categories, text, voice, forums...), ordered by position.",
-    access: "read",
-    untrusted: true,
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => {
-      return [...resolve.guild(guild_id).channels.cache.values()].filter((channel) => !channel.isThread()).sort((a, b) => a.rawPosition - b.rawPosition).map(serializeChannel);
-    }
-  }),
-  defineTool({
-    name: "get_channel",
-    title: "Get channel",
-    description: "Get details about a single channel.",
-    access: "read",
-    untrusted: true,
-    input: { channel_id: snowflake },
-    handler: async ({ channel_id }) => serializeChannel(await resolve.channel(channel_id))
-  }),
-  defineTool({
-    name: "create_channel",
-    title: "Create channel",
-    description: "Create a channel. Use kind 'category' to create a category, then pass its id as parent_id to place channels in it.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(1).max(100),
-      kind: channelKind.default("text"),
-      parent_id: snowflake.optional().describe("Category to create the channel in."),
-      topic: external_exports.string().max(1024).optional().describe("Topic (text, announcement and forum channels)."),
-      nsfw: external_exports.boolean().optional(),
-      slowmode_seconds: external_exports.number().int().min(0).max(21600).optional(),
-      bitrate: external_exports.number().int().min(8e3).optional().describe("Voice channels only, in bits per second."),
-      user_limit: external_exports.number().int().min(0).max(99).optional().describe("Voice channels only."),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, kind, slowmode_seconds, user_limit, parent_id, ...rest }) => {
-      const channel = await resolve.guild(guild_id).channels.create({
-        ...rest,
-        type: CHANNEL_KINDS[kind],
-        parent: parent_id,
-        rateLimitPerUser: slowmode_seconds,
-        userLimit: user_limit
-      });
-      return serializeChannel(channel);
-    }
-  }),
-  defineTool({
-    name: "edit_channel",
-    title: "Edit channel",
-    description: "Edit a channel: rename it, change its topic, move it to another category (parent_id, null to remove), reorder it, set slowmode.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      name: external_exports.string().min(1).max(100).optional(),
-      topic: external_exports.string().max(1024).nullable().optional(),
-      nsfw: external_exports.boolean().optional(),
-      parent_id: snowflake.nullable().optional(),
-      position: external_exports.number().int().min(0).optional(),
-      slowmode_seconds: external_exports.number().int().min(0).max(21600).optional(),
-      reason: reasonField
-    },
-    handler: async ({ channel_id, slowmode_seconds, parent_id, ...rest }) => {
-      const channel = await resolve.channel(channel_id);
-      const edited = await channel.edit({ ...rest, parent: parent_id, rateLimitPerUser: slowmode_seconds });
-      return serializeChannel(edited);
-    }
-  }),
-  defineTool({
-    name: "delete_channel",
-    title: "Delete channel",
-    description: "Permanently delete a channel (or category). This cannot be undone.",
-    access: "destructive",
-    input: { channel_id: snowflake, reason: reasonField },
-    handler: async ({ channel_id, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      await channel.delete(reason);
-      return `Deleted channel ${channel.name} (${channel.id}).`;
-    }
-  }),
-  defineTool({
-    name: "set_channel_permissions",
-    title: "Set channel permissions",
-    description: "Create or update a permission overwrite for a role or member on a channel. Listed permissions are explicitly allowed or denied; others are left unchanged. To target @everyone, use the guild id as the role id.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      target_type: external_exports.enum(["role", "member"]),
-      target_id: snowflake,
-      allow: external_exports.array(permissionName).optional(),
-      deny: external_exports.array(permissionName).optional(),
-      reason: reasonField
-    },
-    handler: async ({ channel_id, target_type, target_id, allow = [], deny = [], reason }) => {
-      const channel = await resolve.channel(channel_id);
-      assertPermissionOverwritable(channel);
-      const target = target_type === "role" ? await resolve.role(target_id, channel.guild.id) : await resolve.member(target_id, channel.guild.id);
-      const overwrite = {};
-      for (const name of allow) overwrite[name] = true;
-      for (const name of deny) overwrite[name] = false;
-      await channel.permissionOverwrites.edit(target, overwrite, { reason });
-      return `Updated ${target_type} ${target_id} permissions on ${channel.name}.`;
-    }
-  }),
-  defineTool({
-    name: "remove_channel_permissions",
-    title: "Remove channel permission overwrite",
-    description: "Delete the permission overwrite of a role or member on a channel, restoring inherited permissions.",
-    access: "write",
-    input: { channel_id: snowflake, target_id: snowflake, reason: reasonField },
-    handler: async ({ channel_id, target_id, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      assertPermissionOverwritable(channel);
-      await channel.permissionOverwrites.delete(target_id, reason);
-      return `Removed overwrite ${target_id} from ${channel.name}.`;
-    }
-  }),
-  defineTool({
-    name: "list_channel_permissions",
-    title: "List channel permission overwrites",
-    description: "List the permission overwrites configured on a channel.",
-    access: "read",
-    input: { channel_id: snowflake },
-    handler: async ({ channel_id }) => {
-      const channel = await resolve.channel(channel_id);
-      assertPermissionOverwritable(channel);
-      return channel.permissionOverwrites.cache.map((overwrite) => ({
-        target_id: overwrite.id,
-        target_type: overwrite.type === 0 ? "role" : "member",
-        allow: new import_discord9.PermissionsBitField(overwrite.allow).toArray(),
-        deny: new import_discord9.PermissionsBitField(overwrite.deny).toArray()
-      }));
-    }
-  }),
-  defineTool({
-    name: "create_channel_structure",
-    title: "Create categories with channels",
-    description: "Scaffold several categories and their channels in one call (e.g. to set up a whole server layout). Channels are created in order.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      categories: external_exports.array(
-        external_exports.object({
-          name: external_exports.string().min(1).max(100),
-          channels: external_exports.array(
-            external_exports.object({
-              name: external_exports.string().min(1).max(100),
-              kind: channelKind.default("text"),
-              topic: external_exports.string().max(1024).optional(),
-              nsfw: external_exports.boolean().optional()
-            })
-          ).max(50)
-        })
-      ).min(1).max(20),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, categories, reason }) => {
-      const guild = resolve.guild(guild_id);
-      const created = [];
-      for (const category of categories) {
-        const parent = await guild.channels.create({ name: category.name, type: import_discord9.ChannelType.GuildCategory, reason });
-        const children = [];
-        for (const { kind, ...channel } of category.channels) {
-          children.push(
-            serializeChannel(
-              await guild.channels.create({ ...channel, type: CHANNEL_KINDS[kind], parent: parent.id, reason })
-            )
-          );
-        }
-        created.push({ category: serializeChannel(parent), channels: children });
+
+// src/tools/channels/create-channel.ts
+var createChannelTool = ({ resolve }) => defineTool({
+  name: "create_channel",
+  title: "Create channel",
+  description: "Create a channel. Use kind 'category' to create a category, then pass its id as parent_id to place channels in it. A forum is only useful when complete: pass forum with guidelines, tags, a default reaction and a first post (the reply lists anything still missing, and you should finish those items).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(1).max(100),
+    kind: channelKind.default("text"),
+    parent_id: snowflake.optional().describe("Category to create the channel in."),
+    topic: external_exports.string().max(1024).optional().describe("Topic (text, announcement and forum channels)."),
+    nsfw: external_exports.boolean().optional(),
+    slowmode_seconds: external_exports.number().int().min(0).max(21600).optional(),
+    bitrate: external_exports.number().int().min(8e3).optional().describe("Voice channels only, in bits per second."),
+    user_limit: external_exports.number().int().min(0).max(99).optional().describe("Voice channels only."),
+    permissions: channelDetails.permissions,
+    forum: channelDetails.forum,
+    reason: reasonField
+  },
+  handler: async ({ guild_id, kind, slowmode_seconds, user_limit, parent_id, permissions, forum, ...rest }) => {
+    if (forum && kind !== "forum") throw new ToolError("The forum settings only apply to kind forum.");
+    const guild = resolve.guild(guild_id);
+    assertCommunityIfNeeded(guild, [kind]);
+    const channel = await guild.channels.create({
+      ...rest,
+      type: CHANNEL_KINDS[kind],
+      parent: parent_id,
+      rateLimitPerUser: slowmode_seconds,
+      userLimit: user_limit,
+      permissionOverwrites: resolveOverwrites(guild, permissions)
+    });
+    if (channel.type !== import_discord50.ChannelType.GuildForum) return serializeChannel(channel);
+    const setup = await applyForumSettings(guild, channel, forum ?? {}, rest.reason);
+    return { ...serializeChannel(channel), forum_setup: describeSetup(setup) };
+  }
+});
+
+// src/tools/channels/structure.ts
+var import_discord51 = __toESM(require_src(), 1);
+function planStructure(guild, categories) {
+  assertCommunityIfNeeded(
+    guild,
+    categories.flatMap((category) => category.channels.map((channel) => channel.kind))
+  );
+  return {
+    categories: categories.map((category) => {
+      if (!category.name && !category.category_id) {
+        throw new ToolError("Each category needs a name (new) or a category_id (existing).");
       }
-      return created;
-    }
-  }),
-  defineTool({
-    name: "clone_channel",
-    title: "Clone channel",
-    description: "Duplicate a channel with its settings and permission overwrites.",
-    access: "write",
-    input: { channel_id: snowflake, name: external_exports.string().min(1).max(100).optional(), reason: reasonField },
-    handler: async ({ channel_id, name, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      if (channel.isThread()) throw new ToolError("Threads cannot be cloned.");
-      return serializeChannel(await channel.clone({ name, reason }));
-    }
-  }),
-  defineTool({
-    name: "reorder_channels",
-    title: "Reorder channels",
-    description: "Set the position (and optionally the category) of several channels at once.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      positions: external_exports.array(
-        external_exports.object({
-          channel_id: snowflake,
-          position: external_exports.number().int().min(0),
-          parent_id: snowflake.nullable().optional().describe("Move to this category, null for none.")
-        })
-      ).min(1).max(200)
-    },
-    handler: async ({ guild_id, positions }) => {
-      await resolve.guild(guild_id).channels.setPositions(
-        positions.map((entry) => ({
-          channel: entry.channel_id,
-          position: entry.position,
-          parent: entry.parent_id
+      if (category.category_id && guild.channels.cache.get(category.category_id)?.type !== import_discord51.ChannelType.GuildCategory) {
+        throw new ToolError(`category_id ${category.category_id} is not a category of this guild.`);
+      }
+      return {
+        ...category,
+        overwrites: resolveOverwrites(guild, category.permissions),
+        channels: category.channels.map((channel) => ({
+          ...channel,
+          overwrites: resolveOverwrites(guild, channel.permissions)
         }))
-      );
-      return `Reordered ${positions.length} channels.`;
+      };
+    })
+  };
+}
+async function buildStructure(guild, plan, created, reason) {
+  const result = [];
+  for (const category of plan.categories) {
+    let parent = category.category_id ? guild.channels.cache.get(category.category_id) : void 0;
+    if (!parent) {
+      parent = await guild.channels.create({
+        name: category.name ?? "",
+        type: import_discord51.ChannelType.GuildCategory,
+        permissionOverwrites: category.overwrites,
+        reason
+      });
+      created.push(parent.id);
     }
-  }),
-  defineTool({
-    name: "lock_channel",
-    title: "Lock channel",
-    description: "Prevent @everyone from sending messages, adding reactions or writing in threads in a channel.",
-    access: "write",
-    input: { channel_id: snowflake, reason: reasonField },
-    handler: async ({ channel_id, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      assertPermissionOverwritable(channel);
-      await channel.permissionOverwrites.edit(
-        channel.guild.roles.everyone,
-        { SendMessages: false, AddReactions: false, SendMessagesInThreads: false },
-        { reason }
-      );
-      return `Locked ${channel.name}.`;
+    const channels = [];
+    for (const spec of category.channels) channels.push(await buildChannel(guild, parent.id, spec, created, reason));
+    result.push({ category: serializeChannel(parent), channels });
+  }
+  return result;
+}
+async function buildChannel(guild, parentId, spec, created, reason) {
+  const channel = await guild.channels.create({
+    name: spec.name,
+    type: CHANNEL_KINDS[spec.kind],
+    topic: spec.topic,
+    nsfw: spec.nsfw,
+    bitrate: spec.bitrate,
+    parent: parentId,
+    rateLimitPerUser: spec.slowmode_seconds,
+    userLimit: spec.user_limit,
+    permissionOverwrites: spec.overwrites,
+    reason
+  });
+  created.push(channel.id);
+  if (channel.type !== import_discord51.ChannelType.GuildForum) return serializeChannel(channel);
+  const setup = await applyForumSettings(guild, channel, spec.forum ?? {}, reason);
+  return { ...serializeChannel(channel), forum_setup: describeSetup(setup) };
+}
+async function rollBackStructure(guild, created, error62, reason) {
+  let removed = 0;
+  for (const id of [...created].reverse()) {
+    removed += await guild.channels.delete(id, reason).then(
+      () => 1,
+      () => 0
+    );
+  }
+  const message = error62 instanceof Error ? error62.message : String(error62);
+  throw new ToolError(`Creation failed: ${message}. Rolled back ${removed} of ${created.length} created channels.`);
+}
+
+// src/tools/channels/create-channel-structure.ts
+var createChannelStructureTool = ({ resolve }) => defineTool({
+  name: "create_channel_structure",
+  title: "Create categories with channels",
+  description: "Scaffold categories and channels in one call, with per-channel user limits and permission overwrites. A category can be new (name) or existing (category_id). Everything is validated before anything is created (roles named in permissions, Community-only channel kinds); if a creation still fails midway, the channels created so far are deleted again (rollback), unless rollback is false.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    categories: external_exports.array(
+      external_exports.object({
+        name: external_exports.string().min(1).max(100).optional().describe("Name of a new category."),
+        category_id: snowflake.optional().describe("Put the channels in this existing category instead."),
+        permissions: external_exports.array(overwriteInput).max(100).optional().describe("Overwrites of a new category."),
+        channels: external_exports.array(
+          external_exports.object({ name: external_exports.string().min(1).max(100), kind: channelKind.default("text"), ...channelDetails })
+        ).max(50)
+      })
+    ).min(1).max(20),
+    dry_run: external_exports.boolean().default(false).describe("Validate and report what would be created, creating nothing."),
+    rollback: external_exports.boolean().default(true).describe("Delete what was created if a later step fails."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, categories, dry_run, rollback, reason }) => {
+    const guild = resolve.guild(guild_id);
+    const plan = planStructure(guild, categories);
+    if (dry_run) {
+      return {
+        dry_run: true,
+        valid: true,
+        new_categories: plan.categories.filter((category) => !category.category_id).map((category) => category.name),
+        channels: plan.categories.reduce((sum, category) => sum + category.channels.length, 0)
+      };
     }
-  }),
-  defineTool({
-    name: "unlock_channel",
-    title: "Unlock channel",
-    description: "Undo lock_channel: @everyone goes back to the inherited permissions for messages and reactions.",
-    access: "write",
-    input: { channel_id: snowflake, reason: reasonField },
-    handler: async ({ channel_id, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      assertPermissionOverwritable(channel);
-      await channel.permissionOverwrites.edit(
-        channel.guild.roles.everyone,
-        { SendMessages: null, AddReactions: null, SendMessagesInThreads: null },
-        { reason }
-      );
-      return `Unlocked ${channel.name}.`;
+    const created = [];
+    try {
+      return await buildStructure(guild, plan, created, reason);
+    } catch (error62) {
+      if (!rollback) throw error62;
+      return rollBackStructure(guild, created, error62, reason);
     }
-  }),
-  defineTool({
-    name: "list_forum_tags",
-    title: "List forum tags",
-    description: "List the tags that can be applied to posts of a forum channel.",
-    access: "read",
-    input: { channel_id: snowflake },
-    handler: async ({ channel_id }) => {
-      const channel = await resolve.channel(channel_id);
-      if (channel.type !== import_discord9.ChannelType.GuildForum) throw new ToolError(`${channel.name} is not a forum channel.`);
-      return channel.availableTags.map((tag) => ({
+  }
+});
+
+// src/tools/channels/references.ts
+var import_discord52 = __toESM(require_src(), 1);
+async function findReferences(channel) {
+  const guild = channel.guild;
+  const settings = {
+    rules_channel: guild.rulesChannelId,
+    community_updates_channel: guild.publicUpdatesChannelId,
+    system_messages_channel: guild.systemChannelId,
+    afk_channel: guild.afkChannelId,
+    safety_alerts_channel: guild.safetyAlertsChannelId,
+    widget_channel: guild.widgetChannelId
+  };
+  const webhooks = "fetchWebhooks" in channel ? await channel.fetchWebhooks().then(
+    (found) => found.size,
+    () => null
+  ) : 0;
+  return {
+    type: import_discord52.ChannelType[channel.type],
+    child_channels: channel.type === import_discord52.ChannelType.GuildCategory ? guild.channels.cache.filter((other) => other.parentId === channel.id).map((other) => other.name) : [],
+    webhooks,
+    used_by_server_settings: Object.entries(settings).filter(([, id]) => id === channel.id).map(([name]) => name)
+  };
+}
+
+// src/tools/channels/delete-channel.ts
+var deleteChannelTool = ({ resolve }) => defineTool({
+  name: "delete_channel",
+  title: "Delete channel",
+  description: "Permanently delete a channel (or category). This cannot be undone. The reply lists what the deletion affects: channels inside a category (they stay, without a category), and the server settings that pointed to it (rules, updates, system, AFK, safety alerts channels), which Discord clears. With dry_run it only reports this.",
+  access: "destructive",
+  input: {
+    channel_id: channelRef,
+    dry_run: external_exports.boolean().default(false).describe("Only report what would be affected."),
+    reason: reasonField
+  },
+  handler: async ({ channel_id, dry_run, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    const affected = await findReferences(channel);
+    if (dry_run) return { dry_run: true, channel: channel.name, ...affected };
+    await channel.delete(reason);
+    return { deleted: channel.name, id: channel.id, ...affected };
+  }
+});
+
+// src/tools/channels/edit-channel.ts
+var import_discord53 = __toESM(require_src(), 1);
+var editChannelTool = ({ resolve }) => defineTool({
+  name: "edit_channel",
+  title: "Edit channel",
+  description: "Edit a channel: rename it, change its topic, move it to another category (parent_id, null to remove), reorder it, set slowmode. Text and announcement channels can be converted into each other with type. Voice channels accept user_limit, bitrate, rtc_region and video_quality.",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    name: external_exports.string().min(1).max(100).optional(),
+    type: external_exports.enum(["text", "announcement"]).optional().describe("Convert between text and announcement (announcement needs the Community feature)."),
+    topic: external_exports.string().max(1024).nullable().optional(),
+    nsfw: external_exports.boolean().optional(),
+    parent_id: snowflake.nullable().optional(),
+    position: external_exports.number().int().min(0).optional().describe("Position among the channels of its category (0 = first)."),
+    slowmode_seconds: external_exports.number().int().min(0).max(21600).optional(),
+    user_limit: external_exports.number().int().min(0).max(99).optional().describe("Voice and stage channels (0 = unlimited)."),
+    bitrate: external_exports.number().int().min(8e3).optional().describe("Voice channels, in bits per second."),
+    rtc_region: external_exports.string().nullable().optional().describe("Voice region id, null for automatic."),
+    video_quality: external_exports.enum(["auto", "full"]).optional().describe("Voice channels."),
+    forum: forumSettings.optional().describe("Forum channels: change guidelines, tags, reaction, layout, or add a first post."),
+    reason: reasonField
+  },
+  handler: async ({
+    channel_id,
+    position,
+    slowmode_seconds,
+    parent_id,
+    type,
+    user_limit,
+    rtc_region,
+    video_quality,
+    forum,
+    ...rest
+  }) => {
+    const channel = await resolve.channel(channel_id);
+    if (forum && channel.type !== import_discord53.ChannelType.GuildForum)
+      throw new ToolError("The forum settings only apply to forum channels.");
+    if (type) assertCommunityIfNeeded(channel.guild, [type]);
+    const edited = await channel.edit({
+      ...rest,
+      parent: parent_id,
+      rateLimitPerUser: slowmode_seconds,
+      type: type === void 0 ? void 0 : CHANNEL_KINDS[type],
+      userLimit: user_limit,
+      rtcRegion: rtc_region,
+      videoQualityMode: video_quality === void 0 ? void 0 : import_discord53.VideoQualityMode[video_quality === "auto" ? "Auto" : "Full"]
+    });
+    if (position !== void 0) {
+      if (!("setPosition" in edited)) throw new ToolError("Threads have no position.");
+      await edited.setPosition(position, { reason: rest.reason });
+      const actual = edited.guild.channels.cache.get(edited.id)?.position;
+      if (actual !== position) {
+        throw new ToolError(
+          `The other changes were applied, but the channel is at position ${actual ?? "unknown"}, not ${position}. Position counts among the channels of the same category; use reorder_channels to set the whole order.`
+        );
+      }
+    }
+    if (forum && edited.type === import_discord53.ChannelType.GuildForum) {
+      const setup = await applyForumSettings(edited.guild, edited, forum, rest.reason);
+      return { ...serializeChannel(edited), forum_setup: describeSetup(setup) };
+    }
+    return serializeChannel(edited);
+  }
+});
+
+// src/tools/channels/get-channel.ts
+var import_discord54 = __toESM(require_src(), 1);
+var getChannelTool = ({ resolve }) => defineTool({
+  name: "get_channel",
+  title: "Get channel",
+  description: "Get details about a single channel. For forums it also reports the setup checklist (permissions, guidelines, tags, default reaction, first post) and what is still missing.",
+  access: "read",
+  untrusted: true,
+  input: { channel_id: channelRef },
+  handler: async ({ channel_id }) => {
+    const channel = await resolve.channel(channel_id);
+    if (channel.type !== import_discord54.ChannelType.GuildForum) return serializeChannel(channel);
+    const forum = channel;
+    return {
+      ...serializeChannel(forum),
+      tags: forum.availableTags.map((tag) => ({ id: tag.id, name: tag.name, moderated: tag.moderated })),
+      default_reaction: forum.defaultReactionEmoji,
+      forum_setup: describeSetup(forumChecklist(forum.guild, forum))
+    };
+  }
+});
+
+// src/tools/channels/list-channel-permissions.ts
+var import_discord56 = __toESM(require_src(), 1);
+
+// src/tools/channels/sync.ts
+var import_discord55 = __toESM(require_src(), 1);
+function signature(channel) {
+  return channel.permissionOverwrites.cache.map((overwrite) => `${overwrite.id}:${overwrite.type}:${overwrite.allow.bitfield}:${overwrite.deny.bitfield}`).sort();
+}
+function isSyncedWith(category, channel) {
+  const wanted = signature(category);
+  const actual = signature(channel);
+  return wanted.length === actual.length && wanted.every((entry, index) => entry === actual[index]);
+}
+function childrenOf(category) {
+  const result = { synced: [], custom: [] };
+  if (category.type !== import_discord55.ChannelType.GuildCategory) return result;
+  assertPermissionOverwritable(category);
+  for (const child of category.guild.channels.cache.values()) {
+    if (child.parentId !== category.id || child.isThread()) continue;
+    assertPermissionOverwritable(child);
+    (isSyncedWith(category, child) ? result.synced : result.custom).push(child);
+  }
+  return result;
+}
+
+// src/tools/channels/list-channel-permissions.ts
+var listChannelPermissionsTool = ({ resolve }) => defineTool({
+  name: "list_channel_permissions",
+  title: "List channel permission overwrites",
+  description: "List the permission overwrites of a channel or category, with role names. For a channel it says whether it is synced with its category; for a category it lists which of its channels are synced (they follow the category) and which have their own overwrites.",
+  access: "read",
+  input: { channel_id: channelRef },
+  handler: async ({ channel_id }) => {
+    const channel = await resolve.channel(channel_id);
+    assertPermissionOverwritable(channel);
+    const overwrites = channel.permissionOverwrites.cache.map((overwrite) => ({
+      target_id: overwrite.id,
+      target_type: overwrite.type === 0 ? "role" : "member",
+      target_name: overwrite.type === 0 ? overwrite.id === channel.guild.id ? "@everyone" : channel.guild.roles.cache.get(overwrite.id)?.name ?? null : channel.guild.members.cache.get(overwrite.id)?.displayName ?? null,
+      allow: new import_discord56.PermissionsBitField(overwrite.allow).toArray(),
+      deny: new import_discord56.PermissionsBitField(overwrite.deny).toArray()
+    }));
+    const category = channel.parentId ? channel.guild.channels.cache.get(channel.parentId) : void 0;
+    const { synced, custom: custom2 } = childrenOf(channel);
+    return {
+      channel: channel.name,
+      overwrites,
+      ...category && "permissionOverwrites" in category ? { category: category.name, synced_with_category: isSyncedWith(category, channel) } : {},
+      ...synced.length + custom2.length > 0 ? {
+        synced_channels: synced.map((child) => child.name),
+        channels_with_own_overwrites: custom2.map((child) => child.name)
+      } : {}
+    };
+  }
+});
+
+// src/tools/channels/tree.ts
+var import_discord57 = __toESM(require_src(), 1);
+function channelsOf(guild) {
+  return [...guild.channels.cache.values()].filter((channel) => !channel.isThread()).sort((a, b) => a.rawPosition - b.rawPosition);
+}
+function flatChannels(guild) {
+  return channelsOf(guild).map(serializeChannel);
+}
+var brief = (channel) => ({
+  id: channel.id,
+  name: channel.name,
+  type: import_discord57.ChannelType[channel.type],
+  position: channel.position,
+  topic: "topic" in channel ? channel.topic : null
+});
+function channelTree(guild) {
+  const channels = channelsOf(guild);
+  const categories = channels.filter((channel) => channel.type === import_discord57.ChannelType.GuildCategory);
+  return {
+    categories: categories.map((category) => ({
+      ...brief(category),
+      channels: channels.filter((channel) => channel.parentId === category.id).map(brief)
+    })),
+    uncategorized: channels.filter((channel) => channel.type !== import_discord57.ChannelType.GuildCategory && !channel.parentId).map(brief)
+  };
+}
+
+// src/tools/channels/list-channels.ts
+var listChannelsTool = ({ resolve }) => defineTool({
+  name: "list_channels",
+  title: "List channels",
+  description: "List the channels of a guild. By default as a tree: each category with its channels in display order, plus the channels that have no category. Use layout=flat for one list ordered by position.",
+  access: "read",
+  untrusted: true,
+  input: {
+    guild_id: guildIdField,
+    layout: external_exports.enum(["tree", "flat"]).default("tree")
+  },
+  handler: async ({ guild_id, layout }) => {
+    const guild = resolve.guild(guild_id);
+    return layout === "flat" ? flatChannels(guild) : channelTree(guild);
+  }
+});
+
+// src/tools/channels/list-forum-tags.ts
+var import_discord58 = __toESM(require_src(), 1);
+var listForumTagsTool = ({ resolve }) => defineTool({
+  name: "list_forum_tags",
+  title: "List forum tags",
+  description: "List the tags that can be applied to posts of a forum channel.",
+  access: "read",
+  input: { channel_id: channelRef },
+  handler: async ({ channel_id }) => {
+    const channel = await resolve.channel(channel_id);
+    if (channel.type !== import_discord58.ChannelType.GuildForum) throw new ToolError(`${channel.name} is not a forum channel.`);
+    return channel.availableTags.map((tag) => ({
+      id: tag.id,
+      name: tag.name,
+      moderated: tag.moderated,
+      emoji: tag.emoji?.name ?? null
+    }));
+  }
+});
+
+// src/tools/channels/lock-channel.ts
+var lockChannelTool = ({ resolve }) => defineTool({
+  name: "lock_channel",
+  title: "Lock channel",
+  description: "Prevent @everyone from sending messages, adding reactions or writing in threads in a channel.",
+  access: "write",
+  input: { channel_id: channelRef, reason: reasonField },
+  handler: async ({ channel_id, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    assertPermissionOverwritable(channel);
+    await channel.permissionOverwrites.edit(
+      channel.guild.roles.everyone,
+      { SendMessages: false, AddReactions: false, SendMessagesInThreads: false },
+      { reason }
+    );
+    return `Locked ${channel.name}.`;
+  }
+});
+
+// src/tools/channels/remove-channel-permissions.ts
+var removeChannelPermissionsTool = ({ resolve }) => defineTool({
+  name: "remove_channel_permissions",
+  title: "Remove channel permission overwrite",
+  description: "Delete the permission overwrite of a role or member on a channel, restoring inherited permissions.",
+  access: "write",
+  input: { channel_id: channelRef, target_id: snowflake, reason: reasonField },
+  handler: async ({ channel_id, target_id, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    assertPermissionOverwritable(channel);
+    await channel.permissionOverwrites.delete(target_id, reason);
+    return `Removed overwrite ${target_id} from ${channel.name}.`;
+  }
+});
+
+// src/tools/channels/order.ts
+var import_discord59 = __toESM(require_src(), 1);
+async function planPlacements(resolve, guild, order, categoryOrder) {
+  const placements = [];
+  const seen = /* @__PURE__ */ new Set();
+  const claim2 = (id, name) => {
+    if (seen.has(id)) throw new ToolError(`#${name} appears twice in the requested order. Nothing was moved.`);
+    seen.add(id);
+  };
+  for (const [index, ref] of (categoryOrder ?? []).entries()) {
+    const category = await resolve.channel(ref, guild.id);
+    if (category.type !== import_discord59.ChannelType.GuildCategory)
+      throw new ToolError(`"${ref}" is not a category. Nothing was moved.`);
+    claim2(category.id, category.name);
+    placements.push({ channel: category.id, position: index, parent: null });
+  }
+  for (const group of order) {
+    const parent = group.category ? await resolve.channel(group.category, guild.id) : void 0;
+    if (parent && parent.type !== import_discord59.ChannelType.GuildCategory) {
+      throw new ToolError(`"${group.category}" is not a category. Nothing was moved.`);
+    }
+    for (const [index, ref] of group.channels.entries()) {
+      const channel = await resolve.channel(ref, guild.id);
+      claim2(channel.id, channel.name);
+      placements.push({ channel: channel.id, position: index, parent: parent?.id ?? null });
+    }
+  }
+  return placements;
+}
+async function applyChannelOrder(resolve, guild, order, categoryOrder) {
+  const placements = await planPlacements(resolve, guild, order, categoryOrder);
+  if (placements.length === 0) throw new ToolError("Give at least one group in order or a category_order.");
+  await guild.channels.setPositions(placements);
+  const fresh = await guild.channels.fetch();
+  const misplaced = placements.flatMap((placement) => {
+    const channel = fresh.get(placement.channel);
+    if (!channel) return [];
+    const siblings = [...fresh.values()].filter(
+      (other) => other?.parentId === channel.parentId && other.type === import_discord59.ChannelType.GuildCategory === (channel.type === import_discord59.ChannelType.GuildCategory)
+    ).sort((a, b) => (a?.position ?? 0) - (b?.position ?? 0));
+    const actual = siblings.findIndex((other) => other?.id === channel.id);
+    const wrongParent = (channel.parentId ?? null) !== placement.parent && channel.type !== import_discord59.ChannelType.GuildCategory;
+    return actual === placement.position && !wrongParent ? [] : [
+      {
+        channel: channel.name,
+        wanted_position: placement.position,
+        actual_position: actual,
+        wanted_category: placement.parent,
+        actual_category: channel.parentId
+      }
+    ];
+  });
+  return {
+    moved: placements.length,
+    all_in_place: misplaced.length === 0,
+    ...misplaced.length > 0 ? { not_in_place: misplaced } : {}
+  };
+}
+
+// src/tools/channels/reorder-channels.ts
+var reorderChannelsTool = ({ resolve }) => defineTool({
+  name: "reorder_channels",
+  title: "Reorder channels",
+  description: "Set the order of channels by listing them: each group names a category (or null for channels without one) and the channels it should contain, first = top. Channels are moved into the category if needed. category_order optionally orders the categories themselves. Channels and categories can be given by id or name. The reply reports the order Discord actually applied and any channel that is not where you asked.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    order: external_exports.array(
+      external_exports.object({
+        category: channelRef.nullable().describe("Category id or name, null for channels without a category."),
+        channels: external_exports.array(channelRef).min(1).max(100)
+      })
+    ).max(50).default([]),
+    category_order: external_exports.array(channelRef).max(50).optional().describe("Categories, first = top.")
+  },
+  handler: async ({ guild_id, order, category_order }) => applyChannelOrder(resolve, resolve.guild(guild_id), order, category_order)
+});
+
+// src/tools/channels/permission-changes.ts
+async function applyPermissionChanges(requested, changes, options) {
+  const guild = requested[0]?.guild;
+  if (!guild) throw new ToolError("No channel given.");
+  if (requested.some((channel) => channel.guild.id !== guild.id)) {
+    throw new ToolError("All channels must belong to the same guild. Nothing was changed.");
+  }
+  const resolved = resolveOverwrites(guild, changes).map((overwrite, index) => ({
+    ...overwrite,
+    reset: changes[index]?.reset === true
+  }));
+  const plan = /* @__PURE__ */ new Map();
+  const categories = [];
+  for (const channel of requested) {
+    assertPermissionOverwritable(channel);
+    plan.set(channel.id, { channel });
+  }
+  for (const channel of requested) {
+    const { synced, custom: custom2 } = childrenOf(channel);
+    if (synced.length + custom2.length === 0) continue;
+    const followed = options.children === "all" ? [...synced, ...custom2] : options.children === "synced" ? synced : [];
+    for (const child of followed) if (!plan.has(child.id)) plan.set(child.id, { channel: child, via: channel.name });
+    categories.push({
+      category: channel.name,
+      updated_children: followed.map((child) => child.name),
+      not_changed_children_with_own_overwrites: options.children === "all" ? [] : custom2.map((child) => child.name)
+    });
+  }
+  const summary = {
+    dry_run: options.dryRun,
+    channels_changed: [...plan.values()].map(
+      ({ channel, via }) => via ? `${channel.name} (via ${via})` : channel.name
+    ),
+    ...categories.length > 0 ? { categories } : {}
+  };
+  if (options.dryRun) return summary;
+  for (const { channel } of plan.values()) await applyToChannel(guild, channel, resolved, options.reason);
+  return summary;
+}
+async function applyToChannel(guild, channel, overwrites, reason) {
+  for (const overwrite of overwrites) {
+    if (overwrite.reset) {
+      if (channel.permissionOverwrites.cache.has(overwrite.id))
+        await channel.permissionOverwrites.delete(overwrite.id, reason);
+      continue;
+    }
+    const values = {};
+    for (const name of overwrite.allow) values[name] = true;
+    for (const name of overwrite.deny) values[name] = false;
+    const target = guild.roles.cache.get(overwrite.id) ?? await guild.members.fetch(overwrite.id);
+    await channel.permissionOverwrites.edit(target, values, { reason });
+  }
+}
+
+// src/tools/channels/set-channel-permissions.ts
+var setChannelPermissionsTool = ({ resolve }) => defineTool({
+  name: "set_channel_permissions",
+  title: "Set permission overwrites",
+  description: "Set permission overwrites on many channels and categories in ONE call: every listed overwrite (role by id or name, or member_id) is applied to every listed channel. For each target, listed permissions are allowed or denied and the others are left as they are; set reset to remove that target's overwrite. Categories: Discord does not apply a category's overwrites to its channels by itself through the API. A channel is 'synced' when its overwrites equal its category's; with apply_to_children=synced (default) the synced channels of a listed category are updated too so they keep following it, channels with their own overwrites are left alone and reported, 'all' forces every channel of the category, 'none' changes only the category. Use dry_run to see what would change. Prefer this single call over repeating it per channel or per role.",
+  access: "write",
+  input: {
+    channels: external_exports.array(channelRef).min(1).max(100).describe("Channels and categories to change (ids or names)."),
+    overwrites: external_exports.array(overwriteInput.extend({ reset: external_exports.boolean().optional().describe("Remove this target's overwrite.") })).min(1).max(50),
+    apply_to_children: external_exports.enum(["synced", "all", "none"]).default("synced"),
+    dry_run: external_exports.boolean().default(false),
+    reason: reasonField
+  },
+  handler: async ({ channels, overwrites, apply_to_children, dry_run, reason }) => {
+    const targets = await Promise.all(channels.map((ref) => resolve.channel(ref)));
+    return applyPermissionChanges(targets, overwrites, { children: apply_to_children, dryRun: dry_run, reason });
+  }
+});
+
+// src/tools/channels/set-forum-tags.ts
+var import_discord60 = __toESM(require_src(), 1);
+var setForumTagsTool = ({ resolve }) => defineTool({
+  name: "set_forum_tags",
+  title: "Set forum tags",
+  description: "Replace the tags of a forum channel. Pass the id of existing tags to keep them (and their use on posts); tags without id are created; omitted tags are deleted.",
+  access: "destructive",
+  input: {
+    channel_id: channelRef,
+    tags: external_exports.array(
+      external_exports.object({
+        id: snowflake.optional(),
+        name: external_exports.string().min(1).max(20),
+        moderated: external_exports.boolean().optional(),
+        emoji: external_exports.string().optional().describe("Unicode emoji.")
+      })
+    ).max(20),
+    reason: reasonField
+  },
+  handler: async ({ channel_id, tags, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    if (channel.type !== import_discord60.ChannelType.GuildForum) throw new ToolError(`${channel.name} is not a forum channel.`);
+    const updated = await channel.setAvailableTags(
+      tags.map((tag) => ({
         id: tag.id,
         name: tag.name,
         moderated: tag.moderated,
-        emoji: tag.emoji?.name ?? null
-      }));
-    }
-  }),
-  defineTool({
-    name: "set_forum_tags",
-    title: "Set forum tags",
-    description: "Replace the tags of a forum channel. Pass the id of existing tags to keep them (and their use on posts); tags without id are created; omitted tags are deleted.",
-    access: "destructive",
-    input: {
-      channel_id: snowflake,
-      tags: external_exports.array(
-        external_exports.object({
-          id: snowflake.optional(),
-          name: external_exports.string().min(1).max(20),
-          moderated: external_exports.boolean().optional(),
-          emoji: external_exports.string().optional().describe("Unicode emoji.")
-        })
-      ).max(20),
-      reason: reasonField
-    },
-    handler: async ({ channel_id, tags, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      if (channel.type !== import_discord9.ChannelType.GuildForum) throw new ToolError(`${channel.name} is not a forum channel.`);
-      const updated = await channel.setAvailableTags(
-        tags.map((tag) => ({
-          id: tag.id,
-          name: tag.name,
-          moderated: tag.moderated,
-          emoji: tag.emoji ? { id: null, name: tag.emoji } : null
-        })),
-        reason
-      );
-      return updated.availableTags.map((tag) => ({ id: tag.id, name: tag.name }));
-    }
-  })
+        emoji: tag.emoji ? { id: null, name: tag.emoji } : null
+      })),
+      reason
+    );
+    return updated.availableTags.map((tag) => ({ id: tag.id, name: tag.name }));
+  }
+});
+
+// src/tools/channels/unlock-channel.ts
+var unlockChannelTool = ({ resolve }) => defineTool({
+  name: "unlock_channel",
+  title: "Unlock channel",
+  description: "Undo lock_channel: @everyone goes back to the inherited permissions for messages and reactions.",
+  access: "write",
+  input: { channel_id: channelRef, reason: reasonField },
+  handler: async ({ channel_id, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    assertPermissionOverwritable(channel);
+    await channel.permissionOverwrites.edit(
+      channel.guild.roles.everyone,
+      { SendMessages: null, AddReactions: null, SendMessagesInThreads: null },
+      { reason }
+    );
+    return `Unlocked ${channel.name}.`;
+  }
+});
+
+// src/tools/channels/index.ts
+var channelTools = (context) => [
+  listChannelsTool(context),
+  getChannelTool(context),
+  createChannelTool(context),
+  editChannelTool(context),
+  deleteChannelTool(context),
+  setChannelPermissionsTool(context),
+  removeChannelPermissionsTool(context),
+  listChannelPermissionsTool(context),
+  createChannelStructureTool(context),
+  cloneChannelTool(context),
+  reorderChannelsTool(context),
+  lockChannelTool(context),
+  unlockChannelTool(context),
+  listForumTagsTool(context),
+  setForumTagsTool(context)
 ];
 
-// src/tools/emojis.ts
-var import_discord10 = __toESM(require_src(), 1);
+// src/tools/emojis/shared.ts
+var import_discord61 = __toESM(require_src(), 1);
 function serializeEmoji(emoji3) {
   return {
     id: emoji3.id,
@@ -115401,232 +117011,276 @@ function serializeSticker(sticker) {
     name: sticker.name,
     description: sticker.description,
     tags: sticker.tags,
-    format: import_discord10.StickerFormatType[sticker.format],
+    format: import_discord61.StickerFormatType[sticker.format],
     available: sticker.available,
     url: sticker.url
   };
 }
-var emojiTools = ({ resolve }) => [
-  defineTool({
-    name: "list_emojis",
-    title: "List emojis",
-    description: "List the custom emojis of a guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    // The gateway keeps every custom emoji in cache, so this needs no API request.
-    handler: async ({ guild_id }) => resolve.guild(guild_id).emojis.cache.map(serializeEmoji)
-  }),
-  defineTool({
-    name: "create_emoji",
-    title: "Create emoji",
-    description: "Create a custom emoji from an image URL (PNG, JPG or GIF, max 256 KB).",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(2).max(32).regex(/^\w+$/, "letters, digits and underscores only"),
-      image_url: external_exports.url(),
-      role_ids: external_exports.array(snowflake).optional().describe("Restrict usage to these roles."),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, name, image_url, role_ids, reason }) => serializeEmoji(
-      await resolve.guild(guild_id).emojis.create({ attachment: image_url, name, roles: role_ids, reason })
-    )
-  }),
-  defineTool({
-    name: "edit_emoji",
-    title: "Edit emoji",
-    description: "Rename a custom emoji or change the roles allowed to use it.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      emoji_id: snowflake,
-      name: external_exports.string().min(2).max(32).optional(),
-      role_ids: external_exports.array(snowflake).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, emoji_id, name, role_ids, reason }) => {
-      const emoji3 = await resolve.guild(guild_id).emojis.fetch(emoji_id);
-      return serializeEmoji(await emoji3.edit({ name, roles: role_ids, reason }));
-    }
-  }),
-  defineTool({
-    name: "delete_emoji",
-    title: "Delete emoji",
-    description: "Permanently delete a custom emoji.",
-    access: "destructive",
-    input: { guild_id: guildIdField, emoji_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, emoji_id, reason }) => {
-      await resolve.guild(guild_id).emojis.delete(emoji_id, reason);
-      return `Deleted emoji ${emoji_id}.`;
-    }
-  }),
-  defineTool({
-    name: "list_stickers",
-    title: "List stickers",
-    description: "List the custom stickers of a guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => (await resolve.guild(guild_id).stickers.fetch()).map(serializeSticker)
-  }),
-  defineTool({
-    name: "create_sticker",
-    title: "Create sticker",
-    description: "Create a custom sticker from an image URL (PNG, APNG or Lottie JSON, max 512 KB).",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(2).max(30),
-      image_url: external_exports.url(),
-      tags: external_exports.string().min(2).max(200).describe("Autocomplete tag, usually the name of a related emoji."),
-      description: external_exports.string().max(100).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, name, image_url, tags, description, reason }) => serializeSticker(
-      await resolve.guild(guild_id).stickers.create({ file: image_url, name, tags, description, reason })
-    )
-  }),
-  defineTool({
-    name: "delete_sticker",
-    title: "Delete sticker",
-    description: "Permanently delete a custom sticker.",
-    access: "destructive",
-    input: { guild_id: guildIdField, sticker_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, sticker_id, reason }) => {
-      await resolve.guild(guild_id).stickers.delete(sticker_id, reason);
-      return `Deleted sticker ${sticker_id}.`;
-    }
-  })
+
+// src/tools/emojis/create-emoji.ts
+var createEmojiTool = ({ resolve }) => defineTool({
+  name: "create_emoji",
+  title: "Create emoji",
+  description: "Create a custom emoji from an image URL (PNG, JPG or GIF, max 256 KB).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(2).max(32).regex(/^\w+$/, "letters, digits and underscores only"),
+    image_url: external_exports.url(),
+    role_ids: external_exports.array(snowflake).optional().describe("Restrict usage to these roles."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, name, image_url, role_ids, reason }) => serializeEmoji(
+    await resolve.guild(guild_id).emojis.create({ attachment: image_url, name, roles: role_ids, reason })
+  )
+});
+
+// src/tools/emojis/create-sticker.ts
+var createStickerTool = ({ resolve }) => defineTool({
+  name: "create_sticker",
+  title: "Create sticker",
+  description: "Create a custom sticker from an image URL (PNG, APNG or Lottie JSON, max 512 KB).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(2).max(30),
+    image_url: external_exports.url(),
+    tags: external_exports.string().min(2).max(200).describe("Autocomplete tag, usually the name of a related emoji."),
+    description: external_exports.string().max(100).optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, name, image_url, tags, description, reason }) => serializeSticker(
+    await resolve.guild(guild_id).stickers.create({ file: image_url, name, tags, description, reason })
+  )
+});
+
+// src/tools/emojis/delete-emoji.ts
+var deleteEmojiTool = ({ resolve }) => defineTool({
+  name: "delete_emoji",
+  title: "Delete emoji",
+  description: "Permanently delete a custom emoji.",
+  access: "destructive",
+  input: { guild_id: guildIdField, emoji_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, emoji_id, reason }) => {
+    await resolve.guild(guild_id).emojis.delete(emoji_id, reason);
+    return `Deleted emoji ${emoji_id}.`;
+  }
+});
+
+// src/tools/emojis/delete-sticker.ts
+var deleteStickerTool = ({ resolve }) => defineTool({
+  name: "delete_sticker",
+  title: "Delete sticker",
+  description: "Permanently delete a custom sticker.",
+  access: "destructive",
+  input: { guild_id: guildIdField, sticker_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, sticker_id, reason }) => {
+    await resolve.guild(guild_id).stickers.delete(sticker_id, reason);
+    return `Deleted sticker ${sticker_id}.`;
+  }
+});
+
+// src/tools/emojis/edit-emoji.ts
+var editEmojiTool = ({ resolve }) => defineTool({
+  name: "edit_emoji",
+  title: "Edit emoji",
+  description: "Rename a custom emoji or change the roles allowed to use it.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    emoji_id: snowflake,
+    name: external_exports.string().min(2).max(32).optional(),
+    role_ids: external_exports.array(snowflake).optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, emoji_id, name, role_ids, reason }) => {
+    const emoji3 = await resolve.guild(guild_id).emojis.fetch(emoji_id);
+    return serializeEmoji(await emoji3.edit({ name, roles: role_ids, reason }));
+  }
+});
+
+// src/tools/emojis/list-emojis.ts
+var listEmojisTool = ({ resolve }) => defineTool({
+  name: "list_emojis",
+  title: "List emojis",
+  description: "List the custom emojis of a guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  // The gateway keeps every custom emoji in cache, so this needs no API request.
+  handler: async ({ guild_id }) => resolve.guild(guild_id).emojis.cache.map(serializeEmoji)
+});
+
+// src/tools/emojis/list-stickers.ts
+var listStickersTool = ({ resolve }) => defineTool({
+  name: "list_stickers",
+  title: "List stickers",
+  description: "List the custom stickers of a guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => (await resolve.guild(guild_id).stickers.fetch()).map(serializeSticker)
+});
+
+// src/tools/emojis/index.ts
+var emojiTools = (context) => [
+  listEmojisTool(context),
+  createEmojiTool(context),
+  editEmojiTool(context),
+  deleteEmojiTool(context),
+  listStickersTool(context),
+  createStickerTool(context),
+  deleteStickerTool(context)
 ];
 
-// src/tools/events.ts
-var import_discord11 = __toESM(require_src(), 1);
-var ENTITY_TYPES = {
-  voice: import_discord11.GuildScheduledEventEntityType.Voice,
-  stage: import_discord11.GuildScheduledEventEntityType.StageInstance,
-  external: import_discord11.GuildScheduledEventEntityType.External
+// src/tools/events/create-scheduled-event.ts
+var import_discord63 = __toESM(require_src(), 1);
+
+// src/tools/events/shared.ts
+var import_discord62 = __toESM(require_src(), 1);
+var ENTITY_TYPES2 = {
+  voice: import_discord62.GuildScheduledEventEntityType.Voice,
+  stage: import_discord62.GuildScheduledEventEntityType.StageInstance,
+  external: import_discord62.GuildScheduledEventEntityType.External
 };
 var STATUSES = {
-  active: import_discord11.GuildScheduledEventStatus.Active,
-  completed: import_discord11.GuildScheduledEventStatus.Completed,
-  canceled: import_discord11.GuildScheduledEventStatus.Canceled
+  active: import_discord62.GuildScheduledEventStatus.Active,
+  completed: import_discord62.GuildScheduledEventStatus.Completed,
+  canceled: import_discord62.GuildScheduledEventStatus.Canceled
 };
-var isoDate = external_exports.iso.datetime({ offset: true }).describe("ISO 8601 date-time, e.g. 2026-12-31T20:00:00Z.");
-function serializeEvent(event) {
-  return {
-    id: event.id,
-    name: event.name,
-    description: event.description,
-    status: import_discord11.GuildScheduledEventStatus[event.status],
-    entity_type: import_discord11.GuildScheduledEventEntityType[event.entityType],
-    channel_id: event.channelId,
-    location: event.entityMetadata?.location ?? null,
-    starts_at: event.scheduledStartAt?.toISOString() ?? null,
-    ends_at: event.scheduledEndAt?.toISOString() ?? null,
-    interested_users: event.userCount,
-    url: event.url
-  };
-}
-var eventTools = ({ resolve }) => [
-  defineTool({
-    name: "list_scheduled_events",
-    title: "List scheduled events",
-    description: "List the scheduled events of a guild.",
-    access: "read",
-    untrusted: true,
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => (await resolve.guild(guild_id).scheduledEvents.fetch()).map(serializeEvent)
-  }),
-  defineTool({
-    name: "create_scheduled_event",
-    title: "Create scheduled event",
-    description: "Create a scheduled event. 'voice' and 'stage' events need channel_id; 'external' events need location and ends_at.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(1).max(100),
-      entity_type: external_exports.enum(["voice", "stage", "external"]),
-      starts_at: isoDate,
-      ends_at: isoDate.optional(),
-      channel_id: snowflake.optional(),
-      location: external_exports.string().max(100).optional(),
-      description: external_exports.string().max(1e3).optional(),
-      image_url: external_exports.url().optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, entity_type, starts_at, ends_at, channel_id, location, image_url, ...rest }) => {
-      if (entity_type === "external" && (!location || !ends_at)) {
-        throw new ToolError("External events require location and ends_at.");
-      }
-      if (entity_type !== "external" && !channel_id) {
-        throw new ToolError(`${entity_type} events require channel_id.`);
-      }
-      const event = await resolve.guild(guild_id).scheduledEvents.create({
-        ...rest,
-        scheduledStartTime: starts_at,
-        scheduledEndTime: ends_at,
-        privacyLevel: import_discord11.GuildScheduledEventPrivacyLevel.GuildOnly,
-        entityType: ENTITY_TYPES[entity_type],
-        channel: channel_id,
-        entityMetadata: location ? { location } : void 0,
-        image: image_url
-      });
-      return serializeEvent(event);
+var isoDate2 = external_exports.iso.datetime({ offset: true }).describe("ISO 8601 date-time, e.g. 2026-12-31T20:00:00Z.");
+
+// src/tools/events/create-scheduled-event.ts
+var createScheduledEventTool = ({ resolve }) => defineTool({
+  name: "create_scheduled_event",
+  title: "Create scheduled event",
+  description: "Create a scheduled event. 'voice' and 'stage' events need channel_id; 'external' events need location and ends_at.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(1).max(100),
+    entity_type: external_exports.enum(["voice", "stage", "external"]),
+    starts_at: isoDate2,
+    ends_at: isoDate2.optional(),
+    channel_id: snowflake.optional(),
+    location: external_exports.string().max(100).optional(),
+    description: external_exports.string().max(1e3).optional(),
+    image_url: external_exports.url().optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, entity_type, starts_at, ends_at, channel_id, location, image_url, ...rest }) => {
+    if (entity_type === "external" && (!location || !ends_at)) {
+      throw new ToolError("External events require location and ends_at.");
     }
-  }),
-  defineTool({
-    name: "edit_scheduled_event",
-    title: "Edit scheduled event",
-    description: "Edit an event, or start it, complete it or cancel it by changing its status.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      event_id: snowflake,
-      name: external_exports.string().min(1).max(100).optional(),
-      description: external_exports.string().max(1e3).optional(),
-      starts_at: isoDate.optional(),
-      ends_at: isoDate.optional(),
-      location: external_exports.string().max(100).optional(),
-      status: external_exports.enum(["active", "completed", "canceled"]).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, event_id, starts_at, ends_at, location, status, ...rest }) => {
-      const event = await resolve.guild(guild_id).scheduledEvents.edit(event_id, {
-        ...rest,
-        scheduledStartTime: starts_at,
-        scheduledEndTime: ends_at,
-        entityMetadata: location ? { location } : void 0,
-        status: status ? STATUSES[status] : void 0
-      });
-      return serializeEvent(event);
+    if (entity_type !== "external" && !channel_id) {
+      throw new ToolError(`${entity_type} events require channel_id.`);
     }
-  }),
-  defineTool({
-    name: "delete_scheduled_event",
-    title: "Delete scheduled event",
-    description: "Permanently delete a scheduled event.",
-    access: "destructive",
-    input: { guild_id: guildIdField, event_id: snowflake },
-    handler: async ({ guild_id, event_id }) => {
-      await resolve.guild(guild_id).scheduledEvents.delete(event_id);
-      return `Deleted event ${event_id}.`;
-    }
-  }),
-  defineTool({
-    name: "list_event_subscribers",
-    title: "List event subscribers",
-    description: "List the users who marked themselves as interested in an event.",
-    access: "read",
-    input: { guild_id: guildIdField, event_id: snowflake, limit: external_exports.number().int().min(1).max(100).default(50) },
-    handler: async ({ guild_id, event_id, limit }) => {
-      const event = await resolve.guild(guild_id).scheduledEvents.fetch(event_id);
-      const subscribers = await event.fetchSubscribers({ limit });
-      return subscribers.map((entry) => ({ id: entry.user.id, username: entry.user.username }));
-    }
-  })
+    const event = await resolve.guild(guild_id).scheduledEvents.create({
+      ...rest,
+      scheduledStartTime: starts_at,
+      scheduledEndTime: ends_at,
+      privacyLevel: import_discord63.GuildScheduledEventPrivacyLevel.GuildOnly,
+      entityType: ENTITY_TYPES2[entity_type],
+      channel: channel_id,
+      entityMetadata: location ? { location } : void 0,
+      image: image_url
+    });
+    return serializeEvent(event);
+  }
+});
+
+// src/tools/events/delete-scheduled-event.ts
+var deleteScheduledEventTool = ({ resolve }) => defineTool({
+  name: "delete_scheduled_event",
+  title: "Delete scheduled event",
+  description: "Permanently delete a scheduled event.",
+  access: "destructive",
+  input: { guild_id: guildIdField, event_id: snowflake },
+  handler: async ({ guild_id, event_id }) => {
+    await resolve.guild(guild_id).scheduledEvents.delete(event_id);
+    return `Deleted event ${event_id}.`;
+  }
+});
+
+// src/tools/events/edit-scheduled-event.ts
+var editScheduledEventTool = ({ resolve }) => defineTool({
+  name: "edit_scheduled_event",
+  title: "Edit scheduled event",
+  description: "Edit an event, or start it, complete it or cancel it by changing its status.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    event_id: snowflake,
+    name: external_exports.string().min(1).max(100).optional(),
+    description: external_exports.string().max(1e3).optional(),
+    starts_at: isoDate2.optional(),
+    ends_at: isoDate2.optional(),
+    location: external_exports.string().max(100).optional(),
+    status: external_exports.enum(["active", "completed", "canceled"]).optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, event_id, starts_at, ends_at, location, status, ...rest }) => {
+    const event = await resolve.guild(guild_id).scheduledEvents.edit(event_id, {
+      ...rest,
+      scheduledStartTime: starts_at,
+      scheduledEndTime: ends_at,
+      entityMetadata: location ? { location } : void 0,
+      status: status ? STATUSES[status] : void 0
+    });
+    return serializeEvent(event);
+  }
+});
+
+// src/tools/events/list-event-subscribers.ts
+var listEventSubscribersTool = ({ resolve }) => defineTool({
+  name: "list_event_subscribers",
+  title: "List event subscribers",
+  description: "List the users who marked themselves as interested in an event.",
+  access: "read",
+  input: { guild_id: guildIdField, event_id: snowflake, limit: external_exports.number().int().min(1).max(100).default(50) },
+  handler: async ({ guild_id, event_id, limit }) => {
+    const event = await resolve.guild(guild_id).scheduledEvents.fetch(event_id);
+    const subscribers = await event.fetchSubscribers({ limit });
+    return subscribers.map((entry) => ({ id: entry.user.id, username: entry.user.username }));
+  }
+});
+
+// src/tools/events/list-scheduled-events.ts
+var listScheduledEventsTool = ({ resolve }) => defineTool({
+  name: "list_scheduled_events",
+  title: "List scheduled events",
+  description: "List the scheduled events of a guild.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => (await resolve.guild(guild_id).scheduledEvents.fetch()).map(serializeEvent)
+});
+
+// src/tools/events/index.ts
+var eventTools = (context) => [
+  listScheduledEventsTool(context),
+  createScheduledEventTool(context),
+  editScheduledEventTool(context),
+  deleteScheduledEventTool(context),
+  listEventSubscribersTool(context)
 ];
 
-// src/tools/extended.ts
-var import_discord12 = __toESM(require_src(), 1);
+// src/tools/extended/add-invite-target-user.ts
+var import_discord64 = __toESM(require_src(), 1);
+var addInviteTargetUserTool = ({ client }) => defineTool({
+  name: "add_invite_target_user",
+  title: "Add invite target user",
+  description: "Allow one more user to use a targeted invite.",
+  access: "write",
+  input: { code: external_exports.string().min(1), user_id: snowflake },
+  handler: async ({ code, user_id }) => {
+    await client.rest.put(import_discord64.Routes.inviteTargetUser(code, user_id));
+    return `Allowed ${user_id} to use invite ${code}.`;
+  }
+});
+
+// src/tools/extended/bulk-update-lobby-members.ts
+var import_discord65 = __toESM(require_src(), 1);
+
+// src/tools/extended/shared.ts
 function queryOf(values) {
   const query2 = new URLSearchParams();
   for (const [key, value] of Object.entries(values)) {
@@ -115635,987 +117289,1292 @@ function queryOf(values) {
   return query2;
 }
 var lobbyId = snowflake.describe("Lobby id.");
-var extendedTools = ({ client, resolve }) => [
-  defineTool({
-    name: "get_guild_permissions_for_member",
-    title: "Get computed guild permissions of a member",
-    description: "Ask Discord for the permissions a member effectively has in the guild (roles resolved).",
-    access: "read",
-    input: { guild_id: guildIdField, user_id: snowflake },
-    handler: async ({ guild_id, user_id }) => client.rest.get(import_discord12.Routes.guildPermissionsMember(resolve.guild(guild_id).id, user_id))
-  }),
-  defineTool({
-    name: "get_guild_permissions_for_role",
-    title: "Get computed guild permissions of a role",
-    description: "Ask Discord for the permissions granted by a role in the guild.",
-    access: "read",
-    input: { guild_id: guildIdField, role_id: snowflake },
-    handler: async ({ guild_id, role_id }) => client.rest.get(import_discord12.Routes.guildPermissionsRole(resolve.guild(guild_id).id, role_id))
-  }),
-  defineTool({
-    name: "get_channel_permissions_for_member",
-    title: "Get computed channel permissions of a member",
-    description: "Ask Discord for the permissions a member effectively has in a channel (overwrites applied).",
-    access: "read",
-    input: { channel_id: snowflake, user_id: snowflake },
-    handler: async ({ channel_id, user_id }) => client.rest.get(import_discord12.Routes.channelPermissionsMember(channel_id, user_id))
-  }),
-  defineTool({
-    name: "get_channel_permissions_for_role",
-    title: "Get computed channel permissions of a role",
-    description: "Ask Discord for the permissions a role effectively has in a channel (overwrites applied).",
-    access: "read",
-    input: { channel_id: snowflake, role_id: snowflake },
-    handler: async ({ channel_id, role_id }) => client.rest.get(import_discord12.Routes.channelPermissionsRole(channel_id, role_id))
-  }),
-  defineTool({
-    name: "search_guild_messages",
-    title: "Search guild messages",
-    description: "Server-side message search across a guild (when available to the bot). Filters are optional.",
-    access: "read",
-    untrusted: true,
-    input: {
-      guild_id: guildIdField,
-      content: external_exports.string().min(1).optional(),
-      author_id: snowflake.optional(),
-      channel_id: snowflake.optional(),
-      limit: external_exports.number().int().min(1).max(25).default(25),
-      offset: external_exports.number().int().min(0).optional()
-    },
-    handler: async ({ guild_id, ...filters }) => client.rest.get(import_discord12.Routes.guildMessagesSearch(resolve.guild(guild_id).id), { query: queryOf(filters) })
-  }),
-  defineTool({
-    name: "list_poll_answer_voters",
-    title: "List poll answer voters",
-    description: "List the users who voted for one answer of a poll (answer ids come from get_poll_results).",
-    access: "read",
-    input: {
-      channel_id: snowflake,
-      message_id: snowflake,
-      answer_id: external_exports.number().int().min(1),
-      limit: external_exports.number().int().min(1).max(100).default(25)
-    },
-    handler: async ({ channel_id, message_id, answer_id, limit }) => client.rest.get(import_discord12.Routes.pollAnswerVoters(channel_id, message_id, answer_id), { query: queryOf({ limit }) })
-  }),
-  defineTool({
-    name: "list_joined_private_archived_threads",
-    title: "List joined private archived threads",
-    description: "List archived private threads of a channel that the bot has joined.",
-    access: "read",
-    input: { channel_id: snowflake, limit: external_exports.number().int().min(1).max(100).default(50) },
-    handler: async ({ channel_id, limit }) => client.rest.get(import_discord12.Routes.channelJoinedArchivedThreads(channel_id), { query: queryOf({ limit }) })
-  }),
-  defineTool({
-    name: "get_voice_state",
-    title: "Get voice state",
-    description: "Read the voice state of a user (or of the bot when user_id is omitted) in a guild.",
-    access: "read",
-    input: { guild_id: guildIdField, user_id: snowflake.optional() },
-    handler: async ({ guild_id, user_id }) => client.rest.get(import_discord12.Routes.guildVoiceState(resolve.guild(guild_id).id, user_id ?? "@me"))
-  }),
-  defineTool({
-    name: "set_stage_voice_state",
-    title: "Set stage speaker state",
-    description: "In a stage channel: let a user speak (suppress false) or move them back to the audience (suppress true). The user must already be connected to the stage. Omit user_id to change the bot itself.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      channel_id: snowflake.describe("The stage channel."),
-      user_id: snowflake.optional(),
-      suppress: external_exports.boolean()
-    },
-    handler: async ({ guild_id, channel_id, user_id, suppress }) => {
-      await client.rest.patch(import_discord12.Routes.guildVoiceState(resolve.guild(guild_id).id, user_id ?? "@me"), {
-        body: { channel_id, suppress }
-      });
-      return suppress ? "Moved to the audience." : "Allowed to speak.";
-    }
-  }),
-  defineTool({
-    name: "delete_integration",
-    title: "Delete integration",
-    description: "Remove an integration (and its bot or connection) from a guild.",
-    access: "destructive",
-    input: { guild_id: guildIdField, integration_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, integration_id, reason }) => {
-      await client.rest.delete(import_discord12.Routes.guildIntegration(resolve.guild(guild_id).id, integration_id), { reason });
-      return `Deleted integration ${integration_id}.`;
-    }
-  }),
-  defineTool({
-    name: "get_sticker_pack",
-    title: "Get sticker pack",
-    description: "Get one standard sticker pack by id.",
-    access: "read",
-    input: { pack_id: snowflake },
-    handler: async ({ pack_id }) => client.rest.get(import_discord12.Routes.stickerPack(pack_id))
-  }),
-  defineTool({
-    name: "create_guild",
-    title: "Create guild",
-    description: "Create a new guild owned by the bot (only possible while the bot is in fewer than 10 guilds).",
-    access: "write",
-    input: { name: external_exports.string().min(2).max(100) },
-    handler: async ({ name }) => client.rest.post(import_discord12.Routes.guilds(), { body: { name } })
-  }),
-  defineTool({
-    name: "delete_guild",
-    title: "Delete guild",
-    description: "Permanently delete a guild. Only works when the bot is the guild's owner. This cannot be undone.",
-    access: "destructive",
-    input: { guild_id: snowflake },
-    handler: async ({ guild_id }) => {
-      await client.rest.delete(import_discord12.Routes.guild(guild_id));
-      return `Deleted guild ${guild_id}.`;
-    }
-  }),
-  defineTool({
-    name: "get_gateway_url",
-    title: "Get gateway URL",
-    description: "Read the WebSocket gateway URL (no authentication needed).",
-    access: "read",
-    input: {},
-    handler: async () => client.rest.get(import_discord12.Routes.gateway())
-  }),
-  defineTool({
-    name: "get_invite_target_users",
-    title: "Get invite target users",
-    description: "Read the list of users allowed to use a targeted invite.",
-    access: "read",
-    input: { code: external_exports.string().min(1) },
-    handler: async ({ code }) => client.rest.get(import_discord12.Routes.inviteTargetUsers(code))
-  }),
-  defineTool({
-    name: "add_invite_target_user",
-    title: "Add invite target user",
-    description: "Allow one more user to use a targeted invite.",
-    access: "write",
-    input: { code: external_exports.string().min(1), user_id: snowflake },
-    handler: async ({ code, user_id }) => {
-      await client.rest.put(import_discord12.Routes.inviteTargetUser(code, user_id));
-      return `Allowed ${user_id} to use invite ${code}.`;
-    }
-  }),
-  defineTool({
-    name: "remove_invite_target_user",
-    title: "Remove invite target user",
-    description: "Stop allowing a user to use a targeted invite.",
-    access: "write",
-    input: { code: external_exports.string().min(1), user_id: snowflake },
-    handler: async ({ code, user_id }) => {
-      await client.rest.delete(import_discord12.Routes.inviteTargetUser(code, user_id));
-      return `Removed ${user_id} from invite ${code}.`;
-    }
-  }),
-  defineTool({
-    name: "list_sku_subscriptions",
-    title: "List SKU subscriptions",
-    description: "List the subscriptions of a SKU of the application, optionally for one user.",
-    access: "read",
-    input: {
-      sku_id: snowflake,
-      user_id: snowflake.optional(),
-      limit: external_exports.number().int().min(1).max(100).default(50)
-    },
-    handler: async ({ sku_id, user_id, limit }) => client.rest.get(import_discord12.Routes.skuSubscriptions(sku_id), { query: queryOf({ user_id, limit }) })
-  }),
-  defineTool({
-    name: "get_sku_subscription",
-    title: "Get SKU subscription",
-    description: "Read one subscription of a SKU.",
-    access: "read",
-    input: { sku_id: snowflake, subscription_id: snowflake },
-    handler: async ({ sku_id, subscription_id }) => client.rest.get(import_discord12.Routes.skuSubscription(sku_id, subscription_id))
-  }),
-  defineTool({
-    name: "get_activity_instance",
-    title: "Get activity instance",
-    description: "Read a running instance of the application's embedded activity.",
-    access: "read",
-    input: { instance_id: external_exports.string().min(1) },
-    handler: async ({ instance_id }) => client.rest.get(import_discord12.Routes.applicationActivityInstance(client.application.id, instance_id))
-  }),
-  defineTool({
-    name: "create_lobby",
-    title: "Create lobby",
-    description: "Create a lobby (Social SDK) with optional metadata, initial members and idle timeout.",
-    access: "write",
-    input: {
-      metadata: freeObject.optional().describe("String key/value metadata."),
-      members: external_exports.array(external_exports.object({ id: snowflake, metadata: freeObject.optional(), flags: external_exports.number().int().optional() })).max(25).optional(),
-      idle_timeout_seconds: external_exports.number().int().min(5).max(604800).optional()
-    },
-    handler: async (body) => client.rest.post(import_discord12.Routes.lobbies(), { body })
-  }),
-  defineTool({
-    name: "get_lobby",
-    title: "Get lobby",
-    description: "Read a lobby.",
-    access: "read",
-    input: { lobby_id: lobbyId },
-    handler: async ({ lobby_id }) => client.rest.get(import_discord12.Routes.lobby(lobby_id))
-  }),
-  defineTool({
-    name: "edit_lobby",
-    title: "Edit lobby",
-    description: "Edit a lobby's metadata, members or idle timeout.",
-    access: "write",
-    input: {
-      lobby_id: lobbyId,
-      metadata: freeObject.nullable().optional(),
-      members: external_exports.array(external_exports.object({ id: snowflake, metadata: freeObject.optional(), flags: external_exports.number().int().optional() })).max(25).optional(),
-      idle_timeout_seconds: external_exports.number().int().min(5).max(604800).optional()
-    },
-    handler: async ({ lobby_id, ...body }) => client.rest.patch(import_discord12.Routes.lobby(lobby_id), { body })
-  }),
-  defineTool({
-    name: "delete_lobby",
-    title: "Delete lobby",
-    description: "Delete a lobby.",
-    access: "destructive",
-    input: { lobby_id: lobbyId },
-    handler: async ({ lobby_id }) => {
-      await client.rest.delete(import_discord12.Routes.lobby(lobby_id));
-      return `Deleted lobby ${lobby_id}.`;
-    }
-  }),
-  defineTool({
-    name: "set_lobby_member",
-    title: "Add or update lobby member",
-    description: "Add a user to a lobby or update their metadata and flags.",
-    access: "write",
-    input: {
-      lobby_id: lobbyId,
-      user_id: snowflake,
-      metadata: freeObject.optional(),
-      flags: external_exports.number().int().optional()
-    },
-    handler: async ({ lobby_id, user_id, ...body }) => client.rest.put(import_discord12.Routes.lobbyMember(lobby_id, user_id), { body })
-  }),
-  defineTool({
-    name: "remove_lobby_member",
-    title: "Remove lobby member",
-    description: "Remove a user from a lobby.",
-    access: "destructive",
-    input: { lobby_id: lobbyId, user_id: snowflake },
-    handler: async ({ lobby_id, user_id }) => {
-      await client.rest.delete(import_discord12.Routes.lobbyMember(lobby_id, user_id));
-      return `Removed ${user_id} from lobby ${lobby_id}.`;
-    }
-  }),
-  defineTool({
-    name: "bulk_update_lobby_members",
-    title: "Bulk update lobby members",
-    description: "Add, update or remove up to 25 lobby members in one call (set remove_member true to remove).",
-    access: "write",
-    input: {
-      lobby_id: lobbyId,
-      members: external_exports.array(
-        external_exports.object({
-          id: snowflake,
-          metadata: freeObject.optional(),
-          flags: external_exports.number().int().optional(),
-          remove_member: external_exports.boolean().optional()
-        })
-      ).min(1).max(25)
-    },
-    handler: async ({ lobby_id, members: members2 }) => client.rest.post(import_discord12.Routes.lobbyMembersBulk(lobby_id), { body: members2 })
-  }),
-  defineTool({
-    name: "create_lobby_member_invite",
-    title: "Create lobby invite",
-    description: "Create an invite for a lobby member (defaults to the bot).",
-    access: "write",
-    input: { lobby_id: lobbyId, user_id: snowflake.optional() },
-    handler: async ({ lobby_id, user_id }) => client.rest.post(import_discord12.Routes.lobbyMemberInvites(lobby_id, user_id ?? "@me"))
-  }),
-  defineTool({
-    name: "link_lobby_channel",
-    title: "Link lobby to channel",
-    description: "Link a lobby to a guild text channel, or unlink it by omitting channel_id.",
-    access: "write",
-    input: { lobby_id: lobbyId, channel_id: snowflake.optional() },
-    handler: async ({ lobby_id, channel_id }) => client.rest.patch(import_discord12.Routes.lobbyChannelLinking(lobby_id), { body: { channel_id } })
-  }),
-  defineTool({
-    name: "list_lobby_messages",
-    title: "List lobby messages",
-    description: "Read the recent messages of a lobby.",
-    access: "read",
-    untrusted: true,
-    input: { lobby_id: lobbyId, limit: external_exports.number().int().min(1).max(200).default(50) },
-    handler: async ({ lobby_id, limit }) => client.rest.get(import_discord12.Routes.lobbyMessages(lobby_id), { query: queryOf({ limit }) })
-  }),
-  defineTool({
-    name: "send_lobby_message",
-    title: "Send lobby message",
-    description: "Send a message to a lobby.",
-    access: "write",
-    input: { lobby_id: lobbyId, content: external_exports.string().min(1).max(2e3), metadata: freeObject.optional() },
-    handler: async ({ lobby_id, ...body }) => client.rest.post(import_discord12.Routes.lobbyMessages(lobby_id), { body })
-  }),
-  defineTool({
-    name: "set_lobby_message_moderation_metadata",
-    title: "Set lobby message moderation metadata",
-    description: "Attach moderation metadata (string key/values) to a lobby message.",
-    access: "write",
-    input: { lobby_id: lobbyId, message_id: snowflake, metadata: freeObject },
-    handler: async ({ lobby_id, message_id, metadata }) => client.rest.put(import_discord12.Routes.lobbyMessageModerationMetadata(lobby_id, message_id), { body: metadata })
-  })
+
+// src/tools/extended/bulk-update-lobby-members.ts
+var bulkUpdateLobbyMembersTool = ({ client }) => defineTool({
+  name: "bulk_update_lobby_members",
+  title: "Bulk update lobby members",
+  description: "Add, update or remove up to 25 lobby members in one call (set remove_member true to remove).",
+  access: "write",
+  input: {
+    lobby_id: lobbyId,
+    members: external_exports.array(
+      external_exports.object({
+        id: snowflake,
+        metadata: freeObject.optional(),
+        flags: external_exports.number().int().optional(),
+        remove_member: external_exports.boolean().optional()
+      })
+    ).min(1).max(25)
+  },
+  handler: async ({ lobby_id, members: members2 }) => client.rest.post(import_discord65.Routes.lobbyMembersBulk(lobby_id), { body: members2 })
+});
+
+// src/tools/extended/create-guild.ts
+var import_discord66 = __toESM(require_src(), 1);
+var createGuildTool = ({ client }) => defineTool({
+  name: "create_guild",
+  title: "Create guild",
+  description: "Create a new guild owned by the bot (only possible while the bot is in fewer than 10 guilds).",
+  access: "write",
+  input: { name: external_exports.string().min(2).max(100) },
+  handler: async ({ name }) => client.rest.post(import_discord66.Routes.guilds(), { body: { name } })
+});
+
+// src/tools/extended/create-lobby.ts
+var import_discord67 = __toESM(require_src(), 1);
+var createLobbyTool = ({ client }) => defineTool({
+  name: "create_lobby",
+  title: "Create lobby",
+  description: "Create a lobby (Social SDK) with optional metadata, initial members and idle timeout.",
+  access: "write",
+  input: {
+    metadata: freeObject.optional().describe("String key/value metadata."),
+    members: external_exports.array(external_exports.object({ id: snowflake, metadata: freeObject.optional(), flags: external_exports.number().int().optional() })).max(25).optional(),
+    idle_timeout_seconds: external_exports.number().int().min(5).max(604800).optional()
+  },
+  handler: async (body) => client.rest.post(import_discord67.Routes.lobbies(), { body })
+});
+
+// src/tools/extended/create-lobby-member-invite.ts
+var import_discord68 = __toESM(require_src(), 1);
+var createLobbyMemberInviteTool = ({ client }) => defineTool({
+  name: "create_lobby_member_invite",
+  title: "Create lobby invite",
+  description: "Create an invite for a lobby member (defaults to the bot).",
+  access: "write",
+  input: { lobby_id: lobbyId, user_id: snowflake.optional() },
+  handler: async ({ lobby_id, user_id }) => client.rest.post(import_discord68.Routes.lobbyMemberInvites(lobby_id, user_id ?? "@me"))
+});
+
+// src/tools/extended/delete-guild.ts
+var import_discord69 = __toESM(require_src(), 1);
+var deleteGuildTool = ({ client }) => defineTool({
+  name: "delete_guild",
+  title: "Delete guild",
+  description: "Permanently delete a guild. Only works when the bot is the guild's owner. This cannot be undone.",
+  access: "destructive",
+  input: { guild_id: snowflake },
+  handler: async ({ guild_id }) => {
+    await client.rest.delete(import_discord69.Routes.guild(guild_id));
+    return `Deleted guild ${guild_id}.`;
+  }
+});
+
+// src/tools/extended/delete-integration.ts
+var import_discord70 = __toESM(require_src(), 1);
+var deleteIntegrationTool = ({ client, resolve }) => defineTool({
+  name: "delete_integration",
+  title: "Delete integration",
+  description: "Remove an integration (and its bot or connection) from a guild.",
+  access: "destructive",
+  input: { guild_id: guildIdField, integration_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, integration_id, reason }) => {
+    await client.rest.delete(import_discord70.Routes.guildIntegration(resolve.guild(guild_id).id, integration_id), { reason });
+    return `Deleted integration ${integration_id}.`;
+  }
+});
+
+// src/tools/extended/delete-lobby.ts
+var import_discord71 = __toESM(require_src(), 1);
+var deleteLobbyTool = ({ client }) => defineTool({
+  name: "delete_lobby",
+  title: "Delete lobby",
+  description: "Delete a lobby.",
+  access: "destructive",
+  input: { lobby_id: lobbyId },
+  handler: async ({ lobby_id }) => {
+    await client.rest.delete(import_discord71.Routes.lobby(lobby_id));
+    return `Deleted lobby ${lobby_id}.`;
+  }
+});
+
+// src/tools/extended/edit-lobby.ts
+var import_discord72 = __toESM(require_src(), 1);
+var editLobbyTool = ({ client }) => defineTool({
+  name: "edit_lobby",
+  title: "Edit lobby",
+  description: "Edit a lobby's metadata, members or idle timeout.",
+  access: "write",
+  input: {
+    lobby_id: lobbyId,
+    metadata: freeObject.nullable().optional(),
+    members: external_exports.array(external_exports.object({ id: snowflake, metadata: freeObject.optional(), flags: external_exports.number().int().optional() })).max(25).optional(),
+    idle_timeout_seconds: external_exports.number().int().min(5).max(604800).optional()
+  },
+  handler: async ({ lobby_id, ...body }) => client.rest.patch(import_discord72.Routes.lobby(lobby_id), { body })
+});
+
+// src/tools/extended/get-activity-instance.ts
+var import_discord73 = __toESM(require_src(), 1);
+var getActivityInstanceTool = ({ client }) => defineTool({
+  name: "get_activity_instance",
+  title: "Get activity instance",
+  description: "Read a running instance of the application's embedded activity.",
+  access: "read",
+  input: { instance_id: external_exports.string().min(1) },
+  handler: async ({ instance_id }) => client.rest.get(import_discord73.Routes.applicationActivityInstance(client.application.id, instance_id))
+});
+
+// src/tools/extended/get-channel-permissions-for-member.ts
+var import_discord74 = __toESM(require_src(), 1);
+var getChannelPermissionsForMemberTool = ({ client }) => defineTool({
+  name: "get_channel_permissions_for_member",
+  title: "Get computed channel permissions of a member",
+  description: "Ask Discord for the permissions a member effectively has in a channel (overwrites applied).",
+  access: "read",
+  input: { channel_id: snowflake, user_id: snowflake },
+  handler: async ({ channel_id, user_id }) => client.rest.get(import_discord74.Routes.channelPermissionsMember(channel_id, user_id))
+});
+
+// src/tools/extended/get-channel-permissions-for-role.ts
+var import_discord75 = __toESM(require_src(), 1);
+var getChannelPermissionsForRoleTool = ({ client }) => defineTool({
+  name: "get_channel_permissions_for_role",
+  title: "Get computed channel permissions of a role",
+  description: "Ask Discord for the permissions a role effectively has in a channel (overwrites applied).",
+  access: "read",
+  input: { channel_id: snowflake, role_id: snowflake },
+  handler: async ({ channel_id, role_id }) => client.rest.get(import_discord75.Routes.channelPermissionsRole(channel_id, role_id))
+});
+
+// src/tools/extended/get-gateway-url.ts
+var import_discord76 = __toESM(require_src(), 1);
+var getGatewayUrlTool = ({ client }) => defineTool({
+  name: "get_gateway_url",
+  title: "Get gateway URL",
+  description: "Read the WebSocket gateway URL (no authentication needed).",
+  access: "read",
+  input: {},
+  handler: async () => client.rest.get(import_discord76.Routes.gateway())
+});
+
+// src/tools/extended/get-guild-permissions-for-member.ts
+var import_discord77 = __toESM(require_src(), 1);
+var getGuildPermissionsForMemberTool = ({ client, resolve }) => defineTool({
+  name: "get_guild_permissions_for_member",
+  title: "Get computed guild permissions of a member",
+  description: "Ask Discord for the permissions a member effectively has in the guild (roles resolved).",
+  access: "read",
+  input: { guild_id: guildIdField, user_id: snowflake },
+  handler: async ({ guild_id, user_id }) => client.rest.get(import_discord77.Routes.guildPermissionsMember(resolve.guild(guild_id).id, user_id))
+});
+
+// src/tools/extended/get-guild-permissions-for-role.ts
+var import_discord78 = __toESM(require_src(), 1);
+var getGuildPermissionsForRoleTool = ({ client, resolve }) => defineTool({
+  name: "get_guild_permissions_for_role",
+  title: "Get computed guild permissions of a role",
+  description: "Ask Discord for the permissions granted by a role in the guild.",
+  access: "read",
+  input: { guild_id: guildIdField, role_id: snowflake },
+  handler: async ({ guild_id, role_id }) => client.rest.get(import_discord78.Routes.guildPermissionsRole(resolve.guild(guild_id).id, role_id))
+});
+
+// src/tools/extended/get-invite-target-users.ts
+var import_discord79 = __toESM(require_src(), 1);
+var getInviteTargetUsersTool = ({ client }) => defineTool({
+  name: "get_invite_target_users",
+  title: "Get invite target users",
+  description: "Read the list of users allowed to use a targeted invite.",
+  access: "read",
+  input: { code: external_exports.string().min(1) },
+  handler: async ({ code }) => client.rest.get(import_discord79.Routes.inviteTargetUsers(code))
+});
+
+// src/tools/extended/get-lobby.ts
+var import_discord80 = __toESM(require_src(), 1);
+var getLobbyTool = ({ client }) => defineTool({
+  name: "get_lobby",
+  title: "Get lobby",
+  description: "Read a lobby.",
+  access: "read",
+  input: { lobby_id: lobbyId },
+  handler: async ({ lobby_id }) => client.rest.get(import_discord80.Routes.lobby(lobby_id))
+});
+
+// src/tools/extended/get-sku-subscription.ts
+var import_discord81 = __toESM(require_src(), 1);
+var getSkuSubscriptionTool = ({ client }) => defineTool({
+  name: "get_sku_subscription",
+  title: "Get SKU subscription",
+  description: "Read one subscription of a SKU.",
+  access: "read",
+  input: { sku_id: snowflake, subscription_id: snowflake },
+  handler: async ({ sku_id, subscription_id }) => client.rest.get(import_discord81.Routes.skuSubscription(sku_id, subscription_id))
+});
+
+// src/tools/extended/get-sticker-pack.ts
+var import_discord82 = __toESM(require_src(), 1);
+var getStickerPackTool = ({ client }) => defineTool({
+  name: "get_sticker_pack",
+  title: "Get sticker pack",
+  description: "Get one standard sticker pack by id.",
+  access: "read",
+  input: { pack_id: snowflake },
+  handler: async ({ pack_id }) => client.rest.get(import_discord82.Routes.stickerPack(pack_id))
+});
+
+// src/tools/extended/get-voice-state.ts
+var import_discord83 = __toESM(require_src(), 1);
+var getVoiceStateTool = ({ client, resolve }) => defineTool({
+  name: "get_voice_state",
+  title: "Get voice state",
+  description: "Read the voice state of a user (or of the bot when user_id is omitted) in a guild.",
+  access: "read",
+  input: { guild_id: guildIdField, user_id: snowflake.optional() },
+  handler: async ({ guild_id, user_id }) => client.rest.get(import_discord83.Routes.guildVoiceState(resolve.guild(guild_id).id, user_id ?? "@me"))
+});
+
+// src/tools/extended/link-lobby-channel.ts
+var import_discord84 = __toESM(require_src(), 1);
+var linkLobbyChannelTool = ({ client }) => defineTool({
+  name: "link_lobby_channel",
+  title: "Link lobby to channel",
+  description: "Link a lobby to a guild text channel, or unlink it by omitting channel_id.",
+  access: "write",
+  input: { lobby_id: lobbyId, channel_id: snowflake.optional() },
+  handler: async ({ lobby_id, channel_id }) => client.rest.patch(import_discord84.Routes.lobbyChannelLinking(lobby_id), { body: { channel_id } })
+});
+
+// src/tools/extended/list-joined-private-archived-threads.ts
+var import_discord85 = __toESM(require_src(), 1);
+var listJoinedPrivateArchivedThreadsTool = ({ client }) => defineTool({
+  name: "list_joined_private_archived_threads",
+  title: "List joined private archived threads",
+  description: "List archived private threads of a channel that the bot has joined.",
+  access: "read",
+  input: { channel_id: snowflake, limit: external_exports.number().int().min(1).max(100).default(50) },
+  handler: async ({ channel_id, limit }) => client.rest.get(import_discord85.Routes.channelJoinedArchivedThreads(channel_id), { query: queryOf({ limit }) })
+});
+
+// src/tools/extended/list-lobby-messages.ts
+var import_discord86 = __toESM(require_src(), 1);
+var listLobbyMessagesTool = ({ client }) => defineTool({
+  name: "list_lobby_messages",
+  title: "List lobby messages",
+  description: "Read the recent messages of a lobby.",
+  access: "read",
+  untrusted: true,
+  input: { lobby_id: lobbyId, limit: external_exports.number().int().min(1).max(200).default(50) },
+  handler: async ({ lobby_id, limit }) => client.rest.get(import_discord86.Routes.lobbyMessages(lobby_id), { query: queryOf({ limit }) })
+});
+
+// src/tools/extended/list-poll-answer-voters.ts
+var import_discord87 = __toESM(require_src(), 1);
+var listPollAnswerVotersTool = ({ client }) => defineTool({
+  name: "list_poll_answer_voters",
+  title: "List poll answer voters",
+  description: "List the users who voted for one answer of a poll (answer ids come from get_poll_results).",
+  access: "read",
+  input: {
+    channel_id: snowflake,
+    message_id: snowflake,
+    answer_id: external_exports.number().int().min(1),
+    limit: external_exports.number().int().min(1).max(100).default(25)
+  },
+  handler: async ({ channel_id, message_id, answer_id, limit }) => client.rest.get(import_discord87.Routes.pollAnswerVoters(channel_id, message_id, answer_id), { query: queryOf({ limit }) })
+});
+
+// src/tools/extended/list-sku-subscriptions.ts
+var import_discord88 = __toESM(require_src(), 1);
+var listSkuSubscriptionsTool = ({ client }) => defineTool({
+  name: "list_sku_subscriptions",
+  title: "List SKU subscriptions",
+  description: "List the subscriptions of a SKU of the application, optionally for one user.",
+  access: "read",
+  input: {
+    sku_id: snowflake,
+    user_id: snowflake.optional(),
+    limit: external_exports.number().int().min(1).max(100).default(50)
+  },
+  handler: async ({ sku_id, user_id, limit }) => client.rest.get(import_discord88.Routes.skuSubscriptions(sku_id), { query: queryOf({ user_id, limit }) })
+});
+
+// src/tools/extended/remove-invite-target-user.ts
+var import_discord89 = __toESM(require_src(), 1);
+var removeInviteTargetUserTool = ({ client }) => defineTool({
+  name: "remove_invite_target_user",
+  title: "Remove invite target user",
+  description: "Stop allowing a user to use a targeted invite.",
+  access: "write",
+  input: { code: external_exports.string().min(1), user_id: snowflake },
+  handler: async ({ code, user_id }) => {
+    await client.rest.delete(import_discord89.Routes.inviteTargetUser(code, user_id));
+    return `Removed ${user_id} from invite ${code}.`;
+  }
+});
+
+// src/tools/extended/remove-lobby-member.ts
+var import_discord90 = __toESM(require_src(), 1);
+var removeLobbyMemberTool = ({ client }) => defineTool({
+  name: "remove_lobby_member",
+  title: "Remove lobby member",
+  description: "Remove a user from a lobby.",
+  access: "destructive",
+  input: { lobby_id: lobbyId, user_id: snowflake },
+  handler: async ({ lobby_id, user_id }) => {
+    await client.rest.delete(import_discord90.Routes.lobbyMember(lobby_id, user_id));
+    return `Removed ${user_id} from lobby ${lobby_id}.`;
+  }
+});
+
+// src/tools/extended/search-guild-messages.ts
+var import_discord91 = __toESM(require_src(), 1);
+var searchGuildMessagesTool = ({ client, resolve }) => defineTool({
+  name: "search_guild_messages",
+  title: "Search guild messages",
+  description: "Server-side message search across a guild (when available to the bot). Filters are optional.",
+  access: "read",
+  untrusted: true,
+  input: {
+    guild_id: guildIdField,
+    content: external_exports.string().min(1).optional(),
+    author_id: snowflake.optional(),
+    channel_id: snowflake.optional(),
+    limit: external_exports.number().int().min(1).max(25).default(25),
+    offset: external_exports.number().int().min(0).optional()
+  },
+  handler: async ({ guild_id, ...filters }) => client.rest.get(import_discord91.Routes.guildMessagesSearch(resolve.guild(guild_id).id), { query: queryOf(filters) })
+});
+
+// src/tools/extended/send-lobby-message.ts
+var import_discord92 = __toESM(require_src(), 1);
+var sendLobbyMessageTool = ({ client }) => defineTool({
+  name: "send_lobby_message",
+  title: "Send lobby message",
+  description: "Send a message to a lobby.",
+  access: "write",
+  input: { lobby_id: lobbyId, content: external_exports.string().min(1).max(2e3), metadata: freeObject.optional() },
+  handler: async ({ lobby_id, ...body }) => client.rest.post(import_discord92.Routes.lobbyMessages(lobby_id), { body })
+});
+
+// src/tools/extended/set-lobby-member.ts
+var import_discord93 = __toESM(require_src(), 1);
+var setLobbyMemberTool = ({ client }) => defineTool({
+  name: "set_lobby_member",
+  title: "Add or update lobby member",
+  description: "Add a user to a lobby or update their metadata and flags.",
+  access: "write",
+  input: {
+    lobby_id: lobbyId,
+    user_id: snowflake,
+    metadata: freeObject.optional(),
+    flags: external_exports.number().int().optional()
+  },
+  handler: async ({ lobby_id, user_id, ...body }) => client.rest.put(import_discord93.Routes.lobbyMember(lobby_id, user_id), { body })
+});
+
+// src/tools/extended/set-lobby-message-moderation-metadata.ts
+var import_discord94 = __toESM(require_src(), 1);
+var setLobbyMessageModerationMetadataTool = ({ client }) => defineTool({
+  name: "set_lobby_message_moderation_metadata",
+  title: "Set lobby message moderation metadata",
+  description: "Attach moderation metadata (string key/values) to a lobby message.",
+  access: "write",
+  input: { lobby_id: lobbyId, message_id: snowflake, metadata: freeObject },
+  handler: async ({ lobby_id, message_id, metadata }) => client.rest.put(import_discord94.Routes.lobbyMessageModerationMetadata(lobby_id, message_id), { body: metadata })
+});
+
+// src/tools/extended/set-stage-voice-state.ts
+var import_discord95 = __toESM(require_src(), 1);
+var setStageVoiceStateTool = ({ client, resolve }) => defineTool({
+  name: "set_stage_voice_state",
+  title: "Set stage speaker state",
+  description: "In a stage channel: let a user speak (suppress false) or move them back to the audience (suppress true). The user must already be connected to the stage. Omit user_id to change the bot itself.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    channel_id: snowflake.describe("The stage channel."),
+    user_id: snowflake.optional(),
+    suppress: external_exports.boolean()
+  },
+  handler: async ({ guild_id, channel_id, user_id, suppress }) => {
+    await client.rest.patch(import_discord95.Routes.guildVoiceState(resolve.guild(guild_id).id, user_id ?? "@me"), {
+      body: { channel_id, suppress }
+    });
+    return suppress ? "Moved to the audience." : "Allowed to speak.";
+  }
+});
+
+// src/tools/extended/index.ts
+var extendedTools = (context) => [
+  getGuildPermissionsForMemberTool(context),
+  getGuildPermissionsForRoleTool(context),
+  getChannelPermissionsForMemberTool(context),
+  getChannelPermissionsForRoleTool(context),
+  searchGuildMessagesTool(context),
+  listPollAnswerVotersTool(context),
+  listJoinedPrivateArchivedThreadsTool(context),
+  getVoiceStateTool(context),
+  setStageVoiceStateTool(context),
+  deleteIntegrationTool(context),
+  getStickerPackTool(context),
+  createGuildTool(context),
+  deleteGuildTool(context),
+  getGatewayUrlTool(context),
+  getInviteTargetUsersTool(context),
+  addInviteTargetUserTool(context),
+  removeInviteTargetUserTool(context),
+  listSkuSubscriptionsTool(context),
+  getSkuSubscriptionTool(context),
+  getActivityInstanceTool(context),
+  createLobbyTool(context),
+  getLobbyTool(context),
+  editLobbyTool(context),
+  deleteLobbyTool(context),
+  setLobbyMemberTool(context),
+  removeLobbyMemberTool(context),
+  bulkUpdateLobbyMembersTool(context),
+  createLobbyMemberInviteTool(context),
+  linkLobbyChannelTool(context),
+  listLobbyMessagesTool(context),
+  sendLobbyMessageTool(context),
+  setLobbyMessageModerationMetadataTool(context)
 ];
 
-// src/tools/guilds.ts
-var import_discord13 = __toESM(require_src(), 1);
-var LOCALES = Object.values(import_discord13.Locale);
+// src/tools/guilds/create-template.ts
+var createTemplateTool = ({ resolve }) => defineTool({
+  name: "create_template",
+  title: "Create guild template",
+  description: "Create a shareable template of the guild's structure (channels, roles, settings).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(1).max(100),
+    description: external_exports.string().max(120).optional()
+  },
+  handler: async ({ guild_id, name, description }) => {
+    const template = await resolve.guild(guild_id).createTemplate(name, description);
+    return { code: template.code, name: template.name, url: template.url };
+  }
+});
+
+// src/tools/guilds/delete-template.ts
+var deleteTemplateTool = ({ resolve }) => defineTool({
+  name: "delete_template",
+  title: "Delete guild template",
+  description: "Delete a guild template.",
+  access: "destructive",
+  input: { guild_id: guildIdField, code: external_exports.string().min(1) },
+  handler: async ({ guild_id, code }) => {
+    const template = (await resolve.guild(guild_id).fetchTemplates()).get(code);
+    if (!template) throw new ToolError(`Template ${code} not found.`);
+    await template.delete();
+    return `Deleted template ${code}.`;
+  }
+});
+
+// src/tools/guilds/shared.ts
+var import_discord96 = __toESM(require_src(), 1);
+var MUTABLE_FEATURES = [
+  import_discord96.GuildFeature.Discoverable,
+  import_discord96.GuildFeature.InvitesDisabled,
+  import_discord96.GuildFeature.RaidAlertsDisabled
+];
+var LOCALES = Object.values(import_discord96.Locale);
 var VERIFICATION_LEVELS = {
-  none: import_discord13.GuildVerificationLevel.None,
-  low: import_discord13.GuildVerificationLevel.Low,
-  medium: import_discord13.GuildVerificationLevel.Medium,
-  high: import_discord13.GuildVerificationLevel.High,
-  very_high: import_discord13.GuildVerificationLevel.VeryHigh
+  none: import_discord96.GuildVerificationLevel.None,
+  low: import_discord96.GuildVerificationLevel.Low,
+  medium: import_discord96.GuildVerificationLevel.Medium,
+  high: import_discord96.GuildVerificationLevel.High,
+  very_high: import_discord96.GuildVerificationLevel.VeryHigh
 };
 var NOTIFICATION_LEVELS = {
-  all_messages: import_discord13.GuildDefaultMessageNotifications.AllMessages,
-  only_mentions: import_discord13.GuildDefaultMessageNotifications.OnlyMentions
+  all_messages: import_discord96.GuildDefaultMessageNotifications.AllMessages,
+  only_mentions: import_discord96.GuildDefaultMessageNotifications.OnlyMentions
 };
 var CONTENT_FILTERS = {
-  disabled: import_discord13.GuildExplicitContentFilter.Disabled,
-  members_without_roles: import_discord13.GuildExplicitContentFilter.MembersWithoutRoles,
-  all_members: import_discord13.GuildExplicitContentFilter.AllMembers
+  disabled: import_discord96.GuildExplicitContentFilter.Disabled,
+  members_without_roles: import_discord96.GuildExplicitContentFilter.MembersWithoutRoles,
+  all_members: import_discord96.GuildExplicitContentFilter.AllMembers
 };
-var guildTools = ({ resolve }) => [
-  defineTool({
-    name: "list_guilds",
-    title: "List guilds",
-    description: "List the Discord guilds (servers) the bot is a member of.",
-    access: "read",
-    input: {},
-    handler: async () => resolve.visibleGuilds().map(serializeGuild)
-  }),
-  defineTool({
-    name: "get_guild_info",
-    title: "Get guild info",
-    description: "Get details about a guild: owner, member count, counts of channels and roles.",
-    access: "read",
-    untrusted: true,
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => {
-      const guild = resolve.guild(guild_id);
-      return {
-        ...serializeGuild(guild),
-        channel_count: guild.channels.cache.size,
-        role_count: guild.roles.cache.size,
-        premium_tier: guild.premiumTier,
-        verification_level: guild.verificationLevel,
-        preferred_locale: guild.preferredLocale,
-        features: guild.features
-      };
-    }
-  }),
-  defineTool({
-    name: "edit_guild",
-    title: "Edit guild",
-    description: "Change guild settings: name, description, images (by URL, null removes), moderation levels, AFK, system/rules/updates channels and locale. Omitted fields are left unchanged.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(2).max(100).optional(),
-      description: external_exports.string().max(120).nullable().optional(),
-      icon_url: external_exports.url().nullable().optional(),
-      banner_url: external_exports.url().nullable().optional(),
-      splash_url: external_exports.url().nullable().optional(),
-      verification_level: external_exports.enum(["none", "low", "medium", "high", "very_high"]).optional(),
-      default_notifications: external_exports.enum(["all_messages", "only_mentions"]).optional(),
-      explicit_content_filter: external_exports.enum(["disabled", "members_without_roles", "all_members"]).optional(),
-      afk_channel_id: snowflake.nullable().optional(),
-      afk_timeout_seconds: external_exports.union([external_exports.literal(60), external_exports.literal(300), external_exports.literal(900), external_exports.literal(1800), external_exports.literal(3600)]).optional(),
-      system_channel_id: snowflake.nullable().optional(),
-      rules_channel_id: snowflake.nullable().optional(),
-      public_updates_channel_id: snowflake.nullable().optional(),
-      preferred_locale: external_exports.enum(LOCALES).optional().describe("Discord locale code such as en-US or fr."),
-      reason: reasonField
-    },
-    handler: async (args) => {
-      const guild = await resolve.guild(args.guild_id).edit({
-        name: args.name,
-        description: args.description,
-        icon: args.icon_url,
-        banner: args.banner_url,
-        splash: args.splash_url,
-        verificationLevel: args.verification_level && VERIFICATION_LEVELS[args.verification_level],
-        defaultMessageNotifications: args.default_notifications && NOTIFICATION_LEVELS[args.default_notifications],
-        explicitContentFilter: args.explicit_content_filter && CONTENT_FILTERS[args.explicit_content_filter],
-        afkChannel: args.afk_channel_id,
-        afkTimeout: args.afk_timeout_seconds,
-        systemChannel: args.system_channel_id,
-        rulesChannel: args.rules_channel_id,
-        publicUpdatesChannel: args.public_updates_channel_id,
-        preferredLocale: args.preferred_locale,
-        reason: args.reason
-      });
-      return serializeGuild(guild);
-    }
-  }),
-  defineTool({
-    name: "get_audit_log",
-    title: "Get audit log",
-    description: "Read recent audit log entries (who did what). Optionally filter by acting user. Requires the View Audit Log permission.",
-    access: "read",
-    untrusted: true,
-    input: {
-      guild_id: guildIdField,
-      user_id: snowflake.optional().describe("Only entries performed by this user."),
-      limit: external_exports.number().int().min(1).max(100).default(25)
-    },
-    handler: async ({ guild_id, user_id, limit }) => {
-      const logs = await resolve.guild(guild_id).fetchAuditLogs({ limit, user: user_id });
-      return logs.entries.map((entry) => ({
-        id: entry.id,
-        action: import_discord13.AuditLogEvent[entry.action],
-        executor_id: entry.executorId,
-        target_id: entry.targetId,
-        reason: entry.reason,
-        created_at: entry.createdAt.toISOString()
-      }));
-    }
-  }),
-  defineTool({
-    name: "prune_members",
-    title: "Prune inactive members",
-    description: "Kick members who have been inactive for N days and have no roles. Runs as a dry run by default and only reports how many members would be removed.",
-    access: "destructive",
-    input: {
-      guild_id: guildIdField,
-      days: external_exports.number().int().min(1).max(30),
-      dry_run: external_exports.boolean().default(true),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, days, dry_run, reason }) => {
-      const count = await resolve.guild(guild_id).members.prune({ days, dry: dry_run, reason });
-      return dry_run ? `${count} members would be pruned (dry run).` : `Pruned ${count} members.`;
-    }
-  }),
-  defineTool({
-    name: "get_vanity_url",
-    title: "Get vanity URL",
-    description: "Get the guild's vanity invite code and its use count (requires the Manage Guild permission).",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => resolve.guild(guild_id).fetchVanityData()
-  }),
-  defineTool({
-    name: "list_integrations",
-    title: "List integrations",
-    description: "List the integrations (bots, Twitch, YouTube...) connected to a guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => (await resolve.guild(guild_id).fetchIntegrations()).map((integration) => ({
-      id: integration.id,
-      name: integration.name,
-      type: integration.type,
-      enabled: integration.enabled
-    }))
-  }),
-  defineTool({
-    name: "get_welcome_screen",
-    title: "Get welcome screen",
-    description: "Read the welcome screen of a community guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => {
-      const screen = await resolve.guild(guild_id).fetchWelcomeScreen();
-      return {
-        enabled: screen.enabled,
-        description: screen.description,
-        channels: screen.welcomeChannels.map((entry) => ({
-          channel_id: entry.channelId,
-          description: entry.description,
-          emoji: entry.emoji?.name ?? null
-        }))
-      };
-    }
-  }),
-  defineTool({
-    name: "edit_welcome_screen",
-    title: "Edit welcome screen",
-    description: "Enable/disable and edit the welcome screen of a community guild. welcome_channels replaces the whole list.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      enabled: external_exports.boolean().optional(),
-      description: external_exports.string().max(140).optional(),
-      welcome_channels: external_exports.array(
-        external_exports.object({
-          channel_id: snowflake,
-          description: external_exports.string().min(1).max(50),
-          emoji: external_exports.string().optional().describe("Unicode emoji.")
-        })
-      ).max(5).optional()
-    },
-    handler: async ({ guild_id, enabled, description, welcome_channels }) => {
-      const screen = await resolve.guild(guild_id).editWelcomeScreen({
-        enabled,
-        description,
-        welcomeChannels: welcome_channels?.map((entry) => ({
-          channel: entry.channel_id,
-          description: entry.description,
-          emoji: entry.emoji
-        }))
-      });
-      return { enabled: screen.enabled, description: screen.description };
-    }
-  }),
-  defineTool({
-    name: "list_templates",
-    title: "List guild templates",
-    description: "List the templates created from this guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => (await resolve.guild(guild_id).fetchTemplates()).map((template) => ({
-      code: template.code,
-      name: template.name,
-      description: template.description,
-      usage_count: template.usageCount,
-      url: template.url
-    }))
-  }),
-  defineTool({
-    name: "create_template",
-    title: "Create guild template",
-    description: "Create a shareable template of the guild's structure (channels, roles, settings).",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(1).max(100),
-      description: external_exports.string().max(120).optional()
-    },
-    handler: async ({ guild_id, name, description }) => {
-      const template = await resolve.guild(guild_id).createTemplate(name, description);
-      return { code: template.code, name: template.name, url: template.url };
-    }
-  }),
-  defineTool({
-    name: "sync_template",
-    title: "Sync guild template",
-    description: "Update a template so it reflects the guild's current structure.",
-    access: "write",
-    input: { guild_id: guildIdField, code: external_exports.string().min(1) },
-    handler: async ({ guild_id, code }) => {
-      const template = (await resolve.guild(guild_id).fetchTemplates()).get(code);
-      if (!template) throw new ToolError(`Template ${code} not found.`);
-      const synced = await template.sync();
-      return { code: synced.code, name: synced.name, url: synced.url };
-    }
-  }),
-  defineTool({
-    name: "delete_template",
-    title: "Delete guild template",
-    description: "Delete a guild template.",
-    access: "destructive",
-    input: { guild_id: guildIdField, code: external_exports.string().min(1) },
-    handler: async ({ guild_id, code }) => {
-      const template = (await resolve.guild(guild_id).fetchTemplates()).get(code);
-      if (!template) throw new ToolError(`Template ${code} not found.`);
-      await template.delete();
-      return `Deleted template ${code}.`;
-    }
-  }),
-  defineTool({
-    name: "leave_guild",
-    title: "Leave guild",
-    description: "Make the bot leave a guild. It can only come back with a new invite.",
-    access: "destructive",
-    input: { guild_id: snowflake },
-    handler: async ({ guild_id }) => {
-      const guild = resolve.guild(guild_id);
-      await guild.leave();
-      return `Left guild ${guild.name}.`;
-    }
-  })
-];
 
-// src/tools/invites.ts
-var inviteTools = ({ resolve }) => [
-  defineTool({
-    name: "list_invites",
-    title: "List invites",
-    description: "List the active invites of a guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => {
-      const invites = await resolve.guild(guild_id).invites.fetch();
-      return invites.map(serializeInvite);
-    }
-  }),
-  defineTool({
-    name: "create_invite",
-    title: "Create invite",
-    description: "Create an invite link for a channel.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      max_age_seconds: external_exports.number().int().min(0).max(604800).default(86400).describe("0 means never expires."),
-      max_uses: external_exports.number().int().min(0).max(100).default(0).describe("0 means unlimited."),
-      temporary: external_exports.boolean().default(false).describe("Members are removed when they disconnect unless given a role."),
-      reason: reasonField
-    },
-    handler: async ({ channel_id, max_age_seconds, max_uses, temporary, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      if (!("createInvite" in channel)) {
-        throw new ToolError(`Channel ${channel.name} does not support invites.`);
-      }
-      const invite = await channel.createInvite({
-        maxAge: max_age_seconds,
-        maxUses: max_uses,
-        temporary,
-        reason
-      });
-      return serializeInvite(invite);
-    }
-  }),
-  defineTool({
-    name: "delete_invite",
-    title: "Delete invite",
-    description: "Revoke an invite by its code.",
-    access: "destructive",
-    input: { guild_id: guildIdField, code: external_exports.string().min(1), reason: reasonField },
-    handler: async ({ guild_id, code, reason }) => {
-      await resolve.guild(guild_id).invites.delete(code, reason);
-      return `Deleted invite ${code}.`;
-    }
-  })
-];
+// src/tools/guilds/edit-guild.ts
+var editGuildTool = ({ resolve }) => defineTool({
+  name: "edit_guild",
+  title: "Edit guild",
+  description: "Change guild settings: name, description, images (by URL, null removes), moderation levels, AFK, system/rules/updates/safety-alert channels, locale, boost bar, and the switchable features (discoverable, invites disabled, raid alerts disabled). Omitted fields are left unchanged.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(2).max(100).optional(),
+    description: external_exports.string().max(120).nullable().optional(),
+    icon_url: external_exports.url().nullable().optional(),
+    banner_url: external_exports.url().nullable().optional(),
+    splash_url: external_exports.url().nullable().optional(),
+    verification_level: external_exports.enum(["none", "low", "medium", "high", "very_high"]).optional(),
+    default_notifications: external_exports.enum(["all_messages", "only_mentions"]).optional(),
+    explicit_content_filter: external_exports.enum(["disabled", "members_without_roles", "all_members"]).optional(),
+    afk_channel_id: snowflake.nullable().optional(),
+    afk_timeout_seconds: external_exports.union([external_exports.literal(60), external_exports.literal(300), external_exports.literal(900), external_exports.literal(1800), external_exports.literal(3600)]).optional(),
+    system_channel_id: snowflake.nullable().optional(),
+    rules_channel_id: snowflake.nullable().optional(),
+    public_updates_channel_id: snowflake.nullable().optional(),
+    preferred_locale: external_exports.enum(LOCALES).optional().describe("Discord locale code such as en-US or fr."),
+    premium_progress_bar_enabled: external_exports.boolean().optional().describe("Show the boost progress bar."),
+    safety_alerts_channel_id: snowflake.nullable().optional().describe("Channel that receives raid and safety alerts."),
+    enable_features: external_exports.array(external_exports.enum(MUTABLE_FEATURES)).optional().describe("Turn these guild features on."),
+    disable_features: external_exports.array(external_exports.enum(MUTABLE_FEATURES)).optional().describe("Turn these guild features off."),
+    reason: reasonField
+  },
+  handler: async (args) => {
+    const target = resolve.guild(args.guild_id);
+    const features = args.enable_features || args.disable_features ? [.../* @__PURE__ */ new Set([...target.features, ...args.enable_features ?? []])].filter(
+      (feature) => !args.disable_features?.includes(feature)
+    ) : void 0;
+    const guild = await target.edit({
+      features,
+      premiumProgressBarEnabled: args.premium_progress_bar_enabled,
+      safetyAlertsChannel: args.safety_alerts_channel_id,
+      name: args.name,
+      description: args.description,
+      icon: args.icon_url,
+      banner: args.banner_url,
+      splash: args.splash_url,
+      verificationLevel: args.verification_level && VERIFICATION_LEVELS[args.verification_level],
+      defaultMessageNotifications: args.default_notifications && NOTIFICATION_LEVELS[args.default_notifications],
+      explicitContentFilter: args.explicit_content_filter && CONTENT_FILTERS[args.explicit_content_filter],
+      afkChannel: args.afk_channel_id,
+      afkTimeout: args.afk_timeout_seconds,
+      systemChannel: args.system_channel_id,
+      rulesChannel: args.rules_channel_id,
+      publicUpdatesChannel: args.public_updates_channel_id,
+      preferredLocale: args.preferred_locale,
+      reason: args.reason
+    });
+    return serializeGuild(guild);
+  }
+});
 
-// src/tools/lookups.ts
-var import_discord14 = __toESM(require_src(), 1);
-var lookupTools = ({ client, resolve }) => {
-  const applicationId = client.application.id;
-  return [
-    defineTool({
-      name: "get_role",
-      title: "Get role",
-      description: "Get one role by id.",
-      access: "read",
-      input: { guild_id: guildIdField, role_id: snowflake },
-      handler: async ({ guild_id, role_id }) => client.rest.get(import_discord14.Routes.guildRole(resolve.guild(guild_id).id, role_id))
-    }),
-    defineTool({
-      name: "get_emoji",
-      title: "Get emoji",
-      description: "Get one custom emoji of a guild by id.",
-      access: "read",
-      input: { guild_id: guildIdField, emoji_id: snowflake },
-      handler: async ({ guild_id, emoji_id }) => client.rest.get(import_discord14.Routes.guildEmoji(resolve.guild(guild_id).id, emoji_id))
-    }),
-    defineTool({
-      name: "get_guild_sticker",
-      title: "Get guild sticker",
-      description: "Get one custom sticker of a guild by id.",
-      access: "read",
-      input: { guild_id: guildIdField, sticker_id: snowflake },
-      handler: async ({ guild_id, sticker_id }) => client.rest.get(import_discord14.Routes.guildSticker(resolve.guild(guild_id).id, sticker_id))
-    }),
-    defineTool({
-      name: "get_automod_rule",
-      title: "Get AutoMod rule",
-      description: "Get one AutoMod rule by id.",
-      access: "read",
-      untrusted: true,
-      input: { guild_id: guildIdField, rule_id: snowflake },
-      handler: async ({ guild_id, rule_id }) => client.rest.get(import_discord14.Routes.guildAutoModerationRule(resolve.guild(guild_id).id, rule_id))
-    }),
-    defineTool({
-      name: "get_scheduled_event",
-      title: "Get scheduled event",
-      description: "Get one scheduled event by id, with the number of interested users.",
-      access: "read",
-      untrusted: true,
-      input: { guild_id: guildIdField, event_id: snowflake },
-      handler: async ({ guild_id, event_id }) => client.rest.get(import_discord14.Routes.guildScheduledEvent(resolve.guild(guild_id).id, event_id), {
-        query: new URLSearchParams({ with_user_count: "true" })
+// src/tools/guilds/edit-welcome-screen.ts
+var editWelcomeScreenTool = ({ resolve }) => defineTool({
+  name: "edit_welcome_screen",
+  title: "Edit welcome screen",
+  description: "Enable/disable and edit the welcome screen of a community guild. welcome_channels replaces the whole list.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    enabled: external_exports.boolean().optional(),
+    description: external_exports.string().max(140).optional(),
+    welcome_channels: external_exports.array(
+      external_exports.object({
+        channel_id: snowflake,
+        description: external_exports.string().min(1).max(50),
+        emoji: external_exports.string().optional().describe("Unicode emoji.")
       })
-    }),
-    defineTool({
-      name: "get_stage_instance",
-      title: "Get stage",
-      description: "Get the running stage of a stage channel.",
-      access: "read",
-      input: { channel_id: snowflake },
-      handler: async ({ channel_id }) => client.rest.get(import_discord14.Routes.stageInstance(channel_id))
-    }),
-    defineTool({
-      name: "get_thread_member",
-      title: "Get thread member",
-      description: "Check whether a user is in a thread, and when they joined.",
-      access: "read",
-      input: { thread_id: snowflake, user_id: snowflake },
-      handler: async ({ thread_id, user_id }) => client.rest.get(import_discord14.Routes.threadMembers(thread_id, user_id))
-    }),
-    defineTool({
-      name: "get_webhook",
-      title: "Get webhook",
-      description: "Get one webhook by id (the token is never returned).",
-      access: "read",
-      input: { webhook_id: snowflake },
-      handler: async ({ webhook_id }) => {
-        const webhook = await client.fetchWebhook(webhook_id);
-        return { id: webhook.id, name: webhook.name, channel_id: webhook.channelId, guild_id: webhook.guildId };
-      }
-    }),
-    defineTool({
-      name: "get_webhook_message",
-      title: "Get webhook message",
-      description: "Read a message posted through a webhook the bot owns.",
-      access: "read",
-      untrusted: true,
-      input: { webhook_id: snowflake, message_id: snowflake, thread_id: snowflake.optional() },
-      handler: async ({ webhook_id, message_id, thread_id }) => {
-        const webhook = await client.fetchWebhook(webhook_id);
-        const message = await webhook.fetchMessage(message_id, { threadId: thread_id });
-        return { id: message.id, channel_id: message.channelId, content: message.content };
-      }
-    }),
-    defineTool({
-      name: "get_application_command",
-      title: "Get slash command",
-      description: "Get one registered command by id (global, or in a guild when guild_id is given).",
-      access: "read",
-      input: { command_id: snowflake, guild_id: snowflake.optional().describe("Omit for a global command.") },
-      handler: async ({ command_id, guild_id }) => client.rest.get(
-        guild_id ? import_discord14.Routes.applicationGuildCommand(applicationId, guild_id, command_id) : import_discord14.Routes.applicationCommand(applicationId, command_id)
-      )
-    }),
-    defineTool({
-      name: "get_application_emoji",
-      title: "Get application emoji",
-      description: "Get one application-owned emoji by id.",
-      access: "read",
-      input: { emoji_id: snowflake },
-      handler: async ({ emoji_id }) => client.rest.get(import_discord14.Routes.applicationEmoji(applicationId, emoji_id))
-    }),
-    defineTool({
-      name: "get_entitlement",
-      title: "Get entitlement",
-      description: "Get one entitlement by id.",
-      access: "read",
-      input: { entitlement_id: snowflake },
-      handler: async ({ entitlement_id }) => client.rest.get(import_discord14.Routes.entitlement(applicationId, entitlement_id))
-    }),
-    defineTool({
-      name: "get_soundboard_sound",
-      title: "Get soundboard sound",
-      description: "Get one custom soundboard sound of a guild by id.",
-      access: "read",
-      input: { guild_id: guildIdField, sound_id: snowflake },
-      handler: async ({ guild_id, sound_id }) => client.rest.get(import_discord14.Routes.guildSoundboardSound(resolve.guild(guild_id).id, sound_id))
-    }),
-    defineTool({
-      name: "get_guild_widget_image",
-      title: "Get guild widget image",
-      description: "Render the guild's widget banner as a PNG image (the widget must be enabled).",
-      access: "read",
-      input: {
-        guild_id: guildIdField,
-        style: external_exports.enum(["shield", "banner1", "banner2", "banner3", "banner4"]).default("shield")
-      },
-      handler: async ({ guild_id, style }) => {
-        const bytes = await client.rest.get(import_discord14.Routes.guildWidgetImage(resolve.guild(guild_id).id), {
-          query: new URLSearchParams({ style })
-        });
-        return new ImageResult(bytes, "image/png");
-      }
-    })
-  ];
-};
+    ).max(5).optional()
+  },
+  handler: async ({ guild_id, enabled, description, welcome_channels }) => {
+    const screen = await resolve.guild(guild_id).editWelcomeScreen({
+      enabled,
+      description,
+      welcomeChannels: welcome_channels?.map((entry) => ({
+        channel: entry.channel_id,
+        description: entry.description,
+        emoji: entry.emoji
+      }))
+    });
+    return { enabled: screen.enabled, description: screen.description };
+  }
+});
 
-// src/tools/members.ts
-var MAX_TIMEOUT_MINUTES = 28 * 24 * 60;
-var memberTools = ({ resolve }) => [
-  defineTool({
-    name: "list_members",
-    title: "List members",
-    description: "List guild members. Requires the Server Members privileged intent.",
-    access: "read",
-    untrusted: true,
-    input: { guild_id: guildIdField, limit: external_exports.number().int().min(1).max(1e3).default(100) },
-    handler: async ({ guild_id, limit }) => {
-      const members2 = await resolve.guild(guild_id).members.fetch({ limit });
-      return members2.map(serializeMember);
-    }
-  }),
-  defineTool({
-    name: "search_members",
-    title: "Search members",
-    description: "Find members whose username or nickname starts with a query.",
-    access: "read",
-    untrusted: true,
-    input: {
-      guild_id: guildIdField,
-      query: external_exports.string().min(1).max(100),
-      limit: external_exports.number().int().min(1).max(100).default(10)
-    },
-    handler: async ({ guild_id, query: query2, limit }) => {
-      const members2 = await resolve.guild(guild_id).members.search({ query: query2, limit });
-      return members2.map(serializeMember);
-    }
-  }),
-  defineTool({
-    name: "get_member",
-    title: "Get member",
-    description: "Get a guild member by user id, including roles and timeout status.",
-    access: "read",
-    untrusted: true,
-    input: { guild_id: guildIdField, user_id: snowflake },
-    handler: async ({ guild_id, user_id }) => serializeMember(await resolve.member(user_id, guild_id))
-  }),
-  defineTool({
-    name: "set_nickname",
-    title: "Set nickname",
-    description: "Change a member's nickname. Pass null to reset it.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      user_id: snowflake,
-      nickname: external_exports.string().max(32).nullable(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, user_id, nickname, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      return serializeMember(await member.setNickname(nickname, reason));
-    }
-  }),
-  defineTool({
-    name: "timeout_member",
-    title: "Timeout member",
-    description: "Temporarily mute a member (cannot talk, react or join voice). Use 0 minutes to remove a timeout.",
-    access: "destructive",
-    input: {
-      guild_id: guildIdField,
-      user_id: snowflake,
-      minutes: external_exports.number().int().min(0).max(MAX_TIMEOUT_MINUTES),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, user_id, minutes, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      return serializeMember(await member.timeout(minutes === 0 ? null : minutes * 6e4, reason));
-    }
-  }),
-  defineTool({
-    name: "kick_member",
-    title: "Kick member",
-    description: "Remove a member from the guild. They can rejoin with an invite.",
-    access: "destructive",
-    input: { guild_id: guildIdField, user_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, user_id, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      await member.kick(reason);
-      return `Kicked ${member.user.username} (${user_id}).`;
-    }
-  }),
-  defineTool({
-    name: "ban_member",
-    title: "Ban user",
-    description: "Ban a user from the guild, optionally deleting their recent messages. Works on users who already left.",
-    access: "destructive",
-    input: {
-      guild_id: guildIdField,
-      user_id: snowflake,
-      delete_message_seconds: external_exports.number().int().min(0).max(7 * 24 * 3600).optional().describe("Delete messages sent in this many seconds before the ban (max 7 days)."),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, user_id, delete_message_seconds, reason }) => {
-      await resolve.guild(guild_id).members.ban(user_id, { deleteMessageSeconds: delete_message_seconds, reason });
-      return `Banned user ${user_id}.`;
-    }
-  }),
-  defineTool({
-    name: "unban_member",
-    title: "Unban user",
-    description: "Lift a ban.",
-    access: "write",
-    input: { guild_id: guildIdField, user_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, user_id, reason }) => {
-      await resolve.guild(guild_id).members.unban(user_id, reason);
-      return `Unbanned user ${user_id}.`;
-    }
-  }),
-  defineTool({
-    name: "list_bans",
-    title: "List bans",
-    description: "List banned users.",
-    access: "read",
-    input: { guild_id: guildIdField, limit: external_exports.number().int().min(1).max(1e3).default(100) },
-    handler: async ({ guild_id, limit }) => {
-      const bans = await resolve.guild(guild_id).bans.fetch({ limit });
-      return bans.map(serializeBan);
-    }
-  }),
-  defineTool({
-    name: "get_ban",
-    title: "Get ban",
-    description: "Check whether a user is banned and why.",
-    access: "read",
-    input: { guild_id: guildIdField, user_id: snowflake },
-    handler: async ({ guild_id, user_id }) => {
-      const ban = await resolve.guild(guild_id).bans.fetch({ user: user_id, force: true }).catch(() => null);
-      return ban ? serializeBan(ban) : { user_id, banned: false };
-    }
-  }),
-  defineTool({
-    name: "ban_members_bulk",
-    title: "Ban several users",
-    description: "Ban up to 200 users at once (e.g. a raid). Reports which bans succeeded and which failed.",
-    access: "destructive",
-    input: {
-      guild_id: guildIdField,
-      user_ids: external_exports.array(snowflake).min(1).max(200),
-      delete_message_seconds: external_exports.number().int().min(0).max(7 * 24 * 3600).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, user_ids, delete_message_seconds, reason }) => {
-      const result = await resolve.guild(guild_id).bans.bulkCreate(user_ids, { deleteMessageSeconds: delete_message_seconds, reason });
-      return { banned: result.bannedUsers, failed: result.failedUsers };
-    }
-  }),
-  defineTool({
-    name: "set_member_roles",
-    title: "Set member roles",
-    description: "Replace ALL roles of a member with the given list.",
-    access: "write",
-    input: { guild_id: guildIdField, user_id: snowflake, role_ids: external_exports.array(snowflake).max(250), reason: reasonField },
-    handler: async ({ guild_id, user_id, role_ids, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      return serializeMember(await member.roles.set(role_ids, reason));
-    }
-  }),
-  defineTool({
-    name: "get_member_permissions",
-    title: "Get member permissions",
-    description: "List the permissions a member has in the guild, or in a specific channel when channel_id is given.",
-    access: "read",
-    input: { guild_id: guildIdField, user_id: snowflake, channel_id: snowflake.optional() },
-    handler: async ({ guild_id, user_id, channel_id }) => {
-      const member = await resolve.member(user_id, guild_id);
-      const permissions = channel_id ? member.permissionsIn(await resolve.channel(channel_id)) : member.permissions;
-      return permissions.toArray();
-    }
-  }),
-  defineTool({
-    name: "list_role_members",
-    title: "List role members",
-    description: "List all members holding a role. Requires the Server Members privileged intent.",
-    access: "read",
-    input: { guild_id: guildIdField, role_id: snowflake },
-    handler: async ({ guild_id, role_id }) => {
-      const guild = resolve.guild(guild_id);
-      await guild.members.fetch();
-      const role = await resolve.role(role_id, guild_id);
-      return role.members.map(serializeMember);
-    }
-  })
+// src/tools/guilds/get-audit-log.ts
+var import_discord97 = __toESM(require_src(), 1);
+var getAuditLogTool = ({ resolve }) => defineTool({
+  name: "get_audit_log",
+  title: "Get audit log",
+  description: "Read recent audit log entries (who did what). Optionally filter by acting user. Requires the View Audit Log permission.",
+  access: "read",
+  untrusted: true,
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake.optional().describe("Only entries performed by this user."),
+    limit: external_exports.number().int().min(1).max(100).default(25)
+  },
+  handler: async ({ guild_id, user_id, limit }) => {
+    const logs = await resolve.guild(guild_id).fetchAuditLogs({ limit, user: user_id });
+    return logs.entries.map((entry) => ({
+      id: entry.id,
+      action: import_discord97.AuditLogEvent[entry.action],
+      executor_id: entry.executorId,
+      target_id: entry.targetId,
+      reason: entry.reason,
+      created_at: entry.createdAt.toISOString()
+    }));
+  }
+});
+
+// src/tools/guilds/get-guild-info.ts
+var getGuildInfoTool = ({ resolve }) => defineTool({
+  name: "get_guild_info",
+  title: "Get guild info",
+  description: "Get details about a guild: owner, member count, counts of channels and roles.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => {
+    const guild = resolve.guild(guild_id);
+    return {
+      ...serializeGuild(guild),
+      channel_count: guild.channels.cache.size,
+      role_count: guild.roles.cache.size,
+      premium_tier: guild.premiumTier,
+      verification_level: guild.verificationLevel,
+      preferred_locale: guild.preferredLocale,
+      features: guild.features
+    };
+  }
+});
+
+// src/tools/guilds/get-vanity-url.ts
+var getVanityUrlTool = ({ resolve }) => defineTool({
+  name: "get_vanity_url",
+  title: "Get vanity URL",
+  description: "Get the guild's vanity invite code and its use count (requires the Manage Guild permission).",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => resolve.guild(guild_id).fetchVanityData()
+});
+
+// src/tools/guilds/get-welcome-screen.ts
+var getWelcomeScreenTool = ({ resolve }) => defineTool({
+  name: "get_welcome_screen",
+  title: "Get welcome screen",
+  description: "Read the welcome screen of a community guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => {
+    const screen = await resolve.guild(guild_id).fetchWelcomeScreen();
+    return {
+      enabled: screen.enabled,
+      description: screen.description,
+      channels: screen.welcomeChannels.map((entry) => ({
+        channel_id: entry.channelId,
+        description: entry.description,
+        emoji: entry.emoji?.name ?? null
+      }))
+    };
+  }
+});
+
+// src/tools/guilds/leave-guild.ts
+var leaveGuildTool = ({ resolve }) => defineTool({
+  name: "leave_guild",
+  title: "Leave guild",
+  description: "Make the bot leave a guild. It can only come back with a new invite.",
+  access: "destructive",
+  input: { guild_id: snowflake },
+  handler: async ({ guild_id }) => {
+    const guild = resolve.guild(guild_id);
+    await guild.leave();
+    return `Left guild ${guild.name}.`;
+  }
+});
+
+// src/tools/guilds/list-guilds.ts
+var listGuildsTool = ({ resolve }) => defineTool({
+  name: "list_guilds",
+  title: "List guilds",
+  description: "List the Discord guilds (servers) the bot is a member of.",
+  access: "read",
+  input: {},
+  handler: async () => resolve.visibleGuilds().map(serializeGuild)
+});
+
+// src/tools/guilds/list-integrations.ts
+var listIntegrationsTool = ({ resolve }) => defineTool({
+  name: "list_integrations",
+  title: "List integrations",
+  description: "List the integrations (bots, Twitch, YouTube...) connected to a guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => (await resolve.guild(guild_id).fetchIntegrations()).map((integration) => ({
+    id: integration.id,
+    name: integration.name,
+    type: integration.type,
+    enabled: integration.enabled
+  }))
+});
+
+// src/tools/guilds/list-templates.ts
+var listTemplatesTool = ({ resolve }) => defineTool({
+  name: "list_templates",
+  title: "List guild templates",
+  description: "List the templates created from this guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => (await resolve.guild(guild_id).fetchTemplates()).map((template) => ({
+    code: template.code,
+    name: template.name,
+    description: template.description,
+    usage_count: template.usageCount,
+    url: template.url
+  }))
+});
+
+// src/tools/guilds/prune-members.ts
+var pruneMembersTool = ({ resolve }) => defineTool({
+  name: "prune_members",
+  title: "Prune inactive members",
+  description: "Kick members who have been inactive for N days and have no roles. Runs as a dry run by default and only reports how many members would be removed.",
+  access: "destructive",
+  input: {
+    guild_id: guildIdField,
+    days: external_exports.number().int().min(1).max(30),
+    dry_run: external_exports.boolean().default(true),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, days, dry_run, reason }) => {
+    const count = await resolve.guild(guild_id).members.prune({ days, dry: dry_run, reason });
+    return dry_run ? `${count} members would be pruned (dry run).` : `Pruned ${count} members.`;
+  }
+});
+
+// src/tools/guilds/sync-template.ts
+var syncTemplateTool = ({ resolve }) => defineTool({
+  name: "sync_template",
+  title: "Sync guild template",
+  description: "Update a template so it reflects the guild's current structure.",
+  access: "write",
+  input: { guild_id: guildIdField, code: external_exports.string().min(1) },
+  handler: async ({ guild_id, code }) => {
+    const template = (await resolve.guild(guild_id).fetchTemplates()).get(code);
+    if (!template) throw new ToolError(`Template ${code} not found.`);
+    const synced = await template.sync();
+    return { code: synced.code, name: synced.name, url: synced.url };
+  }
+});
+
+// src/tools/guilds/index.ts
+var guildTools = (context) => [
+  listGuildsTool(context),
+  getGuildInfoTool(context),
+  editGuildTool(context),
+  getAuditLogTool(context),
+  pruneMembersTool(context),
+  getVanityUrlTool(context),
+  listIntegrationsTool(context),
+  getWelcomeScreenTool(context),
+  editWelcomeScreenTool(context),
+  listTemplatesTool(context),
+  createTemplateTool(context),
+  syncTemplateTool(context),
+  deleteTemplateTool(context),
+  leaveGuildTool(context)
 ];
 
-// src/tools/messages.ts
+// src/tools/invites/create-invite.ts
+var createInviteTool = ({ resolve }) => defineTool({
+  name: "create_invite",
+  title: "Create invite",
+  description: "Create an invite link for a channel.",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    max_age_seconds: external_exports.number().int().min(0).max(604800).default(86400).describe("0 means never expires."),
+    max_uses: external_exports.number().int().min(0).max(100).default(0).describe("0 means unlimited."),
+    temporary: external_exports.boolean().default(false).describe("Members are removed when they disconnect unless given a role."),
+    reason: reasonField
+  },
+  handler: async ({ channel_id, max_age_seconds, max_uses, temporary, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    if (!("createInvite" in channel)) {
+      throw new ToolError(`Channel ${channel.name} does not support invites.`);
+    }
+    const invite = await channel.createInvite({
+      maxAge: max_age_seconds,
+      maxUses: max_uses,
+      temporary,
+      reason
+    });
+    return serializeInvite(invite);
+  }
+});
+
+// src/tools/invites/delete-invite.ts
+var deleteInviteTool = ({ resolve }) => defineTool({
+  name: "delete_invite",
+  title: "Delete invite",
+  description: "Revoke an invite by its code.",
+  access: "destructive",
+  input: { guild_id: guildIdField, code: external_exports.string().min(1), reason: reasonField },
+  handler: async ({ guild_id, code, reason }) => {
+    await resolve.guild(guild_id).invites.delete(code, reason);
+    return `Deleted invite ${code}.`;
+  }
+});
+
+// src/tools/invites/list-invites.ts
+var listInvitesTool = ({ resolve }) => defineTool({
+  name: "list_invites",
+  title: "List invites",
+  description: "List the active invites of a guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => {
+    const invites = await resolve.guild(guild_id).invites.fetch();
+    return invites.map(serializeInvite);
+  }
+});
+
+// src/tools/invites/index.ts
+var inviteTools = (context) => [
+  listInvitesTool(context),
+  createInviteTool(context),
+  deleteInviteTool(context)
+];
+
+// src/tools/lookups/get-application-command.ts
+var import_discord98 = __toESM(require_src(), 1);
+
+// src/tools/lookups/shared.ts
+function prepare3({ client }) {
+  const applicationId = client.application.id;
+  return { applicationId };
+}
+
+// src/tools/lookups/get-application-command.ts
+var getApplicationCommandTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare3(ctx);
+  return defineTool({
+    name: "get_application_command",
+    title: "Get slash command",
+    description: "Get one registered command by id (global, or in a guild when guild_id is given).",
+    access: "read",
+    input: { command_id: snowflake, guild_id: snowflake.optional().describe("Omit for a global command.") },
+    handler: async ({ command_id, guild_id }) => client.rest.get(
+      guild_id ? import_discord98.Routes.applicationGuildCommand(applicationId, guild_id, command_id) : import_discord98.Routes.applicationCommand(applicationId, command_id)
+    )
+  });
+};
+
+// src/tools/lookups/get-application-emoji.ts
+var import_discord99 = __toESM(require_src(), 1);
+var getApplicationEmojiTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare3(ctx);
+  return defineTool({
+    name: "get_application_emoji",
+    title: "Get application emoji",
+    description: "Get one application-owned emoji by id.",
+    access: "read",
+    input: { emoji_id: snowflake },
+    handler: async ({ emoji_id }) => client.rest.get(import_discord99.Routes.applicationEmoji(applicationId, emoji_id))
+  });
+};
+
+// src/tools/lookups/get-automod-rule.ts
+var import_discord100 = __toESM(require_src(), 1);
+var getAutomodRuleTool = ({ client, resolve }) => defineTool({
+  name: "get_automod_rule",
+  title: "Get AutoMod rule",
+  description: "Get one AutoMod rule by id.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField, rule_id: snowflake },
+  handler: async ({ guild_id, rule_id }) => client.rest.get(import_discord100.Routes.guildAutoModerationRule(resolve.guild(guild_id).id, rule_id))
+});
+
+// src/tools/lookups/get-emoji.ts
+var import_discord101 = __toESM(require_src(), 1);
+var getEmojiTool = ({ client, resolve }) => defineTool({
+  name: "get_emoji",
+  title: "Get emoji",
+  description: "Get one custom emoji of a guild by id.",
+  access: "read",
+  input: { guild_id: guildIdField, emoji_id: snowflake },
+  handler: async ({ guild_id, emoji_id }) => client.rest.get(import_discord101.Routes.guildEmoji(resolve.guild(guild_id).id, emoji_id))
+});
+
+// src/tools/lookups/get-entitlement.ts
+var import_discord102 = __toESM(require_src(), 1);
+var getEntitlementTool = (ctx) => {
+  const { client } = ctx;
+  const { applicationId } = prepare3(ctx);
+  return defineTool({
+    name: "get_entitlement",
+    title: "Get entitlement",
+    description: "Get one entitlement by id.",
+    access: "read",
+    input: { entitlement_id: snowflake },
+    handler: async ({ entitlement_id }) => client.rest.get(import_discord102.Routes.entitlement(applicationId, entitlement_id))
+  });
+};
+
+// src/tools/lookups/get-guild-sticker.ts
+var import_discord103 = __toESM(require_src(), 1);
+var getGuildStickerTool = ({ client, resolve }) => defineTool({
+  name: "get_guild_sticker",
+  title: "Get guild sticker",
+  description: "Get one custom sticker of a guild by id.",
+  access: "read",
+  input: { guild_id: guildIdField, sticker_id: snowflake },
+  handler: async ({ guild_id, sticker_id }) => client.rest.get(import_discord103.Routes.guildSticker(resolve.guild(guild_id).id, sticker_id))
+});
+
+// src/tools/lookups/get-guild-widget-image.ts
+var import_discord104 = __toESM(require_src(), 1);
+var getGuildWidgetImageTool = ({ client, resolve }) => defineTool({
+  name: "get_guild_widget_image",
+  title: "Get guild widget image",
+  description: "Render the guild's widget banner as a PNG image (the widget must be enabled).",
+  access: "read",
+  input: {
+    guild_id: guildIdField,
+    style: external_exports.enum(["shield", "banner1", "banner2", "banner3", "banner4"]).default("shield")
+  },
+  handler: async ({ guild_id, style }) => {
+    const bytes = await client.rest.get(import_discord104.Routes.guildWidgetImage(resolve.guild(guild_id).id), {
+      query: new URLSearchParams({ style })
+    });
+    return new ImageResult(bytes, "image/png");
+  }
+});
+
+// src/tools/lookups/get-role.ts
+var import_discord105 = __toESM(require_src(), 1);
+var getRoleTool = ({ client, resolve }) => defineTool({
+  name: "get_role",
+  title: "Get role",
+  description: "Get one role by id.",
+  access: "read",
+  input: { guild_id: guildIdField, role_id: snowflake },
+  handler: async ({ guild_id, role_id }) => client.rest.get(import_discord105.Routes.guildRole(resolve.guild(guild_id).id, role_id))
+});
+
+// src/tools/lookups/get-scheduled-event.ts
+var import_discord106 = __toESM(require_src(), 1);
+var getScheduledEventTool = ({ client, resolve }) => defineTool({
+  name: "get_scheduled_event",
+  title: "Get scheduled event",
+  description: "Get one scheduled event by id, with the number of interested users.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField, event_id: snowflake },
+  handler: async ({ guild_id, event_id }) => client.rest.get(import_discord106.Routes.guildScheduledEvent(resolve.guild(guild_id).id, event_id), {
+    query: new URLSearchParams({ with_user_count: "true" })
+  })
+});
+
+// src/tools/lookups/get-soundboard-sound.ts
+var import_discord107 = __toESM(require_src(), 1);
+var getSoundboardSoundTool = ({ client, resolve }) => defineTool({
+  name: "get_soundboard_sound",
+  title: "Get soundboard sound",
+  description: "Get one custom soundboard sound of a guild by id.",
+  access: "read",
+  input: { guild_id: guildIdField, sound_id: snowflake },
+  handler: async ({ guild_id, sound_id }) => client.rest.get(import_discord107.Routes.guildSoundboardSound(resolve.guild(guild_id).id, sound_id))
+});
+
+// src/tools/lookups/get-stage-instance.ts
+var import_discord108 = __toESM(require_src(), 1);
+var getStageInstanceTool = ({ client }) => defineTool({
+  name: "get_stage_instance",
+  title: "Get stage",
+  description: "Get the running stage of a stage channel.",
+  access: "read",
+  input: { channel_id: snowflake },
+  handler: async ({ channel_id }) => client.rest.get(import_discord108.Routes.stageInstance(channel_id))
+});
+
+// src/tools/lookups/get-thread-member.ts
+var import_discord109 = __toESM(require_src(), 1);
+var getThreadMemberTool = ({ client }) => defineTool({
+  name: "get_thread_member",
+  title: "Get thread member",
+  description: "Check whether a user is in a thread, and when they joined.",
+  access: "read",
+  input: { thread_id: snowflake, user_id: snowflake },
+  handler: async ({ thread_id, user_id }) => client.rest.get(import_discord109.Routes.threadMembers(thread_id, user_id))
+});
+
+// src/tools/lookups/get-webhook.ts
+var getWebhookTool = ({ client }) => defineTool({
+  name: "get_webhook",
+  title: "Get webhook",
+  description: "Get one webhook by id (the token is never returned).",
+  access: "read",
+  input: { webhook_id: snowflake },
+  handler: async ({ webhook_id }) => {
+    const webhook = await client.fetchWebhook(webhook_id);
+    return { id: webhook.id, name: webhook.name, channel_id: webhook.channelId, guild_id: webhook.guildId };
+  }
+});
+
+// src/tools/lookups/get-webhook-message.ts
+var getWebhookMessageTool = ({ client }) => defineTool({
+  name: "get_webhook_message",
+  title: "Get webhook message",
+  description: "Read a message posted through a webhook the bot owns.",
+  access: "read",
+  untrusted: true,
+  input: { webhook_id: snowflake, message_id: snowflake, thread_id: snowflake.optional() },
+  handler: async ({ webhook_id, message_id, thread_id }) => {
+    const webhook = await client.fetchWebhook(webhook_id);
+    const message = await webhook.fetchMessage(message_id, { threadId: thread_id });
+    return { id: message.id, channel_id: message.channelId, content: message.content };
+  }
+});
+
+// src/tools/lookups/index.ts
+var lookupTools = (context) => [
+  getRoleTool(context),
+  getEmojiTool(context),
+  getGuildStickerTool(context),
+  getAutomodRuleTool(context),
+  getScheduledEventTool(context),
+  getStageInstanceTool(context),
+  getThreadMemberTool(context),
+  getWebhookTool(context),
+  getWebhookMessageTool(context),
+  getApplicationCommandTool(context),
+  getApplicationEmojiTool(context),
+  getEntitlementTool(context),
+  getSoundboardSoundTool(context),
+  getGuildWidgetImageTool(context)
+];
+
+// src/tools/members/ban-member.ts
+var banMemberTool = ({ resolve }) => defineTool({
+  name: "ban_member",
+  title: "Ban user",
+  description: "Ban a user from the guild, optionally deleting their recent messages. Works on users who already left.",
+  access: "destructive",
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake,
+    delete_message_seconds: external_exports.number().int().min(0).max(7 * 24 * 3600).optional().describe("Delete messages sent in this many seconds before the ban (max 7 days)."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, user_id, delete_message_seconds, reason }) => {
+    await resolve.guild(guild_id).members.ban(user_id, { deleteMessageSeconds: delete_message_seconds, reason });
+    return `Banned user ${user_id}.`;
+  }
+});
+
+// src/tools/members/ban-members-bulk.ts
+var banMembersBulkTool = ({ resolve }) => defineTool({
+  name: "ban_members_bulk",
+  title: "Ban several users",
+  description: "Ban up to 200 users at once (e.g. a raid). Reports which bans succeeded and which failed.",
+  access: "destructive",
+  input: {
+    guild_id: guildIdField,
+    user_ids: external_exports.array(snowflake).min(1).max(200),
+    delete_message_seconds: external_exports.number().int().min(0).max(7 * 24 * 3600).optional(),
+    dry_run: external_exports.boolean().default(false).describe("Only report who would be banned."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, user_ids, delete_message_seconds, dry_run, reason }) => {
+    if (dry_run) return { dry_run: true, would_ban: user_ids };
+    const result = await resolve.guild(guild_id).bans.bulkCreate(user_ids, { deleteMessageSeconds: delete_message_seconds, reason });
+    return { banned: result.bannedUsers, failed: result.failedUsers };
+  }
+});
+
+// src/tools/members/get-ban.ts
+var getBanTool = ({ resolve }) => defineTool({
+  name: "get_ban",
+  title: "Get ban",
+  description: "Check whether a user is banned and why.",
+  access: "read",
+  input: { guild_id: guildIdField, user_id: snowflake },
+  handler: async ({ guild_id, user_id }) => {
+    const ban = await resolve.guild(guild_id).bans.fetch({ user: user_id, force: true }).catch(() => null);
+    return ban ? serializeBan(ban) : { user_id, banned: false };
+  }
+});
+
+// src/tools/members/get-member.ts
+var getMemberTool = ({ resolve }) => defineTool({
+  name: "get_member",
+  title: "Get member",
+  description: "Get a guild member by user id, including roles and timeout status.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField, user_id: snowflake },
+  handler: async ({ guild_id, user_id }) => serializeMember(await resolve.member(user_id, guild_id))
+});
+
+// src/tools/members/get-member-permissions.ts
+var getMemberPermissionsTool = ({ resolve }) => defineTool({
+  name: "get_member_permissions",
+  title: "Get member permissions",
+  description: "List the permissions a member has in the guild, or in a specific channel when channel_id is given.",
+  access: "read",
+  input: { guild_id: guildIdField, user_id: snowflake, channel_id: channelRef.optional() },
+  handler: async ({ guild_id, user_id, channel_id }) => {
+    const member = await resolve.member(user_id, guild_id);
+    const permissions = channel_id ? member.permissionsIn(await resolve.channel(channel_id)) : member.permissions;
+    return permissions.toArray();
+  }
+});
+
+// src/tools/members/kick-member.ts
+var kickMemberTool = ({ resolve }) => defineTool({
+  name: "kick_member",
+  title: "Kick member",
+  description: "Remove a member from the guild. They can rejoin with an invite.",
+  access: "destructive",
+  input: { guild_id: guildIdField, user_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, user_id, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    await member.kick(reason);
+    return `Kicked ${member.user.username} (${user_id}).`;
+  }
+});
+
+// src/tools/members/list-bans.ts
+var listBansTool = ({ resolve }) => defineTool({
+  name: "list_bans",
+  title: "List bans",
+  description: "List banned users.",
+  access: "read",
+  input: { guild_id: guildIdField, limit: external_exports.number().int().min(1).max(1e3).default(100) },
+  handler: async ({ guild_id, limit }) => {
+    const bans = await resolve.guild(guild_id).bans.fetch({ limit });
+    return bans.map(serializeBan);
+  }
+});
+
+// src/tools/members/list-members.ts
+var listMembersTool = ({ resolve }) => defineTool({
+  name: "list_members",
+  title: "List members",
+  description: "List guild members. Requires the Server Members privileged intent.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField, limit: external_exports.number().int().min(1).max(1e3).default(100) },
+  handler: async ({ guild_id, limit }) => {
+    const members2 = await resolve.guild(guild_id).members.fetch({ limit });
+    return members2.map(serializeMember);
+  }
+});
+
+// src/tools/members/list-role-members.ts
+var listRoleMembersTool = ({ resolve }) => defineTool({
+  name: "list_role_members",
+  title: "List role members",
+  description: "List all members holding a role. Requires the Server Members privileged intent.",
+  access: "read",
+  input: { guild_id: guildIdField, role_id: roleRef },
+  handler: async ({ guild_id, role_id }) => {
+    const guild = resolve.guild(guild_id);
+    await guild.members.fetch();
+    const role = await resolve.role(role_id, guild_id);
+    return role.members.map(serializeMember);
+  }
+});
+
+// src/tools/members/search-members.ts
+var searchMembersTool = ({ resolve }) => defineTool({
+  name: "search_members",
+  title: "Search members",
+  description: "Find members whose username or nickname starts with a query.",
+  access: "read",
+  untrusted: true,
+  input: {
+    guild_id: guildIdField,
+    query: external_exports.string().min(1).max(100),
+    limit: external_exports.number().int().min(1).max(100).default(10)
+  },
+  handler: async ({ guild_id, query: query2, limit }) => {
+    const members2 = await resolve.guild(guild_id).members.search({ query: query2, limit });
+    return members2.map(serializeMember);
+  }
+});
+
+// src/tools/members/set-member-roles.ts
+var setMemberRolesTool = ({ resolve }) => defineTool({
+  name: "set_member_roles",
+  title: "Set member roles",
+  description: "Replace ALL roles of a member with the given list.",
+  access: "write",
+  input: { guild_id: guildIdField, user_id: snowflake, role_ids: external_exports.array(snowflake).max(250), reason: reasonField },
+  handler: async ({ guild_id, user_id, role_ids, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    return serializeMember(await member.roles.set(role_ids, reason));
+  }
+});
+
+// src/tools/members/set-nickname.ts
+var setNicknameTool = ({ resolve }) => defineTool({
+  name: "set_nickname",
+  title: "Set nickname",
+  description: "Change a member's nickname. Pass null to reset it.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake,
+    nickname: external_exports.string().max(32).nullable(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, user_id, nickname, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    return serializeMember(await member.setNickname(nickname, reason));
+  }
+});
+
+// src/tools/members/shared.ts
+var MAX_TIMEOUT_MINUTES = 28 * 24 * 60;
+
+// src/tools/members/timeout-member.ts
+var timeoutMemberTool = ({ resolve }) => defineTool({
+  name: "timeout_member",
+  title: "Timeout member",
+  description: "Temporarily mute a member (cannot talk, react or join voice). Use 0 minutes to remove a timeout.",
+  access: "destructive",
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake,
+    minutes: external_exports.number().int().min(0).max(MAX_TIMEOUT_MINUTES),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, user_id, minutes, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    return serializeMember(await member.timeout(minutes === 0 ? null : minutes * 6e4, reason));
+  }
+});
+
+// src/tools/members/unban-member.ts
+var unbanMemberTool = ({ resolve }) => defineTool({
+  name: "unban_member",
+  title: "Unban user",
+  description: "Lift a ban.",
+  access: "write",
+  input: { guild_id: guildIdField, user_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, user_id, reason }) => {
+    await resolve.guild(guild_id).members.unban(user_id, reason);
+    return `Unbanned user ${user_id}.`;
+  }
+});
+
+// src/tools/members/index.ts
+var memberTools = (context) => [
+  listMembersTool(context),
+  searchMembersTool(context),
+  getMemberTool(context),
+  setNicknameTool(context),
+  timeoutMemberTool(context),
+  kickMemberTool(context),
+  banMemberTool(context),
+  unbanMemberTool(context),
+  listBansTool(context),
+  getBanTool(context),
+  banMembersBulkTool(context),
+  setMemberRolesTool(context),
+  getMemberPermissionsTool(context),
+  listRoleMembersTool(context)
+];
+
+// src/tools/messages/shared.ts
+var import_discord110 = __toESM(require_src(), 1);
+var MESSAGE_TYPE_NAMES = Object.keys(import_discord110.MessageType).filter((key) => Number.isNaN(Number(key)));
+var messageTypeName = external_exports.enum(MESSAGE_TYPE_NAMES);
+var DEFAULT_SYSTEM_TYPES = ["ChannelPinnedMessage"];
 var emojiField = external_exports.string().min(1).describe("A unicode emoji (e.g. \u{1F44D}) or a custom emoji as name:id.");
 async function fetchMessage(channel, messageId) {
   return channel.messages.fetch(messageId);
@@ -116639,616 +118598,835 @@ async function scanMessages(channel, limit) {
   }
   return collected;
 }
-var messageTools = ({ client, resolve }) => [
-  defineTool({
-    name: "send_message",
-    title: "Send message",
-    description: "Send a message to a channel, optionally as a reply, with embeds or file attachments (by URL). @everyone and @here are blocked unless allow_everyone_mention is true.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      content: external_exports.string().max(2e3).optional(),
-      embeds: external_exports.array(embedSchema).max(10).optional(),
-      file_urls: external_exports.array(external_exports.url()).max(10).optional().describe("Public URLs to attach as files."),
-      reply_to_message_id: snowflake.optional(),
-      allow_everyone_mention: external_exports.boolean().default(false)
-    },
-    handler: async ({ channel_id, content, embeds, file_urls, reply_to_message_id, allow_everyone_mention }) => {
-      if (!content && !embeds?.length && !file_urls?.length) {
-        throw new ToolError("Provide at least one of content, embeds or file_urls.");
+
+// src/tools/messages/add-reaction.ts
+var addReactionTool = ({ resolve }) => defineTool({
+  name: "add_reaction",
+  title: "Add reaction",
+  description: "Add a reaction to a message as the bot.",
+  access: "write",
+  input: { channel_id: channelRef, message_id: snowflake, emoji: emojiField },
+  handler: async ({ channel_id, message_id, emoji: emoji3 }) => {
+    await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).react(emoji3);
+    return `Reacted with ${emoji3}.`;
+  }
+});
+
+// src/tools/messages/bulk-delete-messages.ts
+var bulkDeleteMessagesTool = ({ resolve }) => defineTool({
+  name: "bulk_delete_messages",
+  title: "Bulk delete messages",
+  description: "Delete the most recent 2-100 messages of a channel at once. Messages older than 14 days are skipped by Discord.",
+  access: "destructive",
+  input: { channel_id: channelRef, count: external_exports.number().int().min(2).max(100) },
+  handler: async ({ channel_id, count }) => {
+    const channel = await resolve.messageChannel(channel_id);
+    const deleted = await channel.bulkDelete(count, true);
+    return `Deleted ${deleted.size} messages.`;
+  }
+});
+
+// src/tools/messages/clear-reactions.ts
+var clearReactionsTool = ({ resolve }) => defineTool({
+  name: "clear_reactions",
+  title: "Clear reactions",
+  description: "Remove all reactions from a message, or all reactions of one emoji when emoji is given.",
+  access: "destructive",
+  input: { channel_id: channelRef, message_id: snowflake, emoji: emojiField.optional() },
+  handler: async ({ channel_id, message_id, emoji: emoji3 }) => {
+    const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
+    if (emoji3) await findReaction(message, emoji3).remove();
+    else await message.reactions.removeAll();
+    return emoji3 ? `Removed all ${emoji3} reactions.` : "Removed all reactions.";
+  }
+});
+
+// src/tools/messages/create-poll.ts
+var createPollTool = ({ resolve }) => defineTool({
+  name: "create_poll",
+  title: "Create poll",
+  description: "Send a poll to a channel.",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    question: external_exports.string().min(1).max(300),
+    answers: external_exports.array(external_exports.string().min(1).max(55)).min(2).max(10),
+    duration_hours: external_exports.number().int().min(1).max(768).default(24),
+    allow_multiselect: external_exports.boolean().default(false)
+  },
+  handler: async ({ channel_id, question, answers, duration_hours, allow_multiselect }) => {
+    const channel = await resolve.messageChannel(channel_id);
+    const message = await channel.send({
+      poll: {
+        question: { text: question },
+        answers: answers.map((text) => ({ text })),
+        duration: duration_hours,
+        allowMultiselect: allow_multiselect
       }
-      const channel = await resolve.messageChannel(channel_id);
-      const message = await channel.send({
-        content,
-        embeds: embeds?.map(toApiEmbed),
-        files: file_urls,
-        reply: reply_to_message_id ? { messageReference: reply_to_message_id } : void 0,
-        allowedMentions: { parse: allow_everyone_mention ? ["users", "roles", "everyone"] : ["users", "roles"] }
-      });
-      return serializeMessage2(message);
+    });
+    return serializeMessage2(message);
+  }
+});
+
+// src/tools/messages/crosspost-message.ts
+var crosspostMessageTool = ({ resolve }) => defineTool({
+  name: "crosspost_message",
+  title: "Publish announcement",
+  description: "Publish a message of an announcement channel to all the channels following it.",
+  access: "write",
+  input: { channel_id: channelRef, message_id: snowflake },
+  handler: async ({ channel_id, message_id }) => {
+    const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
+    return serializeMessage2(await message.crosspost());
+  }
+});
+
+// src/tools/messages/delete-message.ts
+var deleteMessageTool = ({ resolve }) => defineTool({
+  name: "delete_message",
+  title: "Delete message",
+  description: "Delete a message. Deleting other people's messages requires Manage Messages.",
+  access: "destructive",
+  input: { channel_id: channelRef, message_id: snowflake },
+  handler: async ({ channel_id, message_id }) => {
+    await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).delete();
+    return `Deleted message ${message_id}.`;
+  }
+});
+
+// src/tools/messages/delete-system-messages.ts
+var import_discord111 = __toESM(require_src(), 1);
+var deleteSystemMessagesTool = ({ resolve }) => defineTool({
+  name: "delete_system_messages",
+  title: "Delete system messages",
+  description: 'Delete automatic system messages (by default the "pinned a message" notices) among the latest scan_limit messages of a channel. Messages people wrote are never touched. Messages older than 14 days are deleted one by one.',
+  access: "destructive",
+  input: {
+    channel_id: channelRef,
+    types: external_exports.array(messageTypeName).default(DEFAULT_SYSTEM_TYPES).describe("System message types to delete, by name (default: ChannelPinnedMessage)."),
+    scan_limit: external_exports.number().int().min(1).max(MAX_SCAN).default(200),
+    dry_run: external_exports.boolean().default(false).describe("Only report what would be deleted.")
+  },
+  handler: async ({ channel_id, types, scan_limit, dry_run }) => {
+    const channel = await resolve.messageChannel(channel_id);
+    const targets = (await scanMessages(channel, scan_limit)).filter(
+      (message) => message.system && types.includes(import_discord111.MessageType[message.type] ?? "")
+    );
+    if (dry_run) return { dry_run: true, would_delete: targets.length };
+    const twoWeeksAgo = Date.now() - 14 * 24 * 3600 * 1e3;
+    const recent = targets.filter((message) => message.createdTimestamp > twoWeeksAgo);
+    let deleted = 0;
+    for (let start = 0; start < recent.length; start += 100) {
+      deleted += (await channel.bulkDelete(recent.slice(start, start + 100), true)).size;
     }
-  }),
-  defineTool({
-    name: "read_messages",
-    title: "Read messages",
-    description: "Read recent messages of a channel, returned oldest first. Page with before/after (message ids). Message content requires the MessageContent intent.",
-    access: "read",
-    untrusted: true,
-    input: {
-      channel_id: snowflake,
-      limit: external_exports.number().int().min(1).max(100).default(25),
-      before: snowflake.optional(),
-      after: snowflake.optional(),
-      around: snowflake.optional()
-    },
-    handler: async ({ channel_id, limit, before, after, around }) => {
-      const channel = await resolve.messageChannel(channel_id);
-      const messages = await channel.messages.fetch({ limit, before, after, around });
-      return [...messages.values()].sort((a, b) => a.createdTimestamp - b.createdTimestamp).map(serializeMessage2);
+    for (const message of targets.filter((candidate) => candidate.createdTimestamp <= twoWeeksAgo)) {
+      await message.delete();
+      deleted++;
     }
-  }),
-  defineTool({
-    name: "get_message",
-    title: "Get message",
-    description: "Get a single message by id.",
-    access: "read",
-    untrusted: true,
-    input: { channel_id: snowflake, message_id: snowflake },
-    handler: async ({ channel_id, message_id }) => serializeMessage2(await fetchMessage(await resolve.messageChannel(channel_id), message_id))
-  }),
-  defineTool({
-    name: "edit_message",
-    title: "Edit message",
-    description: "Edit a message previously sent by the bot.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      message_id: snowflake,
-      content: external_exports.string().max(2e3).optional(),
-      embeds: external_exports.array(embedSchema).max(10).optional()
-    },
-    handler: async ({ channel_id, message_id, content, embeds }) => {
-      const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
-      if (message.author.id !== client.user.id) {
-        throw new ToolError("The bot can only edit its own messages.");
-      }
-      return serializeMessage2(await message.edit({ content, embeds: embeds?.map(toApiEmbed) }));
+    return `Deleted ${deleted} of ${targets.length} matching system messages.`;
+  }
+});
+
+// src/tools/messages/edit-message.ts
+var editMessageTool = ({ client, resolve }) => defineTool({
+  name: "edit_message",
+  title: "Edit message",
+  description: "Edit a message previously sent by the bot.",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    message_id: snowflake,
+    content: external_exports.string().max(2e3).optional(),
+    embeds: external_exports.array(embedSchema).max(10).optional()
+  },
+  handler: async ({ channel_id, message_id, content, embeds }) => {
+    const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
+    if (message.author.id !== client.user.id) {
+      throw new ToolError("The bot can only edit its own messages.");
     }
-  }),
-  defineTool({
-    name: "delete_message",
-    title: "Delete message",
-    description: "Delete a message. Deleting other people's messages requires Manage Messages.",
-    access: "destructive",
-    input: { channel_id: snowflake, message_id: snowflake },
-    handler: async ({ channel_id, message_id }) => {
-      await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).delete();
-      return `Deleted message ${message_id}.`;
+    return serializeMessage2(await message.edit({ content, embeds: embeds?.map(toApiEmbed) }));
+  }
+});
+
+// src/tools/messages/end-poll.ts
+var endPollTool = ({ resolve }) => defineTool({
+  name: "end_poll",
+  title: "End poll",
+  description: "End a poll immediately (only polls created by the bot).",
+  access: "write",
+  input: { channel_id: channelRef, message_id: snowflake },
+  handler: async ({ channel_id, message_id }) => {
+    const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
+    if (!message.poll) throw new ToolError(`Message ${message_id} is not a poll.`);
+    await message.poll.end();
+    return `Ended poll ${message_id}.`;
+  }
+});
+
+// src/tools/messages/get-message.ts
+var getMessageTool = ({ resolve }) => defineTool({
+  name: "get_message",
+  title: "Get message",
+  description: "Get a single message by id.",
+  access: "read",
+  untrusted: true,
+  input: { channel_id: channelRef, message_id: snowflake },
+  handler: async ({ channel_id, message_id }) => serializeMessage2(await fetchMessage(await resolve.messageChannel(channel_id), message_id))
+});
+
+// src/tools/messages/get-poll-results.ts
+var getPollResultsTool = ({ resolve }) => defineTool({
+  name: "get_poll_results",
+  title: "Get poll results",
+  description: "Read the current vote counts of a poll message.",
+  access: "read",
+  input: { channel_id: channelRef, message_id: snowflake },
+  handler: async ({ channel_id, message_id }) => {
+    const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
+    if (!message.poll) throw new ToolError(`Message ${message_id} is not a poll.`);
+    return {
+      question: message.poll.question.text,
+      finalized: message.poll.resultsFinalized,
+      expires_at: message.poll.expiresAt?.toISOString() ?? null,
+      answers: message.poll.answers.map((answer) => ({ id: answer.id, text: answer.text, votes: answer.voteCount }))
+    };
+  }
+});
+
+// src/tools/messages/list-pinned-messages.ts
+var listPinnedMessagesTool = ({ resolve }) => defineTool({
+  name: "list_pinned_messages",
+  title: "List pinned messages",
+  description: "List the pinned messages of a channel.",
+  access: "read",
+  untrusted: true,
+  input: { channel_id: channelRef },
+  handler: async ({ channel_id }) => {
+    const channel = await resolve.messageChannel(channel_id);
+    return (await channel.messages.fetchPins()).items.map((pin) => serializeMessage2(pin.message));
+  }
+});
+
+// src/tools/messages/list-reaction-users.ts
+var listReactionUsersTool = ({ resolve }) => defineTool({
+  name: "list_reaction_users",
+  title: "List reaction users",
+  description: "List the users who reacted to a message with a given emoji.",
+  access: "read",
+  input: {
+    channel_id: channelRef,
+    message_id: snowflake,
+    emoji: emojiField,
+    limit: external_exports.number().int().min(1).max(100).default(50)
+  },
+  handler: async ({ channel_id, message_id, emoji: emoji3, limit }) => {
+    const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
+    const users = await findReaction(message, emoji3).users.fetch({ limit });
+    return users.map((user) => ({ id: user.id, username: user.username, bot: user.bot }));
+  }
+});
+
+// src/tools/messages/pin-message.ts
+var pinMessageTool = ({ resolve }) => defineTool({
+  name: "pin_message",
+  title: "Pin message",
+  description: "Pin a message in its channel.",
+  access: "write",
+  input: { channel_id: channelRef, message_id: snowflake, reason: reasonField },
+  handler: async ({ channel_id, message_id, reason }) => {
+    await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).pin(reason);
+    return `Pinned message ${message_id}.`;
+  }
+});
+
+// src/tools/messages/purge-user-messages.ts
+var purgeUserMessagesTool = ({ resolve }) => defineTool({
+  name: "purge_user_messages",
+  title: "Purge a user's messages",
+  description: "Delete the recent messages of one user in a channel (scans the latest scan_limit messages; Discord ignores messages older than 14 days).",
+  access: "destructive",
+  input: {
+    channel_id: channelRef,
+    author_id: snowflake,
+    scan_limit: external_exports.number().int().min(1).max(MAX_SCAN).default(200),
+    dry_run: external_exports.boolean().default(false).describe("Only report what would be deleted.")
+  },
+  handler: async ({ channel_id, author_id, scan_limit, dry_run }) => {
+    const channel = await resolve.messageChannel(channel_id);
+    const targets = (await scanMessages(channel, scan_limit)).filter((message) => message.author.id === author_id);
+    if (dry_run) return { dry_run: true, would_delete: targets.length };
+    let deleted = 0;
+    for (let start = 0; start < targets.length; start += 100) {
+      deleted += (await channel.bulkDelete(targets.slice(start, start + 100), true)).size;
     }
-  }),
-  defineTool({
-    name: "bulk_delete_messages",
-    title: "Bulk delete messages",
-    description: "Delete the most recent 2-100 messages of a channel at once. Messages older than 14 days are skipped by Discord.",
-    access: "destructive",
-    input: { channel_id: snowflake, count: external_exports.number().int().min(2).max(100) },
-    handler: async ({ channel_id, count }) => {
-      const channel = await resolve.messageChannel(channel_id);
-      const deleted = await channel.bulkDelete(count, true);
-      return `Deleted ${deleted.size} messages.`;
+    return `Deleted ${deleted} of ${targets.length} matching messages.`;
+  }
+});
+
+// src/tools/messages/read-messages.ts
+var import_discord112 = __toESM(require_src(), 1);
+var readMessagesTool = ({ resolve }) => defineTool({
+  name: "read_messages",
+  title: "Read messages",
+  description: "Read recent messages of a channel, returned oldest first. Page with before/after (message ids). Message content requires the MessageContent intent.",
+  access: "read",
+  untrusted: true,
+  input: {
+    channel_id: channelRef,
+    limit: external_exports.number().int().min(1).max(100).default(25),
+    before: snowflake.optional(),
+    after: snowflake.optional(),
+    around: snowflake.optional(),
+    include: external_exports.enum(["all", "user", "system"]).default("all").describe("user = only messages people wrote (default and reply types); system = pins, joins, boosts..."),
+    types: external_exports.array(messageTypeName).optional().describe("Only these message types, by name (e.g. Default, Reply, ChannelPinnedMessage, UserJoin).")
+  },
+  handler: async ({ channel_id, limit, before, after, around, include, types }) => {
+    const channel = await resolve.messageChannel(channel_id);
+    const messages = await channel.messages.fetch({ limit, before, after, around });
+    return [...messages.values()].filter((message) => include === "all" || include === "system" === message.system).filter((message) => !types || types.includes(import_discord112.MessageType[message.type] ?? "")).sort((a, b) => a.createdTimestamp - b.createdTimestamp).map(serializeMessage2);
+  }
+});
+
+// src/tools/messages/remove-reaction.ts
+var removeReactionTool = ({ client, resolve }) => defineTool({
+  name: "remove_reaction",
+  title: "Remove reaction",
+  description: "Remove the bot's own reaction, or another user's reaction when user_id is given (requires Manage Messages).",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    message_id: snowflake,
+    emoji: emojiField,
+    user_id: snowflake.optional()
+  },
+  handler: async ({ channel_id, message_id, emoji: emoji3, user_id }) => {
+    const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
+    await findReaction(message, emoji3).users.remove(user_id ?? client.user.id);
+    return `Removed reaction ${emoji3}.`;
+  }
+});
+
+// src/tools/messages/search-messages.ts
+var searchMessagesTool = ({ resolve }) => defineTool({
+  name: "search_messages",
+  title: "Search messages",
+  description: "Search a channel's recent history by text, author or attachments. Bots have no server-side search, so this scans the latest scan_limit messages and filters them.",
+  access: "read",
+  untrusted: true,
+  input: {
+    channel_id: channelRef,
+    query: external_exports.string().min(1).optional().describe("Case-insensitive text the message must contain."),
+    author_id: snowflake.optional(),
+    has_attachments: external_exports.boolean().optional(),
+    has_embeds: external_exports.boolean().optional(),
+    pinned: external_exports.boolean().optional(),
+    scan_limit: external_exports.number().int().min(1).max(MAX_SCAN).default(200),
+    max_results: external_exports.number().int().min(1).max(100).default(25)
+  },
+  handler: async ({ channel_id, query: query2, author_id, has_attachments, has_embeds, pinned, scan_limit, max_results }) => {
+    const channel = await resolve.messageChannel(channel_id);
+    const needle = query2?.toLowerCase();
+    const matches = (await scanMessages(channel, scan_limit)).filter(
+      (message) => (!needle || message.content.toLowerCase().includes(needle)) && (!author_id || message.author.id === author_id) && (has_attachments === void 0 || message.attachments.size > 0 === has_attachments) && (has_embeds === void 0 || message.embeds.length > 0 === has_embeds) && (pinned === void 0 || message.pinned === pinned)
+    );
+    return matches.slice(0, max_results).map(serializeMessage2);
+  }
+});
+
+// src/tools/messages/send-message.ts
+var sendMessageTool = ({ resolve }) => defineTool({
+  name: "send_message",
+  title: "Send message",
+  description: "Send a message to a channel, optionally as a reply, with embeds or file attachments (by URL). @everyone and @here are blocked unless allow_everyone_mention is true.",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    content: external_exports.string().max(2e3).optional(),
+    embeds: external_exports.array(embedSchema).max(10).optional(),
+    file_urls: external_exports.array(external_exports.url()).max(10).optional().describe("Public URLs to attach as files."),
+    reply_to_message_id: snowflake.optional(),
+    allow_everyone_mention: external_exports.boolean().default(false)
+  },
+  handler: async ({ channel_id, content, embeds, file_urls, reply_to_message_id, allow_everyone_mention }) => {
+    if (!content && !embeds?.length && !file_urls?.length) {
+      throw new ToolError("Provide at least one of content, embeds or file_urls.");
     }
-  }),
-  defineTool({
-    name: "pin_message",
-    title: "Pin message",
-    description: "Pin a message in its channel.",
-    access: "write",
-    input: { channel_id: snowflake, message_id: snowflake, reason: reasonField },
-    handler: async ({ channel_id, message_id, reason }) => {
-      await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).pin(reason);
-      return `Pinned message ${message_id}.`;
-    }
-  }),
-  defineTool({
-    name: "unpin_message",
-    title: "Unpin message",
-    description: "Unpin a message.",
-    access: "write",
-    input: { channel_id: snowflake, message_id: snowflake, reason: reasonField },
-    handler: async ({ channel_id, message_id, reason }) => {
-      await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).unpin(reason);
-      return `Unpinned message ${message_id}.`;
-    }
-  }),
-  defineTool({
-    name: "list_pinned_messages",
-    title: "List pinned messages",
-    description: "List the pinned messages of a channel.",
-    access: "read",
-    untrusted: true,
-    input: { channel_id: snowflake },
-    handler: async ({ channel_id }) => {
-      const channel = await resolve.messageChannel(channel_id);
-      return (await channel.messages.fetchPins()).items.map((pin) => serializeMessage2(pin.message));
-    }
-  }),
-  defineTool({
-    name: "add_reaction",
-    title: "Add reaction",
-    description: "Add a reaction to a message as the bot.",
-    access: "write",
-    input: { channel_id: snowflake, message_id: snowflake, emoji: emojiField },
-    handler: async ({ channel_id, message_id, emoji: emoji3 }) => {
-      await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).react(emoji3);
-      return `Reacted with ${emoji3}.`;
-    }
-  }),
-  defineTool({
-    name: "remove_reaction",
-    title: "Remove reaction",
-    description: "Remove the bot's own reaction, or another user's reaction when user_id is given (requires Manage Messages).",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      message_id: snowflake,
-      emoji: emojiField,
-      user_id: snowflake.optional()
-    },
-    handler: async ({ channel_id, message_id, emoji: emoji3, user_id }) => {
-      const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
-      await findReaction(message, emoji3).users.remove(user_id ?? client.user.id);
-      return `Removed reaction ${emoji3}.`;
-    }
-  }),
-  defineTool({
-    name: "clear_reactions",
-    title: "Clear reactions",
-    description: "Remove all reactions from a message, or all reactions of one emoji when emoji is given.",
-    access: "destructive",
-    input: { channel_id: snowflake, message_id: snowflake, emoji: emojiField.optional() },
-    handler: async ({ channel_id, message_id, emoji: emoji3 }) => {
-      const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
-      if (emoji3) await findReaction(message, emoji3).remove();
-      else await message.reactions.removeAll();
-      return emoji3 ? `Removed all ${emoji3} reactions.` : "Removed all reactions.";
-    }
-  }),
-  defineTool({
-    name: "list_reaction_users",
-    title: "List reaction users",
-    description: "List the users who reacted to a message with a given emoji.",
-    access: "read",
-    input: {
-      channel_id: snowflake,
-      message_id: snowflake,
-      emoji: emojiField,
-      limit: external_exports.number().int().min(1).max(100).default(50)
-    },
-    handler: async ({ channel_id, message_id, emoji: emoji3, limit }) => {
-      const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
-      const users = await findReaction(message, emoji3).users.fetch({ limit });
-      return users.map((user) => ({ id: user.id, username: user.username, bot: user.bot }));
-    }
-  }),
-  defineTool({
-    name: "crosspost_message",
-    title: "Publish announcement",
-    description: "Publish a message of an announcement channel to all the channels following it.",
-    access: "write",
-    input: { channel_id: snowflake, message_id: snowflake },
-    handler: async ({ channel_id, message_id }) => {
-      const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
-      return serializeMessage2(await message.crosspost());
-    }
-  }),
-  defineTool({
-    name: "send_typing",
-    title: "Show typing indicator",
-    description: "Make the bot appear to be typing in a channel for a few seconds.",
-    access: "write",
-    input: { channel_id: snowflake },
-    handler: async ({ channel_id }) => {
-      await (await resolve.messageChannel(channel_id)).sendTyping();
-      return "Typing indicator sent.";
-    }
-  }),
-  defineTool({
-    name: "search_messages",
-    title: "Search messages",
-    description: "Search a channel's recent history by text, author or attachments. Bots have no server-side search, so this scans the latest scan_limit messages and filters them.",
-    access: "read",
-    untrusted: true,
-    input: {
-      channel_id: snowflake,
-      query: external_exports.string().min(1).optional().describe("Case-insensitive text the message must contain."),
-      author_id: snowflake.optional(),
-      has_attachments: external_exports.boolean().optional(),
-      has_embeds: external_exports.boolean().optional(),
-      pinned: external_exports.boolean().optional(),
-      scan_limit: external_exports.number().int().min(1).max(MAX_SCAN).default(200),
-      max_results: external_exports.number().int().min(1).max(100).default(25)
-    },
-    handler: async ({ channel_id, query: query2, author_id, has_attachments, has_embeds, pinned, scan_limit, max_results }) => {
-      const channel = await resolve.messageChannel(channel_id);
-      const needle = query2?.toLowerCase();
-      const matches = (await scanMessages(channel, scan_limit)).filter(
-        (message) => (!needle || message.content.toLowerCase().includes(needle)) && (!author_id || message.author.id === author_id) && (has_attachments === void 0 || message.attachments.size > 0 === has_attachments) && (has_embeds === void 0 || message.embeds.length > 0 === has_embeds) && (pinned === void 0 || message.pinned === pinned)
-      );
-      return matches.slice(0, max_results).map(serializeMessage2);
-    }
-  }),
-  defineTool({
-    name: "purge_user_messages",
-    title: "Purge a user's messages",
-    description: "Delete the recent messages of one user in a channel (scans the latest scan_limit messages; Discord ignores messages older than 14 days).",
-    access: "destructive",
-    input: {
-      channel_id: snowflake,
-      author_id: snowflake,
-      scan_limit: external_exports.number().int().min(1).max(MAX_SCAN).default(200)
-    },
-    handler: async ({ channel_id, author_id, scan_limit }) => {
-      const channel = await resolve.messageChannel(channel_id);
-      const targets = (await scanMessages(channel, scan_limit)).filter((message) => message.author.id === author_id);
-      let deleted = 0;
-      for (let start = 0; start < targets.length; start += 100) {
-        deleted += (await channel.bulkDelete(targets.slice(start, start + 100), true)).size;
-      }
-      return `Deleted ${deleted} of ${targets.length} matching messages.`;
-    }
-  }),
-  defineTool({
-    name: "create_poll",
-    title: "Create poll",
-    description: "Send a poll to a channel.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      question: external_exports.string().min(1).max(300),
-      answers: external_exports.array(external_exports.string().min(1).max(55)).min(2).max(10),
-      duration_hours: external_exports.number().int().min(1).max(768).default(24),
-      allow_multiselect: external_exports.boolean().default(false)
-    },
-    handler: async ({ channel_id, question, answers, duration_hours, allow_multiselect }) => {
-      const channel = await resolve.messageChannel(channel_id);
-      const message = await channel.send({
-        poll: {
-          question: { text: question },
-          answers: answers.map((text) => ({ text })),
-          duration: duration_hours,
-          allowMultiselect: allow_multiselect
-        }
-      });
-      return serializeMessage2(message);
-    }
-  }),
-  defineTool({
-    name: "get_poll_results",
-    title: "Get poll results",
-    description: "Read the current vote counts of a poll message.",
-    access: "read",
-    input: { channel_id: snowflake, message_id: snowflake },
-    handler: async ({ channel_id, message_id }) => {
-      const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
-      if (!message.poll) throw new ToolError(`Message ${message_id} is not a poll.`);
-      return {
-        question: message.poll.question.text,
-        finalized: message.poll.resultsFinalized,
-        expires_at: message.poll.expiresAt?.toISOString() ?? null,
-        answers: message.poll.answers.map((answer) => ({ id: answer.id, text: answer.text, votes: answer.voteCount }))
-      };
-    }
-  }),
-  defineTool({
-    name: "end_poll",
-    title: "End poll",
-    description: "End a poll immediately (only polls created by the bot).",
-    access: "write",
-    input: { channel_id: snowflake, message_id: snowflake },
-    handler: async ({ channel_id, message_id }) => {
-      const message = await fetchMessage(await resolve.messageChannel(channel_id), message_id);
-      if (!message.poll) throw new ToolError(`Message ${message_id} is not a poll.`);
-      await message.poll.end();
-      return `Ended poll ${message_id}.`;
-    }
-  })
+    const channel = await resolve.messageChannel(channel_id);
+    const message = await channel.send({
+      content,
+      embeds: embeds?.map(toApiEmbed),
+      files: file_urls,
+      reply: reply_to_message_id ? { messageReference: reply_to_message_id } : void 0,
+      allowedMentions: { parse: allow_everyone_mention ? ["users", "roles", "everyone"] : ["users", "roles"] }
+    });
+    return serializeMessage2(message);
+  }
+});
+
+// src/tools/messages/send-typing.ts
+var sendTypingTool = ({ resolve }) => defineTool({
+  name: "send_typing",
+  title: "Show typing indicator",
+  description: "Make the bot appear to be typing in a channel for a few seconds.",
+  access: "write",
+  input: { channel_id: channelRef },
+  handler: async ({ channel_id }) => {
+    await (await resolve.messageChannel(channel_id)).sendTyping();
+    return "Typing indicator sent.";
+  }
+});
+
+// src/tools/messages/unpin-message.ts
+var unpinMessageTool = ({ resolve }) => defineTool({
+  name: "unpin_message",
+  title: "Unpin message",
+  description: "Unpin a message.",
+  access: "write",
+  input: { channel_id: channelRef, message_id: snowflake, reason: reasonField },
+  handler: async ({ channel_id, message_id, reason }) => {
+    await (await fetchMessage(await resolve.messageChannel(channel_id), message_id)).unpin(reason);
+    return `Unpinned message ${message_id}.`;
+  }
+});
+
+// src/tools/messages/index.ts
+var messageTools = (context) => [
+  sendMessageTool(context),
+  readMessagesTool(context),
+  getMessageTool(context),
+  editMessageTool(context),
+  deleteMessageTool(context),
+  bulkDeleteMessagesTool(context),
+  pinMessageTool(context),
+  unpinMessageTool(context),
+  listPinnedMessagesTool(context),
+  addReactionTool(context),
+  removeReactionTool(context),
+  clearReactionsTool(context),
+  listReactionUsersTool(context),
+  crosspostMessageTool(context),
+  sendTypingTool(context),
+  searchMessagesTool(context),
+  deleteSystemMessagesTool(context),
+  purgeUserMessagesTool(context),
+  createPollTool(context),
+  getPollResultsTool(context),
+  endPollTool(context)
 ];
 
-// src/tools/platform.ts
-var import_discord15 = __toESM(require_src(), 1);
-var platformTools = ({ client, resolve }) => [
-  defineTool({
-    name: "get_guild_onboarding",
-    title: "Get onboarding",
-    description: "Read the onboarding configuration (prompts, default channels) of a community guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => client.rest.get(import_discord15.Routes.guildOnboarding(resolve.guild(guild_id).id))
-  }),
-  defineTool({
-    name: "edit_guild_onboarding",
-    title: "Edit onboarding",
-    description: "Edit the onboarding of a community guild. prompts, when given, replaces all prompts (Discord onboarding prompt objects).",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      enabled: external_exports.boolean().optional(),
-      default_channel_ids: external_exports.array(snowflake).optional(),
-      mode: external_exports.union([external_exports.literal(0), external_exports.literal(1)]).optional().describe("0 = default, 1 = advanced."),
-      prompts: external_exports.array(freeObject).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, reason, ...body }) => client.rest.put(import_discord15.Routes.guildOnboarding(resolve.guild(guild_id).id), { body, reason })
-  }),
-  defineTool({
-    name: "set_incident_actions",
-    title: "Set raid protection",
-    description: "Temporarily disable invites and/or DMs from guild members (raid protection). Pass an ISO date up to 24h ahead, or null to re-enable.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      invites_disabled_until: external_exports.iso.datetime({ offset: true }).nullable().optional(),
-      dms_disabled_until: external_exports.iso.datetime({ offset: true }).nullable().optional()
-    },
-    handler: async ({ guild_id, ...body }) => client.rest.put(import_discord15.Routes.guildIncidentActions(resolve.guild(guild_id).id), { body })
-  }),
-  defineTool({
-    name: "list_soundboard_sounds",
-    title: "List soundboard sounds",
-    description: "List the custom soundboard sounds of a guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => client.rest.get(import_discord15.Routes.guildSoundboardSounds(resolve.guild(guild_id).id))
-  }),
-  defineTool({
-    name: "list_default_soundboard_sounds",
-    title: "List default soundboard sounds",
-    description: "List Discord's built-in soundboard sounds.",
-    access: "read",
-    input: {},
-    handler: async () => client.rest.get(import_discord15.Routes.soundboardDefaultSounds())
-  }),
-  defineTool({
-    name: "create_soundboard_sound",
-    title: "Create soundboard sound",
-    description: "Upload a soundboard sound from an MP3 or OGG URL (max 5.2 seconds, 512 KB).",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(2).max(32),
-      sound_url: external_exports.url(),
-      volume: external_exports.number().min(0).max(1).optional(),
-      emoji_name: external_exports.string().optional().describe("Unicode emoji shown next to the sound."),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, sound_url, reason, ...rest }) => client.rest.post(import_discord15.Routes.guildSoundboardSounds(resolve.guild(guild_id).id), {
-      body: { ...rest, sound: await urlToDataUri(sound_url) },
-      reason
-    })
-  }),
-  defineTool({
-    name: "edit_soundboard_sound",
-    title: "Edit soundboard sound",
-    description: "Rename a soundboard sound or change its volume or emoji.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      sound_id: snowflake,
-      name: external_exports.string().min(2).max(32).optional(),
-      volume: external_exports.number().min(0).max(1).optional(),
-      emoji_name: external_exports.string().nullable().optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, sound_id, reason, ...body }) => client.rest.patch(import_discord15.Routes.guildSoundboardSound(resolve.guild(guild_id).id, sound_id), { body, reason })
-  }),
-  defineTool({
-    name: "delete_soundboard_sound",
-    title: "Delete soundboard sound",
-    description: "Delete a custom soundboard sound.",
-    access: "destructive",
-    input: { guild_id: guildIdField, sound_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, sound_id, reason }) => {
-      await client.rest.delete(import_discord15.Routes.guildSoundboardSound(resolve.guild(guild_id).id, sound_id), { reason });
-      return `Deleted sound ${sound_id}.`;
-    }
-  }),
-  defineTool({
-    name: "play_soundboard_sound",
-    title: "Play soundboard sound",
-    description: "Play a soundboard sound in a voice channel where the bot is connected.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      sound_id: snowflake,
-      source_guild_id: snowflake.optional().describe("Guild owning the sound, if not the channel's guild.")
-    },
-    handler: async ({ channel_id, sound_id, source_guild_id }) => {
-      await client.rest.post(import_discord15.Routes.sendSoundboardSound(channel_id), {
-        body: { sound_id, source_guild_id }
-      });
-      return `Played sound ${sound_id}.`;
-    }
-  }),
-  defineTool({
-    name: "set_voice_channel_status",
-    title: "Set voice channel status",
-    description: "Set the short status text shown under a voice channel's name (empty string clears it).",
-    access: "write",
-    input: { channel_id: snowflake, status: external_exports.string().max(500) },
-    handler: async ({ channel_id, status }) => {
-      await client.rest.put(import_discord15.Routes.channelVoiceStatus(channel_id), { body: { status } });
-      return "Voice channel status updated.";
-    }
-  }),
-  defineTool({
-    name: "list_voice_regions",
-    title: "List voice regions",
-    description: "List voice regions, for a guild when guild_id is given or globally otherwise.",
-    access: "read",
-    input: { guild_id: snowflake.optional() },
-    handler: async ({ guild_id }) => client.rest.get(guild_id ? import_discord15.Routes.guildVoiceRegions(guild_id) : import_discord15.Routes.voiceRegions())
-  }),
-  defineTool({
-    name: "list_sticker_packs",
-    title: "List sticker packs",
-    description: "List Discord's standard (Nitro) sticker packs.",
-    access: "read",
-    input: {},
-    handler: async () => client.rest.get(import_discord15.Routes.stickerPacks())
-  }),
-  defineTool({
-    name: "get_sticker",
-    title: "Get sticker",
-    description: "Get any sticker by id.",
-    access: "read",
-    input: { sticker_id: snowflake },
-    handler: async ({ sticker_id }) => client.rest.get(import_discord15.Routes.sticker(sticker_id))
-  }),
-  defineTool({
-    name: "get_guild_preview",
-    title: "Get guild preview",
-    description: "Get the public preview of a discoverable guild (name, counts, emojis, features).",
-    access: "read",
-    input: { guild_id: snowflake },
-    handler: async ({ guild_id }) => client.rest.get(import_discord15.Routes.guildPreview(guild_id))
-  }),
-  defineTool({
-    name: "get_guild_widget_settings",
-    title: "Get widget settings",
-    description: "Read whether the guild widget is enabled and for which invite channel.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => client.rest.get(import_discord15.Routes.guildWidgetSettings(resolve.guild(guild_id).id))
-  }),
-  defineTool({
-    name: "edit_guild_widget_settings",
-    title: "Edit widget settings",
-    description: "Enable/disable the guild widget and choose its invite channel.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      enabled: external_exports.boolean().optional(),
-      channel_id: snowflake.nullable().optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, reason, ...body }) => client.rest.patch(import_discord15.Routes.guildWidgetSettings(resolve.guild(guild_id).id), { body, reason })
-  }),
-  defineTool({
-    name: "get_guild_widget",
-    title: "Get guild widget",
-    description: "Read the public widget data of a guild (online members, voice channels, invite).",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => client.rest.get(import_discord15.Routes.guildWidgetJSON(resolve.guild(guild_id).id))
-  }),
-  defineTool({
-    name: "set_guild_mfa_level",
-    title: "Set guild MFA requirement",
-    description: "Require (or stop requiring) 2FA for moderators. Only works when the bot's owner is the guild owner.",
-    access: "write",
-    input: { guild_id: guildIdField, require_mfa: external_exports.boolean(), reason: reasonField },
-    handler: async ({ guild_id, require_mfa, reason }) => client.rest.post(import_discord15.Routes.guildMFA(resolve.guild(guild_id).id), { body: { level: require_mfa ? 1 : 0 }, reason })
-  }),
-  defineTool({
-    name: "get_role_member_counts",
-    title: "Get role member counts",
-    description: "Count the members of every role in a guild, without fetching the member list.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => client.rest.get(import_discord15.Routes.guildRoleMemberCounts(resolve.guild(guild_id).id))
-  }),
-  defineTool({
-    name: "get_member_verification_form",
-    title: "Get membership screening",
-    description: "Read the membership screening (rules gate) form of a community guild.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => client.rest.get(import_discord15.Routes.guildMemberVerification(resolve.guild(guild_id).id))
-  }),
-  defineTool({
-    name: "set_bot_nickname",
-    title: "Set bot nickname",
-    description: "Change the bot's own nickname in a guild (null resets it).",
-    access: "write",
-    input: { guild_id: guildIdField, nickname: external_exports.string().max(32).nullable(), reason: reasonField },
-    handler: async ({ guild_id, nickname, reason }) => client.rest.patch(import_discord15.Routes.guildCurrentMemberNickname(resolve.guild(guild_id).id), {
-      body: { nick: nickname },
-      reason
-    })
-  }),
-  defineTool({
-    name: "edit_bot_profile",
-    title: "Edit bot profile",
-    description: "Change the bot account's username, avatar or banner (images by URL). Username changes are rate limited.",
-    access: "write",
-    input: {
-      username: external_exports.string().min(2).max(32).optional(),
-      avatar_url: external_exports.url().optional(),
-      banner_url: external_exports.url().optional()
-    },
-    handler: async ({ username, avatar_url, banner_url }) => client.rest.patch(import_discord15.Routes.user("@me"), {
-      body: {
-        username,
-        avatar: avatar_url ? await urlToDataUri(avatar_url) : void 0,
-        banner: banner_url ? await urlToDataUri(banner_url) : void 0
-      }
-    })
-  }),
-  defineTool({
-    name: "create_dm_channel",
-    title: "Open DM channel",
-    description: "Open (or get) the DM channel with a user and return its id.",
-    access: "write",
-    input: { user_id: snowflake },
-    handler: async ({ user_id }) => client.rest.post(import_discord15.Routes.userChannels(), { body: { recipient_id: user_id } })
-  }),
-  defineTool({
-    name: "follow_announcement_channel",
-    title: "Follow announcement channel",
-    description: "Make an announcement channel's posts appear in another channel of your guild.",
-    access: "write",
-    input: { announcement_channel_id: snowflake, target_channel_id: snowflake },
-    handler: async ({ announcement_channel_id, target_channel_id }) => client.rest.post(import_discord15.Routes.channelFollowers(announcement_channel_id), {
-      body: { webhook_channel_id: target_channel_id }
-    })
-  }),
-  defineTool({
-    name: "list_channel_invites",
-    title: "List channel invites",
-    description: "List the active invites of one channel.",
-    access: "read",
-    input: { channel_id: snowflake },
-    handler: async ({ channel_id }) => client.rest.get(import_discord15.Routes.channelInvites(channel_id))
-  }),
-  defineTool({
-    name: "get_invite",
-    title: "Get invite",
-    description: "Resolve an invite code to its guild, channel and (optionally) member counts.",
-    access: "read",
-    input: { code: external_exports.string().min(1) },
-    handler: async ({ code }) => client.rest.get(import_discord15.Routes.invite(code), {
-      query: new URLSearchParams({ with_counts: "true", with_expiration: "true" })
-    })
-  }),
-  defineTool({
-    name: "get_template",
-    title: "Get guild template",
-    description: "Resolve a guild template code.",
-    access: "read",
-    input: { code: external_exports.string().min(1) },
-    handler: async ({ code }) => client.rest.get(import_discord15.Routes.template(code))
-  }),
-  defineTool({
-    name: "get_gateway_info",
-    title: "Get gateway info",
-    description: "Read the recommended shard count and session start limits of the bot.",
-    access: "read",
-    input: {},
-    handler: async () => client.rest.get(import_discord15.Routes.gatewayBot())
+// src/tools/platform/create-dm-channel.ts
+var import_discord113 = __toESM(require_src(), 1);
+var createDmChannelTool = ({ client }) => defineTool({
+  name: "create_dm_channel",
+  title: "Open DM channel",
+  description: "Open (or get) the DM channel with a user and return its id.",
+  access: "write",
+  input: { user_id: snowflake },
+  handler: async ({ user_id }) => client.rest.post(import_discord113.Routes.userChannels(), { body: { recipient_id: user_id } })
+});
+
+// src/tools/platform/create-soundboard-sound.ts
+var import_discord114 = __toESM(require_src(), 1);
+var createSoundboardSoundTool = ({ client, resolve }) => defineTool({
+  name: "create_soundboard_sound",
+  title: "Create soundboard sound",
+  description: "Upload a soundboard sound from an MP3 or OGG URL (max 5.2 seconds, 512 KB).",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(2).max(32),
+    sound_url: external_exports.url(),
+    volume: external_exports.number().min(0).max(1).optional(),
+    emoji_name: external_exports.string().optional().describe("Unicode emoji shown next to the sound."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, sound_url, reason, ...rest }) => client.rest.post(import_discord114.Routes.guildSoundboardSounds(resolve.guild(guild_id).id), {
+    body: { ...rest, sound: await urlToDataUri(sound_url) },
+    reason
   })
+});
+
+// src/tools/platform/delete-soundboard-sound.ts
+var import_discord115 = __toESM(require_src(), 1);
+var deleteSoundboardSoundTool = ({ client, resolve }) => defineTool({
+  name: "delete_soundboard_sound",
+  title: "Delete soundboard sound",
+  description: "Delete a custom soundboard sound.",
+  access: "destructive",
+  input: { guild_id: guildIdField, sound_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, sound_id, reason }) => {
+    await client.rest.delete(import_discord115.Routes.guildSoundboardSound(resolve.guild(guild_id).id, sound_id), { reason });
+    return `Deleted sound ${sound_id}.`;
+  }
+});
+
+// src/tools/platform/edit-bot-profile.ts
+var import_discord116 = __toESM(require_src(), 1);
+var editBotProfileTool = ({ client }) => defineTool({
+  name: "edit_bot_profile",
+  title: "Edit bot profile",
+  description: "Change the bot account's username, avatar or banner (images by URL). Username changes are rate limited.",
+  access: "write",
+  input: {
+    username: external_exports.string().min(2).max(32).optional(),
+    avatar_url: external_exports.url().optional(),
+    banner_url: external_exports.url().optional()
+  },
+  handler: async ({ username, avatar_url, banner_url }) => client.rest.patch(import_discord116.Routes.user("@me"), {
+    body: {
+      username,
+      avatar: avatar_url ? await urlToDataUri(avatar_url) : void 0,
+      banner: banner_url ? await urlToDataUri(banner_url) : void 0
+    }
+  })
+});
+
+// src/tools/platform/edit-guild-onboarding.ts
+var import_discord117 = __toESM(require_src(), 1);
+var editGuildOnboardingTool = ({ client, resolve }) => defineTool({
+  name: "edit_guild_onboarding",
+  title: "Edit onboarding",
+  description: "Edit the onboarding of a community guild. prompts, when given, replaces all prompts: ids are generated for you, and each option can name an emoji (unicode, custom emoji id, or the name of one of the server's emojis). Read the current setup with get_guild_onboarding first to keep existing prompt ids.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    enabled: external_exports.boolean().optional(),
+    default_channel_ids: external_exports.array(snowflake).optional(),
+    mode: external_exports.union([external_exports.literal(0), external_exports.literal(1)]).optional().describe("0 = default, 1 = advanced."),
+    prompts: external_exports.array(onboardingPrompt).max(15).optional(),
+    raw_prompts: external_exports.array(freeObject).optional().describe("Discord prompt objects, sent as they are."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, reason, prompts, raw_prompts, ...body }) => {
+    const guild = resolve.guild(guild_id);
+    return client.rest.put(import_discord117.Routes.guildOnboarding(guild.id), {
+      body: { ...body, prompts: prompts ? buildOnboardingPrompts(guild, prompts) : raw_prompts },
+      reason
+    });
+  }
+});
+
+// src/tools/platform/edit-guild-widget-settings.ts
+var import_discord118 = __toESM(require_src(), 1);
+var editGuildWidgetSettingsTool = ({ client, resolve }) => defineTool({
+  name: "edit_guild_widget_settings",
+  title: "Edit widget settings",
+  description: "Enable/disable the guild widget and choose its invite channel.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    enabled: external_exports.boolean().optional(),
+    channel_id: snowflake.nullable().optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, reason, ...body }) => client.rest.patch(import_discord118.Routes.guildWidgetSettings(resolve.guild(guild_id).id), { body, reason })
+});
+
+// src/tools/platform/edit-soundboard-sound.ts
+var import_discord119 = __toESM(require_src(), 1);
+var editSoundboardSoundTool = ({ client, resolve }) => defineTool({
+  name: "edit_soundboard_sound",
+  title: "Edit soundboard sound",
+  description: "Rename a soundboard sound or change its volume or emoji.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    sound_id: snowflake,
+    name: external_exports.string().min(2).max(32).optional(),
+    volume: external_exports.number().min(0).max(1).optional(),
+    emoji_name: external_exports.string().nullable().optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, sound_id, reason, ...body }) => client.rest.patch(import_discord119.Routes.guildSoundboardSound(resolve.guild(guild_id).id, sound_id), { body, reason })
+});
+
+// src/tools/platform/follow-announcement-channel.ts
+var import_discord120 = __toESM(require_src(), 1);
+var followAnnouncementChannelTool = ({ client }) => defineTool({
+  name: "follow_announcement_channel",
+  title: "Follow announcement channel",
+  description: "Make an announcement channel's posts appear in another channel of your guild.",
+  access: "write",
+  input: { announcement_channel_id: snowflake, target_channel_id: snowflake },
+  handler: async ({ announcement_channel_id, target_channel_id }) => client.rest.post(import_discord120.Routes.channelFollowers(announcement_channel_id), {
+    body: { webhook_channel_id: target_channel_id }
+  })
+});
+
+// src/tools/platform/get-gateway-info.ts
+var import_discord121 = __toESM(require_src(), 1);
+var getGatewayInfoTool = ({ client }) => defineTool({
+  name: "get_gateway_info",
+  title: "Get gateway info",
+  description: "Read the recommended shard count and session start limits of the bot.",
+  access: "read",
+  input: {},
+  handler: async () => client.rest.get(import_discord121.Routes.gatewayBot())
+});
+
+// src/tools/platform/get-guild-onboarding.ts
+var import_discord122 = __toESM(require_src(), 1);
+var getGuildOnboardingTool = ({ client, resolve }) => defineTool({
+  name: "get_guild_onboarding",
+  title: "Get onboarding",
+  description: "Read the onboarding configuration (prompts, default channels) of a community guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => client.rest.get(import_discord122.Routes.guildOnboarding(resolve.guild(guild_id).id))
+});
+
+// src/tools/platform/get-guild-preview.ts
+var import_discord123 = __toESM(require_src(), 1);
+var getGuildPreviewTool = ({ client }) => defineTool({
+  name: "get_guild_preview",
+  title: "Get guild preview",
+  description: "Get the public preview of a discoverable guild (name, counts, emojis, features).",
+  access: "read",
+  input: { guild_id: snowflake },
+  handler: async ({ guild_id }) => client.rest.get(import_discord123.Routes.guildPreview(guild_id))
+});
+
+// src/tools/platform/get-guild-widget.ts
+var import_discord124 = __toESM(require_src(), 1);
+var getGuildWidgetTool = ({ client, resolve }) => defineTool({
+  name: "get_guild_widget",
+  title: "Get guild widget",
+  description: "Read the public widget data of a guild (online members, voice channels, invite).",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => client.rest.get(import_discord124.Routes.guildWidgetJSON(resolve.guild(guild_id).id))
+});
+
+// src/tools/platform/get-guild-widget-settings.ts
+var import_discord125 = __toESM(require_src(), 1);
+var getGuildWidgetSettingsTool = ({ client, resolve }) => defineTool({
+  name: "get_guild_widget_settings",
+  title: "Get widget settings",
+  description: "Read whether the guild widget is enabled and for which invite channel.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => client.rest.get(import_discord125.Routes.guildWidgetSettings(resolve.guild(guild_id).id))
+});
+
+// src/tools/platform/get-invite.ts
+var import_discord126 = __toESM(require_src(), 1);
+var getInviteTool = ({ client }) => defineTool({
+  name: "get_invite",
+  title: "Get invite",
+  description: "Resolve an invite code to its guild, channel and (optionally) member counts.",
+  access: "read",
+  input: { code: external_exports.string().min(1) },
+  handler: async ({ code }) => client.rest.get(import_discord126.Routes.invite(code), {
+    query: new URLSearchParams({ with_counts: "true", with_expiration: "true" })
+  })
+});
+
+// src/tools/platform/get-member-verification-form.ts
+var import_discord127 = __toESM(require_src(), 1);
+var getMemberVerificationFormTool = ({ client, resolve }) => defineTool({
+  name: "get_member_verification_form",
+  title: "Get membership screening",
+  description: "Read the membership screening (rules gate) form of a community guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => client.rest.get(import_discord127.Routes.guildMemberVerification(resolve.guild(guild_id).id))
+});
+
+// src/tools/platform/get-role-member-counts.ts
+var import_discord128 = __toESM(require_src(), 1);
+var getRoleMemberCountsTool = ({ client, resolve }) => defineTool({
+  name: "get_role_member_counts",
+  title: "Get role member counts",
+  description: "Count the members of every role in a guild, without fetching the member list.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => client.rest.get(import_discord128.Routes.guildRoleMemberCounts(resolve.guild(guild_id).id))
+});
+
+// src/tools/platform/get-sticker.ts
+var import_discord129 = __toESM(require_src(), 1);
+var getStickerTool = ({ client }) => defineTool({
+  name: "get_sticker",
+  title: "Get sticker",
+  description: "Get any sticker by id.",
+  access: "read",
+  input: { sticker_id: snowflake },
+  handler: async ({ sticker_id }) => client.rest.get(import_discord129.Routes.sticker(sticker_id))
+});
+
+// src/tools/platform/get-template.ts
+var import_discord130 = __toESM(require_src(), 1);
+var getTemplateTool = ({ client }) => defineTool({
+  name: "get_template",
+  title: "Get guild template",
+  description: "Resolve a guild template code.",
+  access: "read",
+  input: { code: external_exports.string().min(1) },
+  handler: async ({ code }) => client.rest.get(import_discord130.Routes.template(code))
+});
+
+// src/tools/platform/list-channel-invites.ts
+var import_discord131 = __toESM(require_src(), 1);
+var listChannelInvitesTool = ({ client }) => defineTool({
+  name: "list_channel_invites",
+  title: "List channel invites",
+  description: "List the active invites of one channel.",
+  access: "read",
+  input: { channel_id: snowflake },
+  handler: async ({ channel_id }) => client.rest.get(import_discord131.Routes.channelInvites(channel_id))
+});
+
+// src/tools/platform/list-default-soundboard-sounds.ts
+var import_discord132 = __toESM(require_src(), 1);
+var listDefaultSoundboardSoundsTool = ({ client }) => defineTool({
+  name: "list_default_soundboard_sounds",
+  title: "List default soundboard sounds",
+  description: "List Discord's built-in soundboard sounds.",
+  access: "read",
+  input: {},
+  handler: async () => client.rest.get(import_discord132.Routes.soundboardDefaultSounds())
+});
+
+// src/tools/platform/list-soundboard-sounds.ts
+var import_discord133 = __toESM(require_src(), 1);
+var listSoundboardSoundsTool = ({ client, resolve }) => defineTool({
+  name: "list_soundboard_sounds",
+  title: "List soundboard sounds",
+  description: "List the custom soundboard sounds of a guild.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => client.rest.get(import_discord133.Routes.guildSoundboardSounds(resolve.guild(guild_id).id))
+});
+
+// src/tools/platform/list-sticker-packs.ts
+var import_discord134 = __toESM(require_src(), 1);
+var listStickerPacksTool = ({ client }) => defineTool({
+  name: "list_sticker_packs",
+  title: "List sticker packs",
+  description: "List Discord's standard (Nitro) sticker packs.",
+  access: "read",
+  input: {},
+  handler: async () => client.rest.get(import_discord134.Routes.stickerPacks())
+});
+
+// src/tools/platform/list-voice-regions.ts
+var import_discord135 = __toESM(require_src(), 1);
+var listVoiceRegionsTool = ({ client }) => defineTool({
+  name: "list_voice_regions",
+  title: "List voice regions",
+  description: "List voice regions, for a guild when guild_id is given or globally otherwise.",
+  access: "read",
+  input: { guild_id: snowflake.optional() },
+  handler: async ({ guild_id }) => client.rest.get(guild_id ? import_discord135.Routes.guildVoiceRegions(guild_id) : import_discord135.Routes.voiceRegions())
+});
+
+// src/tools/platform/play-soundboard-sound.ts
+var import_discord136 = __toESM(require_src(), 1);
+var playSoundboardSoundTool = ({ client }) => defineTool({
+  name: "play_soundboard_sound",
+  title: "Play soundboard sound",
+  description: "Play a soundboard sound in a voice channel where the bot is connected.",
+  access: "write",
+  input: {
+    channel_id: snowflake,
+    sound_id: snowflake,
+    source_guild_id: snowflake.optional().describe("Guild owning the sound, if not the channel's guild.")
+  },
+  handler: async ({ channel_id, sound_id, source_guild_id }) => {
+    await client.rest.post(import_discord136.Routes.sendSoundboardSound(channel_id), {
+      body: { sound_id, source_guild_id }
+    });
+    return `Played sound ${sound_id}.`;
+  }
+});
+
+// src/tools/platform/set-bot-nickname.ts
+var import_discord137 = __toESM(require_src(), 1);
+var setBotNicknameTool = ({ client, resolve }) => defineTool({
+  name: "set_bot_nickname",
+  title: "Set bot nickname",
+  description: "Change the bot's own nickname in a guild (null resets it).",
+  access: "write",
+  input: { guild_id: guildIdField, nickname: external_exports.string().max(32).nullable(), reason: reasonField },
+  handler: async ({ guild_id, nickname, reason }) => client.rest.patch(import_discord137.Routes.guildCurrentMemberNickname(resolve.guild(guild_id).id), {
+    body: { nick: nickname },
+    reason
+  })
+});
+
+// src/tools/platform/set-guild-mfa-level.ts
+var import_discord138 = __toESM(require_src(), 1);
+var setGuildMfaLevelTool = ({ client, resolve }) => defineTool({
+  name: "set_guild_mfa_level",
+  title: "Set guild MFA requirement",
+  description: "Require (or stop requiring) 2FA for moderators. Only works when the bot's owner is the guild owner.",
+  access: "write",
+  input: { guild_id: guildIdField, require_mfa: external_exports.boolean(), reason: reasonField },
+  handler: async ({ guild_id, require_mfa, reason }) => client.rest.post(import_discord138.Routes.guildMFA(resolve.guild(guild_id).id), { body: { level: require_mfa ? 1 : 0 }, reason })
+});
+
+// src/tools/platform/set-incident-actions.ts
+var import_discord139 = __toESM(require_src(), 1);
+var setIncidentActionsTool = ({ client, resolve }) => defineTool({
+  name: "set_incident_actions",
+  title: "Set raid protection",
+  description: "Temporarily disable invites and/or DMs from guild members (raid protection). Pass an ISO date up to 24h ahead, or null to re-enable.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    invites_disabled_until: external_exports.iso.datetime({ offset: true }).nullable().optional(),
+    dms_disabled_until: external_exports.iso.datetime({ offset: true }).nullable().optional()
+  },
+  handler: async ({ guild_id, ...body }) => client.rest.put(import_discord139.Routes.guildIncidentActions(resolve.guild(guild_id).id), { body })
+});
+
+// src/tools/platform/set-voice-channel-status.ts
+var import_discord140 = __toESM(require_src(), 1);
+var setVoiceChannelStatusTool = ({ client }) => defineTool({
+  name: "set_voice_channel_status",
+  title: "Set voice channel status",
+  description: "Set the short status text shown under a voice channel's name (empty string clears it).",
+  access: "write",
+  input: { channel_id: snowflake, status: external_exports.string().max(500) },
+  handler: async ({ channel_id, status }) => {
+    await client.rest.put(import_discord140.Routes.channelVoiceStatus(channel_id), { body: { status } });
+    return "Voice channel status updated.";
+  }
+});
+
+// src/tools/platform/index.ts
+var platformTools = (context) => [
+  getGuildOnboardingTool(context),
+  editGuildOnboardingTool(context),
+  setIncidentActionsTool(context),
+  listSoundboardSoundsTool(context),
+  listDefaultSoundboardSoundsTool(context),
+  createSoundboardSoundTool(context),
+  editSoundboardSoundTool(context),
+  deleteSoundboardSoundTool(context),
+  playSoundboardSoundTool(context),
+  setVoiceChannelStatusTool(context),
+  listVoiceRegionsTool(context),
+  listStickerPacksTool(context),
+  getStickerTool(context),
+  getGuildPreviewTool(context),
+  getGuildWidgetSettingsTool(context),
+  editGuildWidgetSettingsTool(context),
+  getGuildWidgetTool(context),
+  setGuildMfaLevelTool(context),
+  getRoleMemberCountsTool(context),
+  getMemberVerificationFormTool(context),
+  setBotNicknameTool(context),
+  editBotProfileTool(context),
+  createDmChannelTool(context),
+  followAnnouncementChannelTool(context),
+  listChannelInvitesTool(context),
+  getInviteTool(context),
+  getTemplateTool(context),
+  getGatewayInfoTool(context)
 ];
 
-// src/tools/raw.ts
+// src/tools/raw/shared.ts
 var path = external_exports.string().regex(/^\/[A-Za-z0-9_\-/@.]*$/, "must start with / and contain only path characters").describe("Path relative to the API root, e.g. /guilds/123/preview. Do not include /api/v10.");
 var query = freeObject.optional().describe("Query string parameters.");
 function toSearchParams(query2) {
@@ -117259,557 +119437,710 @@ function assertSafePath(value) {
   if (value.includes("..") || value.startsWith("//")) throw new ToolError("Invalid path.");
   return value;
 }
-var rawTools = ({ client }) => [
-  defineTool({
-    name: "discord_api_get",
-    title: "Raw Discord API GET",
-    description: "Call any Discord REST endpoint with GET using the bot token. Read-only.",
-    access: "read",
-    input: { path, query },
-    handler: async (args) => client.rest.get(assertSafePath(args.path), {
-      query: toSearchParams(args.query)
-    })
-  }),
-  defineTool({
-    name: "discord_api_request",
-    title: "Raw Discord API request",
-    description: "Call any Discord REST endpoint with POST, PUT, PATCH or DELETE using the bot token. Can modify or delete anything the bot is allowed to: use a typed tool when one exists.",
-    access: "destructive",
-    input: {
-      method: external_exports.enum(["POST", "PUT", "PATCH", "DELETE"]),
-      path,
-      query,
-      body: external_exports.union([freeObject, external_exports.array(external_exports.unknown())]).optional(),
-      reason: external_exports.string().max(512).optional().describe("Audit log reason.")
-    },
-    handler: async (args) => {
-      const options = {
-        body: args.body,
-        reason: args.reason,
-        query: toSearchParams(args.query)
-      };
-      const route = assertSafePath(args.path);
-      switch (args.method) {
-        case "POST":
-          return client.rest.post(route, options);
-        case "PUT":
-          return client.rest.put(route, options);
-        case "PATCH":
-          return client.rest.patch(route, options);
-        case "DELETE":
-          return client.rest.delete(route, options);
-      }
-    }
-  })
-];
 
-// src/tools/roles.ts
-var roleTools = ({ resolve }) => [
-  defineTool({
-    name: "list_roles",
-    title: "List roles",
-    description: "List the roles of a guild, highest position first.",
-    access: "read",
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => {
-      return [...resolve.guild(guild_id).roles.cache.values()].sort((a, b) => b.position - a.position).map(serializeRole);
+// src/tools/raw/discord-api-get.ts
+var discordApiGetTool = ({ client }) => defineTool({
+  name: "discord_api_get",
+  title: "Raw Discord API GET",
+  description: "Call any Discord REST endpoint with GET using the bot token. Read-only.",
+  access: "read",
+  input: { path, query },
+  handler: async (args) => client.rest.get(assertSafePath(args.path), {
+    query: toSearchParams(args.query)
+  })
+});
+
+// src/tools/raw/discord-api-request.ts
+var discordApiRequestTool = ({ client }) => defineTool({
+  name: "discord_api_request",
+  title: "Raw Discord API request",
+  description: "Call any Discord REST endpoint with POST, PUT, PATCH or DELETE using the bot token. Can modify or delete anything the bot is allowed to: use a typed tool when one exists.",
+  access: "destructive",
+  input: {
+    method: external_exports.enum(["POST", "PUT", "PATCH", "DELETE"]),
+    path,
+    query,
+    body: external_exports.union([freeObject, external_exports.array(external_exports.unknown())]).optional(),
+    reason: external_exports.string().max(512).optional().describe("Audit log reason.")
+  },
+  handler: async (args) => {
+    const options = {
+      body: args.body,
+      reason: args.reason,
+      query: toSearchParams(args.query)
+    };
+    const route = assertSafePath(args.path);
+    switch (args.method) {
+      case "POST":
+        return client.rest.post(route, options);
+      case "PUT":
+        return client.rest.put(route, options);
+      case "PATCH":
+        return client.rest.patch(route, options);
+      case "DELETE":
+        return client.rest.delete(route, options);
     }
-  }),
-  defineTool({
-    name: "create_role",
-    title: "Create role",
-    description: "Create a role with optional color, display and permission settings.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      name: external_exports.string().min(1).max(100),
-      color: hexColor.optional(),
-      hoist: external_exports.boolean().optional().describe("Show members of this role separately in the member list."),
-      mentionable: external_exports.boolean().optional(),
-      permissions: external_exports.array(permissionName).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, color, ...rest }) => {
-      const role = await resolve.guild(guild_id).roles.create({
-        ...rest,
-        colors: color === void 0 ? void 0 : { primaryColor: parseHexColor(color) }
-      });
-      return serializeRole(role);
+  }
+});
+
+// src/tools/raw/index.ts
+var rawTools = (context) => [discordApiGetTool(context), discordApiRequestTool(context)];
+
+// src/tools/roles/add-role-to-member.ts
+var addRoleToMemberTool = ({ resolve }) => defineTool({
+  name: "add_role_to_member",
+  title: "Add role to member",
+  description: "Give a role to a member.",
+  access: "write",
+  input: { guild_id: guildIdField, user_id: snowflake, role_id: roleRef, reason: reasonField },
+  handler: async ({ guild_id, user_id, role_id, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    const role = await resolve.role(role_id, guild_id);
+    await member.roles.add(role, reason);
+    return `Added role ${role.name} to ${member.user.username}.`;
+  }
+});
+
+// src/tools/roles/shared.ts
+var roleStyle = {
+  icon_url: external_exports.url().optional().describe("Public image URL used as the role icon (needs a boosted server)."),
+  unicode_emoji: external_exports.string().max(32).optional().describe("Unicode emoji used as the role icon (needs a boosted server).")
+};
+
+// src/tools/roles/create-role.ts
+var createRoleTool = ({ resolve }) => defineTool({
+  name: "create_role",
+  title: "Create role",
+  description: "Create a role with optional color, icon, display and permission settings. New roles start at the bottom of the hierarchy; pass position to place the role higher.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    name: external_exports.string().min(1).max(100),
+    color: hexColor.optional(),
+    hoist: external_exports.boolean().optional().describe("Show members of this role separately in the member list."),
+    mentionable: external_exports.boolean().optional(),
+    permissions: external_exports.array(permissionName).optional(),
+    ...roleStyle,
+    position: external_exports.number().int().min(1).optional().describe("Position in the hierarchy (higher = more powerful)."),
+    verbose: verboseField,
+    reason: reasonField
+  },
+  handler: async ({ guild_id, verbose, color, icon_url, unicode_emoji, ...rest }) => {
+    const role = await resolve.guild(guild_id).roles.create({
+      ...rest,
+      colors: color === void 0 ? void 0 : { primaryColor: parseHexColor(color) },
+      icon: icon_url ? await urlToDataUri(icon_url) : void 0,
+      unicodeEmoji: unicode_emoji
+    });
+    return verbose ? serializeRole(role) : serializeRoleBrief(role);
+  }
+});
+
+// src/tools/roles/create-roles.ts
+var createRolesTool = ({ resolve }) => defineTool({
+  name: "create_roles",
+  title: "Create several roles",
+  description: "Create many roles in one call. By default they are arranged in the order given (first = highest) just below the bot's own highest role, so the hierarchy matches your list instead of all roles landing at position 1.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    roles: external_exports.array(
+      external_exports.object({
+        name: external_exports.string().min(1).max(100),
+        color: hexColor.optional(),
+        hoist: external_exports.boolean().optional(),
+        mentionable: external_exports.boolean().optional(),
+        permissions: external_exports.array(permissionName).optional(),
+        ...roleStyle
+      })
+    ).min(1).max(50),
+    arrange: external_exports.boolean().default(true).describe("Order the new roles as listed, below the bot's highest role."),
+    below_role_id: snowflake.optional().describe("Place the new roles just under this role instead of under the bot."),
+    dry_run: external_exports.boolean().default(false).describe("Only report what would be created."),
+    verbose: verboseField,
+    reason: reasonField
+  },
+  handler: async ({ guild_id, roles, arrange, below_role_id, dry_run, verbose, reason }) => {
+    const guild = resolve.guild(guild_id);
+    const taken = roles.filter((role) => guild.roles.cache.some((existing) => existing.name === role.name));
+    if (dry_run) {
+      return {
+        dry_run: true,
+        would_create: roles.map((role) => role.name),
+        already_existing_names: taken.map((role) => role.name)
+      };
     }
-  }),
-  defineTool({
-    name: "edit_role",
-    title: "Edit role",
-    description: "Edit a role. When permissions is given it replaces the role's whole permission set.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      role_id: snowflake,
-      name: external_exports.string().min(1).max(100).optional(),
-      color: hexColor.optional(),
-      hoist: external_exports.boolean().optional(),
-      mentionable: external_exports.boolean().optional(),
-      permissions: external_exports.array(permissionName).optional(),
-      position: external_exports.number().int().min(1).optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, role_id, color, ...rest }) => {
-      const role = await resolve.role(role_id, guild_id);
-      const edited = await role.edit({
-        ...rest,
-        colors: color === void 0 ? void 0 : { primaryColor: parseHexColor(color) }
-      });
-      return serializeRole(edited);
-    }
-  }),
-  defineTool({
-    name: "delete_role",
-    title: "Delete role",
-    description: "Permanently delete a role. Members lose it immediately.",
-    access: "destructive",
-    input: { guild_id: guildIdField, role_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, role_id, reason }) => {
-      const role = await resolve.role(role_id, guild_id);
-      await role.delete(reason);
-      return `Deleted role ${role.name} (${role_id}).`;
-    }
-  }),
-  defineTool({
-    name: "add_role_to_member",
-    title: "Add role to member",
-    description: "Give a role to a member.",
-    access: "write",
-    input: { guild_id: guildIdField, user_id: snowflake, role_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, user_id, role_id, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      await member.roles.add(role_id, reason);
-      return `Added role ${role_id} to ${member.user.username}.`;
-    }
-  }),
-  defineTool({
-    name: "remove_role_from_member",
-    title: "Remove role from member",
-    description: "Take a role away from a member.",
-    access: "write",
-    input: { guild_id: guildIdField, user_id: snowflake, role_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, user_id, role_id, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      await member.roles.remove(role_id, reason);
-      return `Removed role ${role_id} from ${member.user.username}.`;
-    }
-  }),
-  defineTool({
-    name: "create_roles",
-    title: "Create several roles",
-    description: "Create many roles in one call (e.g. when setting up a server). Roles are created in order.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      roles: external_exports.array(
-        external_exports.object({
-          name: external_exports.string().min(1).max(100),
-          color: hexColor.optional(),
-          hoist: external_exports.boolean().optional(),
-          mentionable: external_exports.boolean().optional(),
-          permissions: external_exports.array(permissionName).optional()
-        })
-      ).min(1).max(50),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, roles, reason }) => {
-      const guild = resolve.guild(guild_id);
-      const created = [];
-      for (const { color, ...role } of roles) {
+    const below = below_role_id ? await resolve.role(below_role_id, guild_id) : guild.members.me?.roles.highest;
+    const created = [];
+    try {
+      for (const { color, icon_url, unicode_emoji, ...role } of roles) {
         created.push(
-          serializeRole(
-            await guild.roles.create({
-              ...role,
-              colors: color === void 0 ? void 0 : { primaryColor: parseHexColor(color) },
-              reason
-            })
-          )
+          await guild.roles.create({
+            ...role,
+            colors: color === void 0 ? void 0 : { primaryColor: parseHexColor(color) },
+            icon: icon_url ? await urlToDataUri(icon_url) : void 0,
+            unicodeEmoji: unicode_emoji,
+            reason
+          })
         );
       }
-      return created;
+      if (arrange && below) {
+        await arrangeRolesBelow(
+          guild,
+          created.map((role) => role.id),
+          below.position
+        );
+      }
+    } catch (error62) {
+      let removed = 0;
+      for (const role of created)
+        removed += await role.delete(reason).then(
+          () => 1,
+          () => 0
+        );
+      const message = error62 instanceof Error ? error62.message : String(error62);
+      throw new ToolError(
+        `Creation failed: ${message}. Removed ${removed} of ${created.length} roles created before the failure.`
+      );
     }
-  }),
-  defineTool({
-    name: "reorder_roles",
-    title: "Reorder roles",
-    description: "Set the position of several roles at once. Higher position = higher in the hierarchy.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      positions: external_exports.array(external_exports.object({ role_id: snowflake, position: external_exports.number().int().min(1) })).min(1).max(250)
-    },
-    handler: async ({ guild_id, positions }) => {
-      await resolve.guild(guild_id).roles.setPositions(positions.map((entry) => ({ role: entry.role_id, position: entry.position })));
-      return `Reordered ${positions.length} roles.`;
-    }
-  })
+    const current = created.map((role) => guild.roles.cache.get(role.id) ?? role);
+    return current.map(verbose ? serializeRole : serializeRoleBrief);
+  }
+});
+
+// src/tools/roles/delete-role.ts
+var deleteRoleTool = ({ resolve }) => defineTool({
+  name: "delete_role",
+  title: "Delete role",
+  description: "Permanently delete a role. Members lose it immediately.",
+  access: "destructive",
+  input: { guild_id: guildIdField, role_id: roleRef, reason: reasonField },
+  handler: async ({ guild_id, role_id, reason }) => {
+    const role = await resolve.role(role_id, guild_id);
+    await role.delete(reason);
+    return `Deleted role ${role.name} (${role_id}).`;
+  }
+});
+
+// src/tools/roles/edit-role.ts
+var editRoleTool = ({ resolve }) => defineTool({
+  name: "edit_role",
+  title: "Edit role",
+  description: "Edit a role. When permissions is given it replaces the role's whole permission set.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    role_id: roleRef,
+    name: external_exports.string().min(1).max(100).optional(),
+    color: hexColor.optional(),
+    hoist: external_exports.boolean().optional(),
+    mentionable: external_exports.boolean().optional(),
+    permissions: external_exports.array(permissionName).optional(),
+    position: external_exports.number().int().min(1).optional(),
+    verbose: verboseField,
+    reason: reasonField
+  },
+  handler: async ({ guild_id, verbose, role_id, color, ...rest }) => {
+    const role = await resolve.role(role_id, guild_id);
+    const edited = await role.edit({
+      ...rest,
+      colors: color === void 0 ? void 0 : { primaryColor: parseHexColor(color) }
+    });
+    return verbose ? serializeRole(edited) : serializeRoleBrief(edited);
+  }
+});
+
+// src/tools/roles/list-roles.ts
+var listRolesTool = ({ resolve }) => defineTool({
+  name: "list_roles",
+  title: "List roles",
+  description: "List the roles of a guild, highest position first.",
+  access: "read",
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => {
+    return [...resolve.guild(guild_id).roles.cache.values()].sort((a, b) => b.position - a.position).map(serializeRole);
+  }
+});
+
+// src/tools/roles/remove-role-from-member.ts
+var removeRoleFromMemberTool = ({ resolve }) => defineTool({
+  name: "remove_role_from_member",
+  title: "Remove role from member",
+  description: "Take a role away from a member.",
+  access: "write",
+  input: { guild_id: guildIdField, user_id: snowflake, role_id: roleRef, reason: reasonField },
+  handler: async ({ guild_id, user_id, role_id, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    const role = await resolve.role(role_id, guild_id);
+    await member.roles.remove(role, reason);
+    return `Removed role ${role.name} from ${member.user.username}.`;
+  }
+});
+
+// src/tools/roles/reorder-roles.ts
+var reorderRolesTool = ({ resolve }) => defineTool({
+  name: "reorder_roles",
+  title: "Reorder roles",
+  description: "Set the position of several roles at once. Higher position = higher in the hierarchy.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    positions: external_exports.array(external_exports.object({ role_id: snowflake, position: external_exports.number().int().min(1) })).min(1).max(250)
+  },
+  handler: async ({ guild_id, positions }) => {
+    await resolve.guild(guild_id).roles.setPositions(positions.map((entry) => ({ role: entry.role_id, position: entry.position })));
+    return `Reordered ${positions.length} roles.`;
+  }
+});
+
+// src/tools/roles/index.ts
+var roleTools = (context) => [
+  listRolesTool(context),
+  createRoleTool(context),
+  editRoleTool(context),
+  deleteRoleTool(context),
+  addRoleToMemberTool(context),
+  removeRoleFromMemberTool(context),
+  createRolesTool(context),
+  reorderRolesTool(context)
 ];
 
-// src/tools/system.ts
-var systemTools = ({ cache, metrics }) => [
-  defineTool({
-    name: "get_cache_stats",
-    title: "Get cache statistics",
-    description: "Show how the result cache is doing: entries, hits, misses, hit rate and how many times it was cleared. Reads are cached for a short time and cleared automatically after writes and when Discord reports a change.",
-    access: "read",
-    input: {},
-    handler: async () => cache.stats()
-  }),
-  defineTool({
-    name: "get_server_stats",
-    title: "Get server statistics",
-    description: "Show how this MCP server has been used since it started: uptime, calls, errors and average and maximum duration per tool, plus cache statistics.",
-    access: "read",
-    input: {},
-    handler: async () => ({ ...metrics.snapshot(), cache: cache.stats() })
-  }),
-  defineTool({
-    name: "clear_cache",
-    title: "Clear cache",
-    description: "Drop every cached result so the next reads fetch fresh data from Discord. Changes nothing on Discord.",
-    access: "read",
-    input: {},
-    handler: async () => {
-      cache.clear();
-      return "Cache cleared.";
-    }
-  })
+// src/tools/system/clear-cache.ts
+var clearCacheTool = ({ cache }) => defineTool({
+  name: "clear_cache",
+  title: "Clear cache",
+  description: "Drop every cached result so the next reads fetch fresh data from Discord. Changes nothing on Discord.",
+  access: "read",
+  input: {},
+  handler: async () => {
+    cache.clear();
+    return "Cache cleared.";
+  }
+});
+
+// src/tools/system/get-cache-stats.ts
+var getCacheStatsTool = ({ cache }) => defineTool({
+  name: "get_cache_stats",
+  title: "Get cache statistics",
+  description: "Show how the result cache is doing: entries, hits, misses, hit rate and how many times it was cleared. Reads are cached for a short time and cleared automatically after writes and when Discord reports a change.",
+  access: "read",
+  input: {},
+  handler: async () => cache.stats()
+});
+
+// src/tools/system/get-server-stats.ts
+var getServerStatsTool = ({ cache, metrics }) => defineTool({
+  name: "get_server_stats",
+  title: "Get server statistics",
+  description: "Show how this MCP server has been used since it started: uptime, calls, errors and average and maximum duration per tool, plus cache statistics.",
+  access: "read",
+  input: {},
+  handler: async () => ({ ...metrics.snapshot(), cache: cache.stats() })
+});
+
+// src/tools/system/index.ts
+var systemTools = (context) => [
+  getCacheStatsTool(context),
+  getServerStatsTool(context),
+  clearCacheTool(context)
 ];
 
-// src/tools/threads.ts
-var import_discord16 = __toESM(require_src(), 1);
+// src/tools/threads/add-thread-member.ts
+var addThreadMemberTool = ({ resolve }) => defineTool({
+  name: "add_thread_member",
+  title: "Add member to thread",
+  description: "Add a user to a thread.",
+  access: "write",
+  input: { thread_id: snowflake, user_id: snowflake, reason: reasonField },
+  handler: async ({ thread_id, user_id, reason }) => {
+    const thread = await resolve.channel(thread_id);
+    if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
+    await thread.members.add(user_id, reason);
+    return `Added ${user_id} to ${thread.name}.`;
+  }
+});
+
+// src/tools/threads/create-thread.ts
+var import_discord141 = __toESM(require_src(), 1);
+
+// src/tools/threads/shared.ts
 var autoArchiveMinutes = external_exports.union([external_exports.literal(60), external_exports.literal(1440), external_exports.literal(4320), external_exports.literal(10080)]).optional().describe("Inactivity before the thread auto-archives: 60, 1440, 4320 or 10080 minutes.");
-var threadTools = ({ resolve }) => [
-  defineTool({
-    name: "create_thread",
-    title: "Create thread",
-    description: "Create a thread in a text/announcement channel (optionally from an existing message), or a post in a forum channel (content is then required).",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      name: external_exports.string().min(1).max(100),
-      message_id: snowflake.optional().describe("Start the thread from this message (text channels only)."),
-      content: external_exports.string().max(2e3).optional().describe("First message of a forum post."),
-      auto_archive_minutes: autoArchiveMinutes,
-      reason: reasonField
-    },
-    handler: async ({ channel_id, name, message_id, content, auto_archive_minutes, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      const common = { name, autoArchiveDuration: auto_archive_minutes, reason };
-      const thread = await (async () => {
-        switch (channel.type) {
-          case import_discord16.ChannelType.GuildForum:
-            if (!content) throw new ToolError("content is required to create a forum post.");
-            return channel.threads.create({ ...common, message: { content } });
-          case import_discord16.ChannelType.GuildText:
-          case import_discord16.ChannelType.GuildAnnouncement:
-            return channel.threads.create({ ...common, startMessage: message_id });
-          default:
-            throw new ToolError(`Channel ${channel.name} cannot contain threads.`);
-        }
-      })();
-      return { id: thread.id, name: thread.name, parent_id: thread.parentId, url: thread.url };
-    }
-  }),
-  defineTool({
-    name: "list_active_threads",
-    title: "List active threads",
-    description: "List all non-archived threads of a guild.",
-    access: "read",
-    untrusted: true,
-    input: { guild_id: guildIdField },
-    handler: async ({ guild_id }) => {
-      const { threads } = await resolve.guild(guild_id).channels.fetchActiveThreads();
-      return threads.map((thread) => ({
-        id: thread.id,
-        name: thread.name,
-        parent_id: thread.parentId,
-        locked: thread.locked,
-        message_count: thread.messageCount
-      }));
-    }
-  }),
-  defineTool({
-    name: "edit_thread",
-    title: "Edit thread",
-    description: "Rename, archive/unarchive or lock/unlock a thread.",
-    access: "write",
-    input: {
-      thread_id: snowflake,
-      name: external_exports.string().min(1).max(100).optional(),
-      archived: external_exports.boolean().optional(),
-      locked: external_exports.boolean().optional(),
-      reason: reasonField
-    },
-    handler: async ({ thread_id, ...changes }) => {
-      const thread = await resolve.channel(thread_id);
-      if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
-      const edited = await thread.edit(changes);
-      return { id: edited.id, name: edited.name, archived: edited.archived, locked: edited.locked };
-    }
-  }),
-  defineTool({
-    name: "list_archived_threads",
-    title: "List archived threads",
-    description: "List archived threads of a text, announcement or forum channel.",
-    access: "read",
-    input: {
-      channel_id: snowflake,
-      type: external_exports.enum(["public", "private"]).default("public").describe("Private requires Manage Threads."),
-      limit: external_exports.number().int().min(1).max(100).default(50)
-    },
-    handler: async ({ channel_id, type, limit }) => {
-      const channel = await resolve.channel(channel_id);
-      if (!("threads" in channel) || !("fetchArchived" in channel.threads)) {
-        throw new ToolError(`Channel ${channel.name} cannot contain threads.`);
+
+// src/tools/threads/create-thread.ts
+var createThreadTool = ({ resolve }) => defineTool({
+  name: "create_thread",
+  title: "Create thread",
+  description: "Create a thread in a text/announcement channel (optionally from an existing message), or a post in a forum channel (content is then required).",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    name: external_exports.string().min(1).max(100),
+    message_id: snowflake.optional().describe("Start the thread from this message (text channels only)."),
+    content: external_exports.string().max(2e3).optional().describe("First message of a forum post."),
+    auto_archive_minutes: autoArchiveMinutes,
+    reason: reasonField
+  },
+  handler: async ({ channel_id, name, message_id, content, auto_archive_minutes, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    const common = { name, autoArchiveDuration: auto_archive_minutes, reason };
+    const thread = await (async () => {
+      switch (channel.type) {
+        case import_discord141.ChannelType.GuildForum:
+          if (!content) throw new ToolError("content is required to create a forum post.");
+          return channel.threads.create({ ...common, message: { content } });
+        case import_discord141.ChannelType.GuildText:
+        case import_discord141.ChannelType.GuildAnnouncement:
+          return channel.threads.create({ ...common, startMessage: message_id });
+        default:
+          throw new ToolError(`Channel ${channel.name} cannot contain threads.`);
       }
-      const { threads, hasMore } = await channel.threads.fetchArchived({ type, limit });
-      return {
-        has_more: hasMore,
-        threads: threads.map((thread) => ({ id: thread.id, name: thread.name, locked: thread.locked }))
-      };
+    })();
+    return { id: thread.id, name: thread.name, parent_id: thread.parentId, url: thread.url };
+  }
+});
+
+// src/tools/threads/edit-thread.ts
+var editThreadTool = ({ resolve }) => defineTool({
+  name: "edit_thread",
+  title: "Edit thread",
+  description: "Rename, archive/unarchive, lock/unlock a thread, or pin/unpin a forum post (pinned is for posts in forum channels).",
+  access: "write",
+  input: {
+    thread_id: snowflake,
+    name: external_exports.string().min(1).max(100).optional(),
+    archived: external_exports.boolean().optional(),
+    locked: external_exports.boolean().optional(),
+    pinned: external_exports.boolean().optional().describe("Forum posts only: pin it to the top of the forum."),
+    reason: reasonField
+  },
+  handler: async ({ thread_id, pinned, ...changes }) => {
+    const thread = await resolve.channel(thread_id);
+    if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
+    const edited = await thread.edit(changes);
+    if (pinned !== void 0) await (pinned ? edited.pin(changes.reason) : edited.unpin(changes.reason));
+    return {
+      id: edited.id,
+      name: edited.name,
+      archived: edited.archived,
+      locked: edited.locked,
+      pinned: edited.flags.has("Pinned")
+    };
+  }
+});
+
+// src/tools/threads/join-thread.ts
+var joinThreadTool = ({ resolve }) => defineTool({
+  name: "join_thread",
+  title: "Join thread",
+  description: "Make the bot join a thread so it receives its events and can post in it.",
+  access: "write",
+  input: { thread_id: snowflake },
+  handler: async ({ thread_id }) => {
+    const thread = await resolve.channel(thread_id);
+    if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
+    await thread.join();
+    return `Joined thread ${thread.name}.`;
+  }
+});
+
+// src/tools/threads/list-active-threads.ts
+var listActiveThreadsTool = ({ resolve }) => defineTool({
+  name: "list_active_threads",
+  title: "List active threads",
+  description: "List all non-archived threads of a guild.",
+  access: "read",
+  untrusted: true,
+  input: { guild_id: guildIdField },
+  handler: async ({ guild_id }) => {
+    const { threads } = await resolve.guild(guild_id).channels.fetchActiveThreads();
+    return threads.map((thread) => ({
+      id: thread.id,
+      name: thread.name,
+      parent_id: thread.parentId,
+      locked: thread.locked,
+      message_count: thread.messageCount
+    }));
+  }
+});
+
+// src/tools/threads/list-archived-threads.ts
+var listArchivedThreadsTool = ({ resolve }) => defineTool({
+  name: "list_archived_threads",
+  title: "List archived threads",
+  description: "List archived threads of a text, announcement or forum channel.",
+  access: "read",
+  input: {
+    channel_id: channelRef,
+    type: external_exports.enum(["public", "private"]).default("public").describe("Private requires Manage Threads."),
+    limit: external_exports.number().int().min(1).max(100).default(50)
+  },
+  handler: async ({ channel_id, type, limit }) => {
+    const channel = await resolve.channel(channel_id);
+    if (!("threads" in channel) || !("fetchArchived" in channel.threads)) {
+      throw new ToolError(`Channel ${channel.name} cannot contain threads.`);
     }
-  }),
-  defineTool({
-    name: "join_thread",
-    title: "Join thread",
-    description: "Make the bot join a thread so it receives its events and can post in it.",
-    access: "write",
-    input: { thread_id: snowflake },
-    handler: async ({ thread_id }) => {
-      const thread = await resolve.channel(thread_id);
-      if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
-      await thread.join();
-      return `Joined thread ${thread.name}.`;
-    }
-  }),
-  defineTool({
-    name: "list_thread_members",
-    title: "List thread members",
-    description: "List the members of a thread. Requires the Server Members privileged intent.",
-    access: "read",
-    input: { thread_id: snowflake },
-    handler: async ({ thread_id }) => {
-      const thread = await resolve.channel(thread_id);
-      if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
-      return (await thread.members.fetch()).map((member) => ({
-        user_id: member.id,
-        joined_at: member.joinedAt?.toISOString() ?? null
-      }));
-    }
-  }),
-  defineTool({
-    name: "add_thread_member",
-    title: "Add member to thread",
-    description: "Add a user to a thread.",
-    access: "write",
-    input: { thread_id: snowflake, user_id: snowflake, reason: reasonField },
-    handler: async ({ thread_id, user_id, reason }) => {
-      const thread = await resolve.channel(thread_id);
-      if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
-      await thread.members.add(user_id, reason);
-      return `Added ${user_id} to ${thread.name}.`;
-    }
-  }),
-  defineTool({
-    name: "remove_thread_member",
-    title: "Remove member from thread",
-    description: "Remove a user from a thread.",
-    access: "write",
-    input: { thread_id: snowflake, user_id: snowflake, reason: reasonField },
-    handler: async ({ thread_id, user_id, reason }) => {
-      const thread = await resolve.channel(thread_id);
-      if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
-      await thread.members.remove(user_id, reason);
-      return `Removed ${user_id} from ${thread.name}.`;
-    }
-  })
+    const { threads, hasMore } = await channel.threads.fetchArchived({ type, limit });
+    return {
+      has_more: hasMore,
+      threads: threads.map((thread) => ({ id: thread.id, name: thread.name, locked: thread.locked }))
+    };
+  }
+});
+
+// src/tools/threads/list-thread-members.ts
+var listThreadMembersTool = ({ resolve }) => defineTool({
+  name: "list_thread_members",
+  title: "List thread members",
+  description: "List the members of a thread. Requires the Server Members privileged intent.",
+  access: "read",
+  input: { thread_id: snowflake },
+  handler: async ({ thread_id }) => {
+    const thread = await resolve.channel(thread_id);
+    if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
+    return (await thread.members.fetch()).map((member) => ({
+      user_id: member.id,
+      joined_at: member.joinedAt?.toISOString() ?? null
+    }));
+  }
+});
+
+// src/tools/threads/remove-thread-member.ts
+var removeThreadMemberTool = ({ resolve }) => defineTool({
+  name: "remove_thread_member",
+  title: "Remove member from thread",
+  description: "Remove a user from a thread.",
+  access: "write",
+  input: { thread_id: snowflake, user_id: snowflake, reason: reasonField },
+  handler: async ({ thread_id, user_id, reason }) => {
+    const thread = await resolve.channel(thread_id);
+    if (!thread.isThread()) throw new ToolError(`Channel ${thread_id} is not a thread.`);
+    await thread.members.remove(user_id, reason);
+    return `Removed ${user_id} from ${thread.name}.`;
+  }
+});
+
+// src/tools/threads/index.ts
+var threadTools = (context) => [
+  createThreadTool(context),
+  listActiveThreadsTool(context),
+  editThreadTool(context),
+  listArchivedThreadsTool(context),
+  joinThreadTool(context),
+  listThreadMembersTool(context),
+  addThreadMemberTool(context),
+  removeThreadMemberTool(context)
 ];
 
-// src/tools/users.ts
-var import_discord17 = __toESM(require_src(), 1);
+// src/tools/users/get-bot-info.ts
+var getBotInfoTool = ({ client, resolve }) => defineTool({
+  name: "get_bot_info",
+  title: "Get bot info",
+  description: "Return the bot's identity, number of guilds, gateway latency and uptime.",
+  access: "read",
+  input: {},
+  handler: async () => ({
+    id: client.user.id,
+    username: client.user.username,
+    guild_count: resolve.visibleGuilds().length,
+    ping_ms: client.ws.ping,
+    uptime_seconds: Math.round((client.uptime ?? 0) / 1e3)
+  })
+});
+
+// src/tools/users/get-user.ts
+var getUserTool = ({ client }) => defineTool({
+  name: "get_user",
+  title: "Get user",
+  description: "Look up any Discord user by id.",
+  access: "read",
+  input: { user_id: snowflake },
+  handler: async ({ user_id }) => {
+    const user = await client.users.fetch(user_id, { force: true });
+    return {
+      id: user.id,
+      username: user.username,
+      display_name: user.displayName,
+      bot: user.bot,
+      created_at: user.createdAt.toISOString(),
+      avatar_url: user.displayAvatarURL(),
+      banner_url: user.bannerURL() ?? null,
+      flags: user.flags?.toArray() ?? []
+    };
+  }
+});
+
+// src/tools/users/send-direct-message.ts
+var sendDirectMessageTool = ({ client }) => defineTool({
+  name: "send_direct_message",
+  title: "Send direct message",
+  description: "Send a private message to a user. Fails if the user blocked the bot or disabled DMs from server members.",
+  access: "write",
+  input: {
+    user_id: snowflake,
+    content: external_exports.string().max(2e3).optional(),
+    embeds: external_exports.array(embedSchema).max(10).optional()
+  },
+  handler: async ({ user_id, content, embeds }) => {
+    if (!content && !embeds?.length) throw new ToolError("Provide content or embeds.");
+    const user = await client.users.fetch(user_id);
+    const message = await user.send({
+      content,
+      embeds: embeds?.map(toApiEmbed),
+      allowedMentions: { parse: [] }
+    });
+    return { id: message.id, channel_id: message.channelId };
+  }
+});
+
+// src/tools/users/shared.ts
+var import_discord142 = __toESM(require_src(), 1);
 var ACTIVITIES = {
-  playing: import_discord17.ActivityType.Playing,
-  listening: import_discord17.ActivityType.Listening,
-  watching: import_discord17.ActivityType.Watching,
-  competing: import_discord17.ActivityType.Competing
+  playing: import_discord142.ActivityType.Playing,
+  listening: import_discord142.ActivityType.Listening,
+  watching: import_discord142.ActivityType.Watching,
+  competing: import_discord142.ActivityType.Competing
 };
-var userTools = ({ client, resolve }) => [
-  defineTool({
-    name: "get_bot_info",
-    title: "Get bot info",
-    description: "Return the bot's identity, number of guilds, gateway latency and uptime.",
-    access: "read",
-    input: {},
-    handler: async () => ({
-      id: client.user.id,
-      username: client.user.username,
-      guild_count: resolve.visibleGuilds().length,
-      ping_ms: client.ws.ping,
-      uptime_seconds: Math.round((client.uptime ?? 0) / 1e3)
-    })
-  }),
-  defineTool({
-    name: "get_user",
-    title: "Get user",
-    description: "Look up any Discord user by id.",
-    access: "read",
-    input: { user_id: snowflake },
-    handler: async ({ user_id }) => {
-      const user = await client.users.fetch(user_id, { force: true });
-      return {
-        id: user.id,
-        username: user.username,
-        display_name: user.displayName,
-        bot: user.bot,
-        created_at: user.createdAt.toISOString(),
-        avatar_url: user.displayAvatarURL(),
-        banner_url: user.bannerURL() ?? null,
-        flags: user.flags?.toArray() ?? []
-      };
-    }
-  }),
-  defineTool({
-    name: "send_direct_message",
-    title: "Send direct message",
-    description: "Send a private message to a user. Fails if the user blocked the bot or disabled DMs from server members.",
-    access: "write",
-    input: {
-      user_id: snowflake,
-      content: external_exports.string().max(2e3).optional(),
-      embeds: external_exports.array(embedSchema).max(10).optional()
-    },
-    handler: async ({ user_id, content, embeds }) => {
-      if (!content && !embeds?.length) throw new ToolError("Provide content or embeds.");
-      const user = await client.users.fetch(user_id);
-      const message = await user.send({
-        content,
-        embeds: embeds?.map(toApiEmbed),
-        allowedMentions: { parse: [] }
-      });
-      return { id: message.id, channel_id: message.channelId };
-    }
-  }),
-  defineTool({
-    name: "set_bot_presence",
-    title: "Set bot presence",
-    description: "Change the bot's online status and the activity shown under its name.",
-    access: "write",
-    input: {
-      status: external_exports.enum(["online", "idle", "dnd", "invisible"]).default("online"),
-      activity_type: external_exports.enum(["playing", "listening", "watching", "competing"]).optional(),
-      activity_name: external_exports.string().min(1).max(128).optional()
-    },
-    handler: async ({ status, activity_type, activity_name }) => {
-      client.user.setPresence({
-        status,
-        activities: activity_name === void 0 ? [] : [{ name: activity_name, type: ACTIVITIES[activity_type ?? "playing"] }]
-      });
-      return `Presence set to ${status}${activity_name ? ` (${activity_type ?? "playing"} ${activity_name})` : ""}.`;
-    }
-  })
+
+// src/tools/users/set-bot-presence.ts
+var setBotPresenceTool = ({ client }) => defineTool({
+  name: "set_bot_presence",
+  title: "Set bot presence",
+  description: "Change the bot's online status and the activity shown under its name.",
+  access: "write",
+  input: {
+    status: external_exports.enum(["online", "idle", "dnd", "invisible"]).default("online"),
+    activity_type: external_exports.enum(["playing", "listening", "watching", "competing"]).optional(),
+    activity_name: external_exports.string().min(1).max(128).optional()
+  },
+  handler: async ({ status, activity_type, activity_name }) => {
+    client.user.setPresence({
+      status,
+      activities: activity_name === void 0 ? [] : [{ name: activity_name, type: ACTIVITIES[activity_type ?? "playing"] }]
+    });
+    return `Presence set to ${status}${activity_name ? ` (${activity_type ?? "playing"} ${activity_name})` : ""}.`;
+  }
+});
+
+// src/tools/users/index.ts
+var userTools = (context) => [
+  getBotInfoTool(context),
+  getUserTool(context),
+  sendDirectMessageTool(context),
+  setBotPresenceTool(context)
 ];
 
-// src/tools/voice.ts
-var import_discord18 = __toESM(require_src(), 1);
-var voiceTools = ({ resolve }) => [
-  defineTool({
-    name: "list_voice_states",
-    title: "List voice states",
-    description: "List who is currently connected to voice channels, with mute/deafen/streaming state.",
-    access: "read",
-    input: { guild_id: guildIdField, channel_id: snowflake.optional() },
-    handler: async ({ guild_id, channel_id }) => resolve.guild(guild_id).voiceStates.cache.filter((state) => !channel_id || state.channelId === channel_id).map((state) => ({
-      user_id: state.id,
-      channel_id: state.channelId,
-      server_muted: state.serverMute,
-      server_deafened: state.serverDeaf,
-      self_muted: state.selfMute,
-      self_deafened: state.selfDeaf,
-      streaming: state.streaming
-    }))
-  }),
-  defineTool({
-    name: "move_member_voice",
-    title: "Move member between voice channels",
-    description: "Move a connected member to another voice channel, or disconnect them (channel_id null).",
-    access: "destructive",
-    input: {
-      guild_id: guildIdField,
-      user_id: snowflake,
-      channel_id: snowflake.nullable().describe("Destination voice channel, or null to disconnect."),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, user_id, channel_id, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      if (!member.voice.channelId) throw new ToolError(`${member.user.username} is not in a voice channel.`);
-      await member.voice.setChannel(channel_id, reason);
-      return channel_id ? `Moved ${member.user.username} to ${channel_id}.` : `Disconnected ${member.user.username}.`;
+// src/tools/voice/end-stage-instance.ts
+var import_discord143 = __toESM(require_src(), 1);
+var endStageInstanceTool = ({ resolve }) => defineTool({
+  name: "end_stage_instance",
+  title: "End stage",
+  description: "End the running stage of a stage channel.",
+  access: "destructive",
+  input: { channel_id: channelRef },
+  handler: async ({ channel_id }) => {
+    const channel = await resolve.channel(channel_id);
+    if (channel.type !== import_discord143.ChannelType.GuildStageVoice) {
+      throw new ToolError(`${channel.name} is not a stage channel.`);
     }
-  }),
-  defineTool({
-    name: "set_member_voice_state",
-    title: "Server mute/deafen member",
-    description: "Server-mute and/or server-deafen a member who is connected to voice.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      user_id: snowflake,
-      mute: external_exports.boolean().optional(),
-      deafen: external_exports.boolean().optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, user_id, mute, deafen, reason }) => {
-      const member = await resolve.member(user_id, guild_id);
-      if (!member.voice.channelId) throw new ToolError(`${member.user.username} is not in a voice channel.`);
-      if (mute !== void 0) await member.voice.setMute(mute, reason);
-      if (deafen !== void 0) await member.voice.setDeaf(deafen, reason);
-      return { user_id, server_muted: member.voice.serverMute, server_deafened: member.voice.serverDeaf };
+    await channel.guild.stageInstances.delete(channel);
+    return `Ended the stage in ${channel.name}.`;
+  }
+});
+
+// src/tools/voice/list-voice-states.ts
+var listVoiceStatesTool = ({ resolve }) => defineTool({
+  name: "list_voice_states",
+  title: "List voice states",
+  description: "List who is currently connected to voice channels, with mute/deafen/streaming state.",
+  access: "read",
+  input: { guild_id: guildIdField, channel_id: snowflake.optional() },
+  handler: async ({ guild_id, channel_id }) => resolve.guild(guild_id).voiceStates.cache.filter((state) => !channel_id || state.channelId === channel_id).map((state) => ({
+    user_id: state.id,
+    channel_id: state.channelId,
+    server_muted: state.serverMute,
+    server_deafened: state.serverDeaf,
+    self_muted: state.selfMute,
+    self_deafened: state.selfDeaf,
+    streaming: state.streaming
+  }))
+});
+
+// src/tools/voice/move-member-voice.ts
+var moveMemberVoiceTool = ({ resolve }) => defineTool({
+  name: "move_member_voice",
+  title: "Move member between voice channels",
+  description: "Move a connected member to another voice channel, or disconnect them (channel_id null).",
+  access: "destructive",
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake,
+    channel_id: snowflake.nullable().describe("Destination voice channel, or null to disconnect."),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, user_id, channel_id, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    if (!member.voice.channelId) throw new ToolError(`${member.user.username} is not in a voice channel.`);
+    await member.voice.setChannel(channel_id, reason);
+    return channel_id ? `Moved ${member.user.username} to ${channel_id}.` : `Disconnected ${member.user.username}.`;
+  }
+});
+
+// src/tools/voice/set-member-voice-state.ts
+var setMemberVoiceStateTool = ({ resolve }) => defineTool({
+  name: "set_member_voice_state",
+  title: "Server mute/deafen member",
+  description: "Server-mute and/or server-deafen a member who is connected to voice.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    user_id: snowflake,
+    mute: external_exports.boolean().optional(),
+    deafen: external_exports.boolean().optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, user_id, mute, deafen, reason }) => {
+    const member = await resolve.member(user_id, guild_id);
+    if (!member.voice.channelId) throw new ToolError(`${member.user.username} is not in a voice channel.`);
+    if (mute !== void 0) await member.voice.setMute(mute, reason);
+    if (deafen !== void 0) await member.voice.setDeaf(deafen, reason);
+    return { user_id, server_muted: member.voice.serverMute, server_deafened: member.voice.serverDeaf };
+  }
+});
+
+// src/tools/voice/start-stage-instance.ts
+var import_discord144 = __toESM(require_src(), 1);
+var startStageInstanceTool = ({ resolve }) => defineTool({
+  name: "start_stage_instance",
+  title: "Start stage",
+  description: "Start a stage (live audio event) in a stage channel.",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    topic: external_exports.string().min(1).max(120)
+  },
+  handler: async ({ channel_id, topic }) => {
+    const channel = await resolve.channel(channel_id);
+    if (channel.type !== import_discord144.ChannelType.GuildStageVoice) {
+      throw new ToolError(`${channel.name} is not a stage channel.`);
     }
-  }),
-  defineTool({
-    name: "start_stage_instance",
-    title: "Start stage",
-    description: "Start a stage (live audio event) in a stage channel.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      topic: external_exports.string().min(1).max(120)
-    },
-    handler: async ({ channel_id, topic }) => {
-      const channel = await resolve.channel(channel_id);
-      if (channel.type !== import_discord18.ChannelType.GuildStageVoice) {
-        throw new ToolError(`${channel.name} is not a stage channel.`);
-      }
-      const instance = await channel.guild.stageInstances.create(channel, {
-        topic,
-        privacyLevel: import_discord18.StageInstancePrivacyLevel.GuildOnly
-      });
-      return { id: instance.id, channel_id: instance.channelId, topic: instance.topic };
-    }
-  }),
-  defineTool({
-    name: "end_stage_instance",
-    title: "End stage",
-    description: "End the running stage of a stage channel.",
-    access: "destructive",
-    input: { channel_id: snowflake },
-    handler: async ({ channel_id }) => {
-      const channel = await resolve.channel(channel_id);
-      if (channel.type !== import_discord18.ChannelType.GuildStageVoice) {
-        throw new ToolError(`${channel.name} is not a stage channel.`);
-      }
-      await channel.guild.stageInstances.delete(channel);
-      return `Ended the stage in ${channel.name}.`;
-    }
-  })
+    const instance = await channel.guild.stageInstances.create(channel, {
+      topic,
+      privacyLevel: import_discord144.StageInstancePrivacyLevel.GuildOnly
+    });
+    return { id: instance.id, channel_id: instance.channelId, topic: instance.topic };
+  }
+});
+
+// src/tools/voice/index.ts
+var voiceTools = (context) => [
+  listVoiceStatesTool(context),
+  moveMemberVoiceTool(context),
+  setMemberVoiceStateTool(context),
+  startStageInstanceTool(context),
+  endStageInstanceTool(context)
 ];
 
-// src/tools/webhooks.ts
+// src/tools/webhooks/shared.ts
 function serializeWebhook(webhook, includeUrl = false) {
   return {
     id: webhook.id,
@@ -117825,130 +120156,187 @@ async function findWebhook(guild, webhookId) {
   if (!webhook) throw new ToolError(`Webhook ${webhookId} not found in guild ${guild.id}.`);
   return webhook;
 }
-var webhookTools = ({ resolve }) => [
-  defineTool({
-    name: "list_webhooks",
-    title: "List webhooks",
-    description: "List the webhooks of a guild, or of a single channel when channel_id is given.",
-    access: "read",
-    input: { guild_id: guildIdField, channel_id: snowflake.optional() },
-    handler: async ({ guild_id, channel_id }) => {
-      const webhooks = await resolve.guild(guild_id).fetchWebhooks();
-      return webhooks.filter((webhook) => !channel_id || webhook.channelId === channel_id).map((webhook) => serializeWebhook(webhook));
+
+// src/tools/webhooks/create-webhook.ts
+var createWebhookTool = ({ resolve }) => defineTool({
+  name: "create_webhook",
+  title: "Create webhook",
+  description: "Create a webhook in a channel. Its URL is a secret (anyone with it can post in the channel), so it is hidden unless reveal_url is true; execute_webhook works with the webhook id.",
+  access: "write",
+  input: {
+    channel_id: channelRef,
+    name: external_exports.string().min(1).max(80),
+    avatar_url: external_exports.url().optional(),
+    reveal_url: external_exports.boolean().default(false).describe("Include the secret webhook URL in the reply. Off by default so it stays out of the conversation."),
+    reason: reasonField
+  },
+  handler: async ({ channel_id, name, avatar_url, reveal_url, reason }) => {
+    const channel = await resolve.channel(channel_id);
+    if (!("createWebhook" in channel)) {
+      throw new ToolError(`Channel ${channel.name} does not support webhooks.`);
     }
-  }),
-  defineTool({
-    name: "create_webhook",
-    title: "Create webhook",
-    description: "Create a webhook in a channel. The returned URL is a secret: anyone with it can post in the channel.",
-    access: "write",
-    input: {
-      channel_id: snowflake,
-      name: external_exports.string().min(1).max(80),
-      avatar_url: external_exports.url().optional(),
-      reason: reasonField
-    },
-    handler: async ({ channel_id, name, avatar_url, reason }) => {
-      const channel = await resolve.channel(channel_id);
-      if (!("createWebhook" in channel)) {
-        throw new ToolError(`Channel ${channel.name} does not support webhooks.`);
-      }
-      return serializeWebhook(await channel.createWebhook({ name, avatar: avatar_url, reason }), true);
-    }
-  }),
-  defineTool({
-    name: "edit_webhook",
-    title: "Edit webhook",
-    description: "Rename a webhook, change its avatar or move it to another channel.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      webhook_id: snowflake,
-      name: external_exports.string().min(1).max(80).optional(),
-      avatar_url: external_exports.url().optional(),
-      channel_id: snowflake.optional(),
-      reason: reasonField
-    },
-    handler: async ({ guild_id, webhook_id, name, avatar_url, channel_id, reason }) => {
-      const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
-      return serializeWebhook(await webhook.edit({ name, avatar: avatar_url, channel: channel_id, reason }));
-    }
-  }),
-  defineTool({
-    name: "delete_webhook",
-    title: "Delete webhook",
-    description: "Permanently delete a webhook.",
-    access: "destructive",
-    input: { guild_id: guildIdField, webhook_id: snowflake, reason: reasonField },
-    handler: async ({ guild_id, webhook_id, reason }) => {
-      const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
-      await webhook.delete(reason);
-      return `Deleted webhook ${webhook_id}.`;
-    }
-  }),
-  defineTool({
-    name: "execute_webhook",
-    title: "Send message through webhook",
-    description: "Post a message through a webhook the bot owns, with a custom username and avatar. Useful for bridges and announcements.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      webhook_id: snowflake,
-      content: external_exports.string().max(2e3).optional(),
-      embeds: external_exports.array(embedSchema).max(10).optional(),
-      username: external_exports.string().min(1).max(80).optional(),
-      avatar_url: external_exports.url().optional(),
-      thread_id: snowflake.optional().describe("Post inside this thread of the webhook's channel.")
-    },
-    handler: async ({ guild_id, webhook_id, content, embeds, username, avatar_url, thread_id }) => {
-      if (!content && !embeds?.length) throw new ToolError("Provide content or embeds.");
-      const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
-      const message = await webhook.send({
-        content,
-        embeds: embeds?.map(toApiEmbed),
-        username,
-        avatarURL: avatar_url,
-        threadId: thread_id,
-        allowedMentions: { parse: ["users", "roles"] }
-      });
-      return { id: message.id, channel_id: message.channelId };
-    }
-  }),
-  defineTool({
-    name: "edit_webhook_message",
-    title: "Edit webhook message",
-    description: "Edit a message previously posted through a webhook the bot owns.",
-    access: "write",
-    input: {
-      guild_id: guildIdField,
-      webhook_id: snowflake,
-      message_id: snowflake,
-      content: external_exports.string().max(2e3).optional(),
-      embeds: external_exports.array(embedSchema).max(10).optional(),
-      thread_id: snowflake.optional()
-    },
-    handler: async ({ guild_id, webhook_id, message_id, content, embeds, thread_id }) => {
-      const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
-      const message = await webhook.editMessage(message_id, {
-        content,
-        embeds: embeds?.map(toApiEmbed),
-        threadId: thread_id
-      });
-      return { id: message.id, channel_id: message.channelId };
-    }
-  }),
-  defineTool({
-    name: "delete_webhook_message",
-    title: "Delete webhook message",
-    description: "Delete a message posted through a webhook the bot owns.",
-    access: "destructive",
-    input: { guild_id: guildIdField, webhook_id: snowflake, message_id: snowflake, thread_id: snowflake.optional() },
-    handler: async ({ guild_id, webhook_id, message_id, thread_id }) => {
-      const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
-      await webhook.deleteMessage(message_id, thread_id);
-      return `Deleted webhook message ${message_id}.`;
-    }
-  })
+    return serializeWebhook(await channel.createWebhook({ name, avatar: avatar_url, reason }), reveal_url);
+  }
+});
+
+// src/tools/webhooks/delete-webhook.ts
+var deleteWebhookTool = ({ resolve }) => defineTool({
+  name: "delete_webhook",
+  title: "Delete webhook",
+  description: "Permanently delete a webhook.",
+  access: "destructive",
+  input: { guild_id: guildIdField, webhook_id: snowflake, reason: reasonField },
+  handler: async ({ guild_id, webhook_id, reason }) => {
+    const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
+    await webhook.delete(reason);
+    return `Deleted webhook ${webhook_id}.`;
+  }
+});
+
+// src/tools/webhooks/delete-webhook-message.ts
+var deleteWebhookMessageTool = ({ resolve }) => defineTool({
+  name: "delete_webhook_message",
+  title: "Delete webhook message",
+  description: "Delete a message posted through a webhook the bot owns.",
+  access: "destructive",
+  input: { guild_id: guildIdField, webhook_id: snowflake, message_id: snowflake, thread_id: snowflake.optional() },
+  handler: async ({ guild_id, webhook_id, message_id, thread_id }) => {
+    const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
+    await webhook.deleteMessage(message_id, thread_id);
+    return `Deleted webhook message ${message_id}.`;
+  }
+});
+
+// src/tools/webhooks/edit-webhook.ts
+var editWebhookTool = ({ resolve }) => defineTool({
+  name: "edit_webhook",
+  title: "Edit webhook",
+  description: "Rename a webhook, change its avatar or move it to another channel.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    webhook_id: snowflake,
+    name: external_exports.string().min(1).max(80).optional(),
+    avatar_url: external_exports.url().optional(),
+    channel_id: snowflake.optional(),
+    reason: reasonField
+  },
+  handler: async ({ guild_id, webhook_id, name, avatar_url, channel_id, reason }) => {
+    const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
+    return serializeWebhook(await webhook.edit({ name, avatar: avatar_url, channel: channel_id, reason }));
+  }
+});
+
+// src/tools/webhooks/edit-webhook-message.ts
+var editWebhookMessageTool = ({ resolve }) => defineTool({
+  name: "edit_webhook_message",
+  title: "Edit webhook message",
+  description: "Edit a message previously posted through a webhook the bot owns.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    webhook_id: snowflake,
+    message_id: snowflake,
+    content: external_exports.string().max(2e3).optional(),
+    embeds: external_exports.array(embedSchema).max(10).optional(),
+    thread_id: snowflake.optional()
+  },
+  handler: async ({ guild_id, webhook_id, message_id, content, embeds, thread_id }) => {
+    const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
+    const message = await webhook.editMessage(message_id, {
+      content,
+      embeds: embeds?.map(toApiEmbed),
+      threadId: thread_id
+    });
+    return { id: message.id, channel_id: message.channelId };
+  }
+});
+
+// src/tools/webhooks/execute-webhook.ts
+var executeWebhookTool = ({ resolve }) => defineTool({
+  name: "execute_webhook",
+  title: "Send message through webhook",
+  description: "Post a message through a webhook the bot owns, with a custom username and avatar. Useful for bridges and announcements.",
+  access: "write",
+  input: {
+    guild_id: guildIdField,
+    webhook_id: snowflake,
+    content: external_exports.string().max(2e3).optional(),
+    embeds: external_exports.array(embedSchema).max(10).optional(),
+    username: external_exports.string().min(1).max(80).optional(),
+    avatar_url: external_exports.url().optional(),
+    thread_id: snowflake.optional().describe("Post inside this thread of the webhook's channel."),
+    thread_name: external_exports.string().min(1).max(100).optional().describe("Forum or media channel webhooks only: create a new post with this title."),
+    buttons: external_exports.array(
+      external_exports.object({
+        label: external_exports.string().min(1).max(80),
+        url: external_exports.url(),
+        emoji: external_exports.string().optional().describe("Unicode emoji shown before the label.")
+      })
+    ).max(25).optional().describe("Link buttons (5 per row, up to 5 rows). Work with any webhook."),
+    components: external_exports.array(freeObject).max(5).optional().describe("Raw Discord action rows. Interactive buttons only work on webhooks owned by an application.")
+  },
+  handler: async ({
+    guild_id,
+    webhook_id,
+    content,
+    embeds,
+    username,
+    avatar_url,
+    thread_id,
+    thread_name,
+    buttons,
+    components
+  }) => {
+    if (!content && !embeds?.length) throw new ToolError("Provide content or embeds.");
+    if (buttons?.length && components?.length) throw new ToolError("Use buttons or components, not both.");
+    const rows = buttons?.length ? Array.from({ length: Math.ceil(buttons.length / 5) }, (_, row) => ({
+      type: 1,
+      components: buttons.slice(row * 5, row * 5 + 5).map((button) => ({
+        type: 2,
+        style: 5,
+        label: button.label,
+        url: button.url,
+        emoji: button.emoji ? { name: button.emoji } : void 0
+      }))
+    })) : components;
+    const webhook = await findWebhook(resolve.guild(guild_id), webhook_id);
+    const message = await webhook.send({
+      content,
+      embeds: embeds?.map(toApiEmbed),
+      username,
+      avatarURL: avatar_url,
+      threadId: thread_id,
+      threadName: thread_name,
+      components: rows,
+      allowedMentions: { parse: ["users", "roles"] }
+    });
+    return { id: message.id, channel_id: message.channelId };
+  }
+});
+
+// src/tools/webhooks/list-webhooks.ts
+var listWebhooksTool = ({ resolve }) => defineTool({
+  name: "list_webhooks",
+  title: "List webhooks",
+  description: "List the webhooks of a guild, or of a single channel when channel_id is given.",
+  access: "read",
+  input: { guild_id: guildIdField, channel_id: snowflake.optional() },
+  handler: async ({ guild_id, channel_id }) => {
+    const webhooks = await resolve.guild(guild_id).fetchWebhooks();
+    return webhooks.filter((webhook) => !channel_id || webhook.channelId === channel_id).map((webhook) => serializeWebhook(webhook));
+  }
+});
+
+// src/tools/webhooks/index.ts
+var webhookTools = (context) => [
+  listWebhooksTool(context),
+  createWebhookTool(context),
+  editWebhookTool(context),
+  deleteWebhookTool(context),
+  executeWebhookTool(context),
+  editWebhookMessageTool(context),
+  deleteWebhookMessageTool(context)
 ];
 
 // src/server.ts
@@ -117971,6 +120359,7 @@ var TOOLSETS = {
   extended: extendedTools,
   lookups: lookupTools,
   advanced: advancedTools,
+  builder: builderTools,
   system: systemTools,
   raw: rawTools
 };
@@ -117989,6 +120378,7 @@ var PRESETS = {
     "emojis",
     "events",
     "webhooks",
+    "builder",
     "system"
   ]
 };
@@ -118015,7 +120405,7 @@ function selectToolsets(requested) {
   return [...selected];
 }
 function createServer(context) {
-  const server = new McpServer({ name: "discord-mcp", version: "1.0.0" });
+  const server = new McpServer({ name: "discord-mcp", version: "1.1.0" });
   const { config: config2 } = context;
   const tools = selectToolsets(config2.toolsets).filter((name) => !(config2.allowedGuilds && TOOLSETS_BLOCKED_BY_ALLOWLIST.has(name))).flatMap((name) => TOOLSETS[name](context)).filter((tool) => !config2.readOnly || tool.access === "read").filter((tool) => !(config2.allowedGuilds && TOOLS_BLOCKED_BY_ALLOWLIST.has(tool.name)));
   const runtime = {

@@ -57,4 +57,15 @@ Application-level (not Discord) failures:
 - Empty message content or members: the Message Content / Server Members privileged intents are off in the Developer Portal or disabled with `DISCORD_PRIVILEGED_INTENTS=false`.
 - A tool that is not listed: it belongs to a toolset not enabled, or it changes data and `DISCORD_READ_ONLY` is on.
 
+## Recent Discord changes that affect bots
+
+From the Discord developer changelog (check the dates against today):
+
+- Channels the bot cannot View are hidden from `GET /guilds/{id}/channels` (channel obfuscation). A listing without a channel does not prove it is gone; give the bot `ViewChannel` where it must manage a channel.
+- New permission flags: `PinMessages`, `BypassSlowmode`, `CreateGuildExpressions`, `CreateEvents`. Pinning needs `PinMessages` rather than `ManageMessages`.
+- Audit log events for channel and role position changes (`CHANNEL_POSITION_UPDATE`, `ROLE_POSITION_UPDATE`).
+- Pruning can require Administrator on guilds with the `PRUNE_REQUIRES_ADMIN` feature.
+- Upload limit is 20 MiB; custom emoji files stay at 256 KB.
+- Forum channels: guidelines are the topic (up to 4096 characters), up to 20 tags (names up to 20 characters, optionally moderated, with an emoji), a default reaction emoji, a default sort order and layout, and a post slowmode. A forum can require a tag on every post.
+
 Sources: Discord Developer Documentation: rate limits, channel, guild, permissions and auto-moderation resources (docs.discord.com/developers); error code names from discord-api-types.

@@ -4,8 +4,12 @@ import {
   type GuildBan,
   type GuildBasedChannel,
   type GuildMember,
+  type GuildScheduledEvent,
+  GuildScheduledEventEntityType,
+  GuildScheduledEventStatus,
   type Invite,
   type Message,
+  MessageType,
   type Role,
 } from "discord.js";
 
@@ -47,6 +51,11 @@ export function serializeMember(member: GuildMember) {
   };
 }
 
+/** The few fields a caller needs after changing a role. */
+export function serializeRoleBrief(role: Role) {
+  return { id: role.id, name: role.name, color: role.hexColor, position: role.position };
+}
+
 export function serializeRole(role: Role) {
   return {
     id: role.id,
@@ -69,6 +78,8 @@ export function serializeMessage(message: Message) {
       username: message.author.username,
       bot: message.author.bot,
     },
+    type: MessageType[message.type],
+    system: message.system,
     content: message.content,
     created_at: message.createdAt.toISOString(),
     edited_at: message.editedAt?.toISOString() ?? null,
@@ -106,5 +117,21 @@ export function serializeBan(ban: GuildBan) {
     user_id: ban.user.id,
     username: ban.user.username,
     reason: ban.reason,
+  };
+}
+
+export function serializeEvent(event: GuildScheduledEvent) {
+  return {
+    id: event.id,
+    name: event.name,
+    description: event.description,
+    status: GuildScheduledEventStatus[event.status],
+    entity_type: GuildScheduledEventEntityType[event.entityType],
+    channel_id: event.channelId,
+    location: event.entityMetadata?.location ?? null,
+    starts_at: event.scheduledStartAt?.toISOString() ?? null,
+    ends_at: event.scheduledEndAt?.toISOString() ?? null,
+    interested_users: event.userCount,
+    url: event.url,
   };
 }

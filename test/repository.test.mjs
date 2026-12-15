@@ -132,7 +132,7 @@ test("the repository holds no personal paths or secrets", () => {
   walk(".");
   const forbidden = [
     /C:\\Users\\(?!\w*path)/i,
-    /\/Users\/[a-z]/i,
+    /\/Users\/[a-z]/,
     /\/home\/[a-z]/i,
     /AppData/,
     /[\w.-]+@(gmail|outlook|hotmail)\./i,

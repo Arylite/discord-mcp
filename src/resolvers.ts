@@ -1,6 +1,16 @@
-import type { Client, Guild, GuildBasedChannel, GuildMember, GuildTextBasedChannel, Role } from "discord.js";
+import {
+  ChannelType,
+  type Client,
+  type Guild,
+  type GuildBasedChannel,
+  type GuildMember,
+  type GuildTextBasedChannel,
+  type Role,
+} from "discord.js";
 import type { GuildAllowlist } from "./access.js";
 import { ToolError } from "./tooling.js";
+
+const SNOWFLAKE = /^\d{17,20}$/;
 
 /** Looks up Discord objects by id and turns misses into errors the model can act on. */
 export class Resolvers {
@@ -34,12 +44,33 @@ export class Resolvers {
     );
   }
 
-  async channel(channelId: string): Promise<GuildBasedChannel> {
-    const channel = await this.client.channels.fetch(channelId);
+  /** A channel by id, or by exact name (case-insensitive, a leading # is ignored) when the name is unambiguous. */
+  async channel(ref: string, guildId?: string): Promise<GuildBasedChannel> {
+    if (!SNOWFLAKE.test(ref)) return this.channelByName(ref, guildId);
+    const channel = await this.client.channels.fetch(ref);
     if (!channel || channel.isDMBased()) {
-      throw new ToolError(`Guild channel ${channelId} not found.`);
+      throw new ToolError(`Guild channel ${ref} not found.`);
     }
     return channel;
+  }
+
+  private channelByName(name: string, guildId?: string): GuildBasedChannel {
+    const wanted = name.replace(/^#/, "").toLowerCase();
+    const guilds = guildId || this.defaultGuildId ? [this.guild(guildId)] : this.visibleGuilds();
+    const matches = guilds.flatMap((guild) =>
+      [...guild.channels.cache.values()].filter((channel) => channel.name.toLowerCase() === wanted),
+    );
+    return this.single(matches, "channel", name, (channel) => `${channel.id} (${ChannelType[channel.type]})`);
+  }
+
+  private single<T extends { id: string }>(matches: T[], kind: string, name: string, describe: (item: T) => string): T {
+    const [only] = matches;
+    if (matches.length === 1 && only) return only;
+    throw new ToolError(
+      matches.length === 0
+        ? `No ${kind} named "${name}". Use the id, or list the ${kind}s first.`
+        : `Several ${kind}s are named "${name}": ${matches.map(describe).join(", ")}. Use the id.`,
+    );
   }
 
   async messageChannel(channelId: string): Promise<GuildTextBasedChannel> {
@@ -54,9 +85,17 @@ export class Resolvers {
     return this.guild(guildId).members.fetch(userId);
   }
 
-  async role(roleId: string, guildId?: string): Promise<Role> {
-    const role = await this.guild(guildId).roles.fetch(roleId);
-    if (!role) throw new ToolError(`Role ${roleId} not found.`);
+  /** A role by id, or by exact name (case-insensitive; "@everyone" is the guild's everyone role). */
+  async role(ref: string, guildId?: string): Promise<Role> {
+    const guild = this.guild(guildId);
+    if (!SNOWFLAKE.test(ref)) {
+      const wanted = ref.replace(/^@(?!everyone$)/, "").toLowerCase();
+      if (wanted === "@everyone") return guild.roles.everyone;
+      const matches = [...guild.roles.cache.values()].filter((role) => role.name.toLowerCase() === wanted);
+      return this.single(matches, "role", ref, (role) => role.id);
+    }
+    const role = await guild.roles.fetch(ref);
+    if (!role) throw new ToolError(`Role ${ref} not found.`);
     return role;
   }
 }
