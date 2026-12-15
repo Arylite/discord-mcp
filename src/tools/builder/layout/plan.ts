@@ -18,7 +18,7 @@ export function planLayout(guild: Guild, layout: Layout, options: ApplyOptions):
   const downgraded: string[] = [];
   const categories = downgradeKinds(guild, layout.categories, options, downgraded);
 
-  const existingRoles = new Map(guild.roles.cache.map((role) => [role.name.toLowerCase(), role.id]));
+  const existingRoles = uniqueRoleNames(guild, layout);
   const wanted = layout.roles ?? [];
   const newRoles = wanted.filter((role) => !existingRoles.has(role.name.toLowerCase()));
   const reusedRoles = wanted.filter((role) => existingRoles.has(role.name.toLowerCase())).map((role) => role.name);
@@ -77,4 +77,30 @@ function assertWithinLimits(guild: Guild, categories: CategorySpec[], newRoles: 
   if (guild.roles.cache.size + newRoles > MAX_ROLES) {
     throw new ToolError(`The layout would exceed Discord's limit of ${MAX_ROLES} roles. Nothing was created.`);
   }
+}
+
+/** Role ids by lowercase name; a name shared by several roles is an error when the layout uses it. */
+function uniqueRoleNames(guild: Guild, layout: Layout): Map<string, string> {
+  const byName = new Map<string, string[]>();
+  for (const role of guild.roles.cache.values()) {
+    const key = role.name.toLowerCase();
+    byName.set(key, [...(byName.get(key) ?? []), role.id]);
+  }
+  const used = new Set([
+    ...(layout.roles ?? []).map((role) => role.name.toLowerCase()),
+    ...layout.categories.flatMap((category) =>
+      [category.permissions, ...category.channels.map((channel) => channel.permissions)].flatMap((list) =>
+        (list ?? []).map((overwrite) => overwrite.role.toLowerCase()),
+      ),
+    ),
+  ]);
+  for (const name of used) {
+    const ids = byName.get(name) ?? [];
+    if (ids.length > 1) {
+      throw new ToolError(
+        `Several roles are named "${name}": ${ids.join(", ")}. Rename one of them first. Nothing was created.`,
+      );
+    }
+  }
+  return new Map([...byName].filter(([, ids]) => ids.length === 1).map(([name, ids]) => [name, ids[0] as string]));
 }

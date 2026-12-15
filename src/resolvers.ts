@@ -68,13 +68,7 @@ export class Resolvers {
   }
 
   private single<T extends { id: string }>(matches: T[], kind: string, name: string, describe: (item: T) => string): T {
-    const [only] = matches;
-    if (matches.length === 1 && only) return only;
-    throw new ToolError(
-      matches.length === 0
-        ? `No ${kind} named "${name}". Use the id, or list the ${kind}s first.`
-        : `Several ${kind}s are named "${name}": ${matches.map(describe).join(", ")}. Use the id.`,
-    );
+    return exactlyOne(matches, kind, name, describe);
   }
 
   async messageChannel(channelId: string): Promise<GuildTextBasedChannel> {
@@ -92,14 +86,33 @@ export class Resolvers {
   /** A role by id, or by exact name (case-insensitive; "@everyone" is the guild's everyone role). */
   async role(ref: string, guildId?: string): Promise<Role> {
     const guild = this.guild(guildId);
-    if (!SNOWFLAKE.test(ref)) {
-      const wanted = ref.replace(/^@(?!everyone$)/, "").toLowerCase();
-      if (wanted === "@everyone") return guild.roles.everyone;
-      const matches = [...guild.roles.cache.values()].filter((role) => role.name.toLowerCase() === wanted);
-      return this.single(matches, "role", ref, (role) => role.id);
-    }
+    if (!SNOWFLAKE.test(ref)) return findRoleByName(guild, ref);
     const role = await guild.roles.fetch(ref);
     if (!role) throw new ToolError(`Role ${ref} not found.`);
     return role;
   }
+}
+
+/** The only match, or an error that lists the candidates so the caller can use an id. */
+export function exactlyOne<T extends { id: string }>(
+  matches: T[],
+  kind: string,
+  name: string,
+  describe: (item: T) => string,
+): T {
+  const [only] = matches;
+  if (matches.length === 1 && only) return only;
+  throw new ToolError(
+    matches.length === 0
+      ? `No ${kind} named "${name}". Use the id, or list the ${kind}s first.`
+      : `Several ${kind}s are named "${name}": ${matches.map(describe).join(", ")}. Use the id.`,
+  );
+}
+
+/** A role by exact name (case-insensitive; "@everyone" is the guild's everyone role); duplicates are an error. */
+export function findRoleByName(guild: Guild, ref: string): Role {
+  const wanted = ref.replace(/^@(?!everyone$)/, "").toLowerCase();
+  if (wanted === "@everyone") return guild.roles.everyone;
+  const matches = [...guild.roles.cache.values()].filter((role) => role.name.toLowerCase() === wanted);
+  return exactlyOne(matches, "role", ref, (role) => role.id);
 }

@@ -1,5 +1,13 @@
-import { ChannelType, type ForumChannel, type Guild, type GuildBasedChannel, PermissionsBitField } from "discord.js";
+import {
+  ChannelType,
+  type ForumChannel,
+  type Guild,
+  type GuildBasedChannel,
+  OverwriteType,
+  PermissionsBitField,
+} from "discord.js";
 import { parseHexColor } from "../../../schemas.js";
+import { ToolError } from "../../../tooling.js";
 import { CHANNEL_KINDS } from "../../channels/channel-kinds.js";
 import { applyForumSettings } from "../../channels/forum.js";
 import { arrangeRolesBelow } from "../../roles/arrange-roles-below.js";
@@ -49,7 +57,8 @@ export async function createChannels(
 ): Promise<void> {
   const overwrites = (specs: ChannelSpec["permissions"]) =>
     (specs ?? []).map((spec) => ({
-      id: roleIds.get(spec.role.toLowerCase()) ?? guild.id,
+      id: roleId(roleIds, spec.role),
+      type: OverwriteType.Role,
       allow: new PermissionsBitField((spec.allow ?? []) as never),
       deny: new PermissionsBitField((spec.deny ?? []) as never),
     }));
@@ -84,4 +93,10 @@ export async function createChannels(
       }
     }
   }
+}
+
+function roleId(roleIds: ReadonlyMap<string, string>, name: string): string {
+  const id = roleIds.get(name.toLowerCase());
+  if (!id) throw new ToolError(`Role "${name}" is not available. Nothing further was created.`);
+  return id;
 }

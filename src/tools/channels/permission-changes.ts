@@ -1,9 +1,16 @@
-import type { Guild, GuildBasedChannel } from "discord.js";
-import { ToolError } from "../../tooling.js";
+import {
+  ChannelType,
+  type GuildBasedChannel,
+  type OverwriteType,
+  PermissionFlagsBits,
+  PermissionsBitField,
+} from "discord.js";
+import { describeError, ToolError } from "../../tooling.js";
 import {
   assertPermissionOverwritable,
   type OverwriteInput,
   type PermissionOverwritable,
+  type ResolvedOverwrite,
   resolveOverwrites,
 } from "./shared.js";
 import { childrenOf } from "./sync.js";
@@ -32,6 +39,10 @@ export async function applyPermissionChanges(
     ...overwrite,
     reset: changes[index]?.reset === true,
   }));
+  const ids = resolved.map((overwrite) => overwrite.id);
+  if (new Set(ids).size !== ids.length) {
+    throw new ToolError("The same role or member appears twice in overwrites. Merge them into one entry.");
+  }
 
   // Decide the full set of channels first, from the state before any change.
   const plan = new Map<string, { channel: PermissionOverwritable; via?: string }>();
@@ -64,26 +75,107 @@ export async function applyPermissionChanges(
   };
   if (options.dryRun) return summary;
 
-  for (const { channel } of plan.values()) await applyToChannel(guild, channel, resolved, options.reason);
-  return summary;
+  return {
+    ...summary,
+    ...(await writeAll(
+      [...plan.values()].map((entry) => entry.channel),
+      resolved,
+      options.reason,
+    )),
+  };
 }
 
-async function applyToChannel(
-  guild: Guild,
-  channel: PermissionOverwritable,
-  overwrites: ReturnType<typeof resolveOverwrites> extends (infer T)[] ? (T & { reset: boolean })[] : never,
+const PARALLEL_CHANNELS = 5;
+
+/** One edit per channel (all its overwrites at once), a few channels at a time. Reports every outcome. */
+async function writeAll(
+  channels: PermissionOverwritable[],
+  changes: readonly ResolvedChange[],
   reason: string | undefined,
 ) {
-  for (const overwrite of overwrites) {
-    if (overwrite.reset) {
-      if (channel.permissionOverwrites.cache.has(overwrite.id))
-        await channel.permissionOverwrites.delete(overwrite.id, reason);
+  const written: string[] = [];
+  const unchanged: string[] = [];
+  const failed: string[] = [];
+  for (let start = 0; start < channels.length; start += PARALLEL_CHANNELS) {
+    const batch = channels.slice(start, start + PARALLEL_CHANNELS);
+    const outcomes = await Promise.allSettled(batch.map((channel) => writeChannel(channel, changes, reason)));
+    outcomes.forEach((outcome, index) => {
+      const name = batch[index]?.name ?? "?";
+      if (outcome.status === "rejected") failed.push(`${name}: ${describeError(outcome.reason, "read")}`);
+      else (outcome.value ? written : unchanged).push(name);
+    });
+  }
+  if (failed.length > 0) {
+    throw new ToolError(
+      `Some channels could not be changed:\n${failed.join("\n")}\nChanged and kept: ${written.join(", ") || "none"}.`,
+    );
+  }
+  return { written, ...(unchanged.length > 0 ? { already_as_requested: unchanged } : {}) };
+}
+
+type ResolvedChange = ResolvedOverwrite & { reset: boolean };
+interface Overwrite {
+  readonly id: string;
+  readonly type: OverwriteType;
+  readonly allow: bigint;
+  readonly deny: bigint;
+}
+
+/** Every permission as true (allowed), false (denied) or null (inherited), so an edit sets exactly this state. */
+function toValues(entry: Overwrite): Record<string, boolean | null> {
+  const values: Record<string, boolean | null> = {};
+  for (const name of Object.keys(PermissionFlagsBits)) {
+    const bit = PermissionFlagsBits[name as keyof typeof PermissionFlagsBits];
+    if (entry.allow & bit) values[name] = true;
+    else if (entry.deny & bit) values[name] = false;
+    else values[name] = null;
+  }
+  return values;
+}
+
+/** Merges the changes into the channel's current overwrites and sends them in a single edit. */
+async function writeChannel(
+  channel: PermissionOverwritable,
+  changes: readonly ResolvedChange[],
+  reason: string | undefined,
+) {
+  const current = channel.permissionOverwrites.cache.map((overwrite) => ({
+    id: overwrite.id,
+    type: overwrite.type,
+    allow: overwrite.allow.bitfield,
+    deny: overwrite.deny.bitfield,
+  }));
+  const merged = new Map(current.map((overwrite) => [overwrite.id, overwrite]));
+  for (const change of changes) {
+    if (change.reset) {
+      merged.delete(change.id);
       continue;
     }
-    const values: Record<string, boolean> = {};
-    for (const name of overwrite.allow) values[name] = true;
-    for (const name of overwrite.deny) values[name] = false;
-    const target = guild.roles.cache.get(overwrite.id) ?? (await guild.members.fetch(overwrite.id));
-    await channel.permissionOverwrites.edit(target, values, { reason });
+    const allow = new PermissionsBitField(change.allow).bitfield;
+    const deny = new PermissionsBitField(change.deny).bitfield;
+    const before = merged.get(change.id);
+    merged.set(change.id, {
+      id: change.id,
+      type: change.type,
+      // Same meaning as editing one overwrite: listed permissions move to allow or deny, the others stay.
+      allow: ((before?.allow ?? 0n) | allow) & ~deny,
+      deny: ((before?.deny ?? 0n) | deny) & ~allow,
+    });
   }
+  const next = [...merged.values()];
+  const differs = (entry: Overwrite) =>
+    !current.some((old) => old.id === entry.id && old.allow === entry.allow && old.deny === entry.deny);
+  const removed = current.filter((old) => !merged.has(old.id));
+  if (!next.some(differs) && removed.length === 0) return false;
+  // Discord only carries a category's change to its synced channels when the overwrites are sent one by
+  // one (PUT/DELETE on /permissions/{id}); replacing the whole list (PATCH) leaves them behind.
+  if (channel.type === ChannelType.GuildCategory) {
+    for (const old of removed) await channel.permissionOverwrites.delete(old.id, reason);
+    for (const entry of next.filter(differs)) {
+      await channel.permissionOverwrites.edit(entry.id, toValues(entry), { reason, type: entry.type });
+    }
+    return true;
+  }
+  await channel.edit({ permissionOverwrites: next, reason });
+  return true;
 }

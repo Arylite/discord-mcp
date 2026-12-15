@@ -1,5 +1,6 @@
-import { type Guild, type GuildBasedChannel, GuildFeature } from "discord.js";
+import { type Guild, type GuildBasedChannel, GuildFeature, OverwriteType, type PermissionsString } from "discord.js";
 import { z } from "zod";
+import { findRoleByName } from "../../resolvers.js";
 import { permissionName, snowflake } from "../../schemas.js";
 import { ToolError } from "../../tooling.js";
 import { type ChannelKind, COMMUNITY_ONLY_KINDS } from "./channel-kinds.js";
@@ -14,26 +15,25 @@ export const overwriteInput = z.object({
 
 export type OverwriteInput = z.infer<typeof overwriteInput>;
 
-/** Turns role names and ids into permission overwrites, failing before anything is created. */
+export interface ResolvedOverwrite {
+  readonly id: string;
+  readonly type: OverwriteType;
+  readonly allow: PermissionsString[];
+  readonly deny: PermissionsString[];
+}
 
-export function resolveOverwrites(guild: Guild, inputs: readonly OverwriteInput[] | undefined) {
+/** Turns role names and ids into permission overwrites, failing before anything is created. */
+export function resolveOverwrites(guild: Guild, inputs: readonly OverwriteInput[] | undefined): ResolvedOverwrite[] {
   return (inputs ?? []).map((input) => {
-    let id: string;
-    if (input.member_id) {
-      id = input.member_id;
-    } else if (input.role) {
-      const wanted = input.role.toLowerCase();
-      const role =
-        input.role === "@everyone" || input.role === guild.id
-          ? guild.roles.everyone
-          : (guild.roles.cache.get(input.role) ??
-            guild.roles.cache.find((candidate) => candidate.name.toLowerCase() === wanted));
-      if (!role) throw new ToolError(`Role "${input.role}" not found. Create it first or use list_roles.`);
-      id = role.id;
-    } else {
-      throw new ToolError("Each permission overwrite needs a role or a member_id.");
-    }
-    return { id, allow: input.allow ?? [], deny: input.deny ?? [] };
+    const allow = input.allow ?? [];
+    const deny = input.deny ?? [];
+    const both = allow.filter((name) => deny.includes(name));
+    if (both.length > 0) throw new ToolError(`${both.join(", ")} cannot be both allowed and denied.`);
+    if (input.member_id) return { id: input.member_id, type: OverwriteType.Member, allow, deny };
+    if (!input.role) throw new ToolError("Each permission overwrite needs a role or a member_id.");
+    const role = /^\d{17,20}$/.test(input.role) ? guild.roles.cache.get(input.role) : findRoleByName(guild, input.role);
+    if (!role) throw new ToolError(`Role "${input.role}" not found. Create it first or use list_roles.`);
+    return { id: role.id, type: OverwriteType.Role, allow, deny };
   });
 }
 

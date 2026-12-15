@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { ChannelType, Collection, DiscordAPIError } from "discord.js";
+import { ChannelType, Collection, DiscordAPIError, OverwriteType } from "discord.js";
 import { ResultCache } from "../dist/cache.js";
 import { createLogger } from "../dist/logger.js";
 import { Metrics } from "../dist/metrics.js";
@@ -12,6 +12,8 @@ import { Resolvers } from "../dist/resolvers.js";
 import { createServer } from "../dist/server.js";
 import { describeError } from "../dist/tooling.js";
 import { planLayout } from "../dist/tools/builder/layout/plan.js";
+import { applyPermissionChanges } from "../dist/tools/channels/permission-changes.js";
+import { resolveOverwrites } from "../dist/tools/channels/shared.js";
 import { planStructure } from "../dist/tools/channels/structure.js";
 import { childrenOf } from "../dist/tools/channels/sync.js";
 import { serializeWebhook } from "../dist/tools/webhooks/shared.js";
@@ -79,7 +81,7 @@ test("a structure with an unknown role or a Community-only kind is rejected befo
   const request = (channel) => [{ name: "area", channels: [{ name: "c", kind: "text", ...channel }] }];
   assert.throws(
     () => planStructure(guild, request({ permissions: [{ role: "Ghost", allow: ["ViewChannel"] }] })),
-    /Role "Ghost" not found/,
+    /No role named "Ghost"/,
   );
   assert.throws(() => planStructure(guild, request({ kind: "forum" })), /Community/);
   assert.equal(planStructure(guild, request({})).categories.length, 1);
@@ -284,4 +286,90 @@ test("a failed batch keeps Discord's details and says what was undone", async ()
     partiallyApplied(rejected, "3 channels created", "Nothing was rolled back.").message,
     /Already applied and kept: 3 channels created/,
   );
+});
+
+test("overwrites carry their type, and a role name shared by two roles is an error", () => {
+  const role = (n, name) => ({ id: id(n), name });
+  const guild = fakeGuild([], { roles: [role(40, "Mod"), role(41, "Twin"), role(42, "twin")] });
+  const [byName, byMember] = resolveOverwrites(guild, [
+    { role: "mod", allow: ["ViewChannel"] },
+    { member_id: id(50), deny: ["SendMessages"] },
+  ]);
+  assert.equal(byName.id, id(40));
+  assert.equal(byName.type, OverwriteType.Role);
+  assert.equal(byMember.type, OverwriteType.Member);
+  assert.throws(() => resolveOverwrites(guild, [{ role: "Twin" }]), /Several roles are named/);
+  assert.throws(
+    () => resolveOverwrites(guild, [{ role: "Mod", allow: ["ViewChannel"], deny: ["ViewChannel"] }]),
+    /both allowed and denied/,
+  );
+});
+
+test("permission changes are merged and sent as one edit per channel", async () => {
+  const everyone = id(1);
+  const edits = [];
+  const channel = (n, overwrites) => {
+    const entry = fakeChannel(n, ChannelType.GuildText, null, overwrites);
+    entry.edit = async (data) => edits.push({ name: entry.name, data });
+    return entry;
+  };
+  const roleOverwrite = (target, allow, deny) => ({
+    id: target,
+    type: 0,
+    allow: { bitfield: allow },
+    deny: { bitfield: deny },
+  });
+  const a = channel(60, [roleOverwrite(everyone, 0n, 1024n)]);
+  const b = channel(61, [roleOverwrite(everyone, 0n, 3072n), roleOverwrite(id(70), 1024n, 0n)]);
+  const guild = fakeGuild([a, b], { roles: [{ id: id(70), name: "Staff" }] });
+  const result = await applyPermissionChanges(
+    [a, b],
+    [
+      { role: "Staff", allow: ["ViewChannel"] },
+      { role: "@everyone", deny: ["ViewChannel"] },
+    ],
+    { includeCustom: false, dryRun: false, reason: undefined },
+  );
+  assert.deepEqual(result.written, [a.name]);
+  assert.deepEqual(result.already_as_requested, [b.name]);
+  assert.equal(edits.length, 1);
+  const sent = edits[0].data.permissionOverwrites;
+  assert.deepEqual(
+    sent.map((o) => [o.id, o.type, o.allow, o.deny]),
+    [
+      [everyone, 0, 0n, 1024n],
+      [id(70), 0, 1024n, 0n],
+    ],
+  );
+  assert.ok(guild);
+});
+
+test("a category's overwrites are sent one by one so Discord can carry them to synced channels", async () => {
+  const calls = [];
+  const category = fakeChannel(80, ChannelType.GuildCategory, null, [
+    { id: id(1), type: 0, allow: { bitfield: 0n }, deny: { bitfield: 1024n } },
+    { id: id(71), type: 0, allow: { bitfield: 1024n }, deny: { bitfield: 0n } },
+  ]);
+  category.permissionOverwrites.edit = async (target, values, options) =>
+    calls.push(["edit", target, values.ViewChannel, options.type]);
+  category.permissionOverwrites.delete = async (target) => calls.push(["delete", target]);
+  category.edit = async () => assert.fail("a category must not be replaced as a whole list");
+  fakeGuild([category], {
+    roles: [
+      { id: id(72), name: "Mods" },
+      { id: id(71), name: "Old" },
+    ],
+  });
+  await applyPermissionChanges(
+    [category],
+    [
+      { role: "Mods", allow: ["ViewChannel"] },
+      { role: id(71), reset: true },
+    ],
+    { includeCustom: false, dryRun: false, reason: undefined },
+  );
+  assert.deepEqual(calls, [
+    ["delete", id(71)],
+    ["edit", id(72), true, OverwriteType.Role],
+  ]);
 });
