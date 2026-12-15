@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `import_server` accepts role names written with a leading `@`, and `search_tools` lists the requested `names` that do not exist as `unknown_names`.
+
 ## 1.2.0
 
 - Tools are loaded on demand: the client sees only `search_tools`; the model searches by keyword and the matching tools are added to its list. No toolset to choose or enable. `DISCORD_TOOLSETS` stays as an optional limit on what can be found, and `DISCORD_EAGER_TOOLS=true` lists every tool at startup for clients that do not refresh their tool list.

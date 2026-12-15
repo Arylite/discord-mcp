@@ -21,8 +21,16 @@ export const searchToolsTool = ({ catalog }: ToolContext) =>
     },
     handler: async ({ query, names, limit, load }) => {
       const matches = catalog.search({ query, names, limit, load });
+      const found = new Set(matches.map((match) => match.name));
+      const unknown = names.filter((name) => !found.has(name));
       if (matches.length > 0) {
-        return { matches, tools_available: catalog.total };
+        return {
+          matches,
+          tools_available: catalog.total,
+          ...(unknown.length > 0
+            ? { unknown_names: unknown, note: "Not available here (wrong name, or hidden by the server's settings)." }
+            : {}),
+        };
       }
       return {
         matches: [],

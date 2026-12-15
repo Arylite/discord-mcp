@@ -12,6 +12,7 @@ import { CHANNEL_KINDS } from "../../channels/channel-kinds.js";
 import { applyForumSettings } from "../../channels/forum.js";
 import { arrangeRolesBelow } from "../../roles/arrange-roles-below.js";
 import type { Plan } from "./plan.js";
+import { roleKey } from "./role-key.js";
 import type { ChannelSpec, RoleSpec } from "./schema.js";
 
 /** What has been created so far, so a failure can be undone. */
@@ -40,7 +41,7 @@ export async function createRoles(
       reason,
     });
     created.roles.push(role.id);
-    roleIds.set(spec.name.toLowerCase(), role.id);
+    roleIds.set(roleKey(spec.name), role.id);
   }
   const botTop = guild.members.me?.roles.highest.position;
   if (created.roles.length > 0 && botTop) await arrangeRolesBelow(guild, created.roles, botTop);
@@ -96,7 +97,7 @@ export async function createChannels(
 }
 
 function roleId(roleIds: ReadonlyMap<string, string>, name: string): string {
-  const id = roleIds.get(name.toLowerCase());
+  const id = roleIds.get(roleKey(name));
   if (!id) throw new ToolError(`Role "${name}" is not available. Nothing further was created.`);
   return id;
 }

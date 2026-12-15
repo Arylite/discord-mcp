@@ -401,3 +401,16 @@ test("a category that fails halfway says what was already applied", async () => 
     /Partly applied: 1 of 3/,
   );
 });
+
+test("search_tools names the requested tools that do not exist", async () => {
+  const mcp = await connectTo(lazyServer().server);
+  const result = await search(mcp, { names: ["set_channel_permissions", "no_such_tool"], load: false });
+  assert.deepEqual(result.unknown_names, ["no_such_tool"]);
+});
+
+test("a layout role written with a leading @ matches the role", async () => {
+  const { roleKey } = await import("../dist/tools/builder/layout/role-key.js");
+  assert.equal(roleKey("@Mods"), "mods");
+  assert.equal(roleKey("@everyone"), "@everyone");
+  assert.equal(roleKey("@Everyone"), "@everyone");
+});

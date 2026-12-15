@@ -114451,8 +114451,14 @@ var searchToolsTool = ({ catalog }) => defineTool({
   },
   handler: async ({ query: query2, names, limit, load }) => {
     const matches = catalog.search({ query: query2, names, limit, load });
+    const found = new Set(matches.map((match) => match.name));
+    const unknown2 = names.filter((name) => !found.has(name));
     if (matches.length > 0) {
-      return { matches, tools_available: catalog.total };
+      return {
+        matches,
+        tools_available: catalog.total,
+        ...unknown2.length > 0 ? { unknown_names: unknown2, note: "Not available here (wrong name, or hidden by the server's settings)." } : {}
+      };
     }
     return {
       matches: [],
@@ -116048,6 +116054,11 @@ async function arrangeRolesBelow(guild, roleIds, belowPosition) {
   }
 }
 
+// src/tools/builder/layout/role-key.ts
+function roleKey(name) {
+  return name.replace(/^@(?!everyone$)/i, "").toLowerCase();
+}
+
 // src/tools/builder/layout/create.ts
 async function createRoles(guild, specs, existing, created, reason) {
   const roleIds = new Map(existing);
@@ -116062,7 +116073,7 @@ async function createRoles(guild, specs, existing, created, reason) {
       reason
     });
     created.roles.push(role.id);
-    roleIds.set(spec.name.toLowerCase(), role.id);
+    roleIds.set(roleKey(spec.name), role.id);
   }
   const botTop = guild.members.me?.roles.highest.position;
   if (created.roles.length > 0 && botTop) await arrangeRolesBelow(guild, created.roles, botTop);
@@ -116107,7 +116118,7 @@ async function createChannels(guild, categories, roleIds, created, reason) {
   }
 }
 function roleId(roleIds, name) {
-  const id = roleIds.get(name.toLowerCase());
+  const id = roleIds.get(roleKey(name));
   if (!id) throw new ToolError(`Role "${name}" is not available. Nothing further was created.`);
   return id;
 }
@@ -116118,12 +116129,9 @@ function planLayout(guild, layout, options) {
   const categories = downgradeKinds(guild, layout.categories, options, downgraded);
   const existingRoles = uniqueRoleNames(guild, layout);
   const wanted = layout.roles ?? [];
-  const newRoles = wanted.filter((role) => !existingRoles.has(role.name.toLowerCase()));
-  const reusedRoles = wanted.filter((role) => existingRoles.has(role.name.toLowerCase())).map((role) => role.name);
-  assertOverwriteRolesExist(
-    categories,
-    /* @__PURE__ */ new Set([...existingRoles.keys(), ...newRoles.map((r) => r.name.toLowerCase())])
-  );
+  const newRoles = wanted.filter((role) => !existingRoles.has(roleKey(role.name)));
+  const reusedRoles = wanted.filter((role) => existingRoles.has(roleKey(role.name))).map((role) => role.name);
+  assertOverwriteRolesExist(categories, /* @__PURE__ */ new Set([...existingRoles.keys(), ...newRoles.map((r) => roleKey(r.name))]));
   assertWithinLimits(guild, categories, newRoles.length);
   const botTop = guild.members.me?.roles.highest.position;
   if (newRoles.length > 0 && botTop !== void 0) assertRoomBelow(newRoles.length, botTop, "the bot's highest role");
@@ -116150,7 +116158,7 @@ function assertOverwriteRolesExist(categories, knownRoles) {
   const known = /* @__PURE__ */ new Set([...knownRoles, "@everyone"]);
   for (const specs of categories.flatMap((c) => [c.permissions, ...c.channels.map((ch) => ch.permissions)])) {
     for (const overwrite of specs ?? []) {
-      if (!known.has(overwrite.role.toLowerCase())) {
+      if (!known.has(roleKey(overwrite.role))) {
         throw new ToolError(
           `A permission overwrite names the role "${overwrite.role}", which does not exist and is not in the layout.`
         );
@@ -116172,14 +116180,14 @@ function assertWithinLimits(guild, categories, newRoles) {
 function uniqueRoleNames(guild, layout) {
   const byName = /* @__PURE__ */ new Map();
   for (const role of guild.roles.cache.values()) {
-    const key = role.name.toLowerCase();
+    const key = roleKey(role.name);
     byName.set(key, [...byName.get(key) ?? [], role.id]);
   }
   const used = /* @__PURE__ */ new Set([
-    ...(layout.roles ?? []).map((role) => role.name.toLowerCase()),
+    ...(layout.roles ?? []).map((role) => roleKey(role.name)),
     ...layout.categories.flatMap(
       (category) => [category.permissions, ...category.channels.map((channel) => channel.permissions)].flatMap(
-        (list) => (list ?? []).map((overwrite) => overwrite.role.toLowerCase())
+        (list) => (list ?? []).map((overwrite) => roleKey(overwrite.role))
       )
     )
   ]);
@@ -117029,8 +117037,70 @@ var reorderChannelsTool = ({ resolve }) => defineTool({
   handler: async ({ guild_id, order, category_order }) => applyChannelOrder(resolve, resolve.guild(guild_id), order, category_order)
 });
 
-// src/tools/channels/permission-changes.ts
+// src/tools/channels/write-channel.ts
 var import_discord61 = __toESM(require_src(), 1);
+function toValues(entry) {
+  const values = {};
+  for (const name of Object.keys(import_discord61.PermissionFlagsBits)) {
+    const bit = import_discord61.PermissionFlagsBits[name];
+    if (entry.allow & bit) values[name] = true;
+    else if (entry.deny & bit) values[name] = false;
+    else values[name] = null;
+  }
+  return values;
+}
+async function writeChannel(channel, changes, reason) {
+  const current = channel.permissionOverwrites.cache.map((overwrite) => ({
+    id: overwrite.id,
+    type: overwrite.type,
+    allow: overwrite.allow.bitfield,
+    deny: overwrite.deny.bitfield
+  }));
+  const merged = new Map(current.map((overwrite) => [overwrite.id, overwrite]));
+  for (const change of changes) {
+    if (change.reset) {
+      merged.delete(change.id);
+      continue;
+    }
+    const allow = new import_discord61.PermissionsBitField(change.allow).bitfield;
+    const deny = new import_discord61.PermissionsBitField(change.deny).bitfield;
+    const before = merged.get(change.id);
+    merged.set(change.id, {
+      id: change.id,
+      type: change.type,
+      // Same meaning as editing one overwrite: listed permissions move to allow or deny, the others stay.
+      allow: ((before?.allow ?? 0n) | allow) & ~deny,
+      deny: ((before?.deny ?? 0n) | deny) & ~allow
+    });
+  }
+  const next = [...merged.values()];
+  const differs = (entry) => !current.some((old) => old.id === entry.id && old.allow === entry.allow && old.deny === entry.deny);
+  const removed = current.filter((old) => !merged.has(old.id));
+  if (!next.some(differs) && removed.length === 0) return false;
+  if (channel.type === import_discord61.ChannelType.GuildCategory) {
+    const steps = [
+      ...removed.map((old) => () => channel.permissionOverwrites.delete(old.id, reason)),
+      ...next.filter(differs).map(
+        (entry) => () => channel.permissionOverwrites.edit(entry.id, toValues(entry), { reason, type: entry.type })
+      )
+    ];
+    for (const [done, step] of steps.entries()) {
+      try {
+        await step();
+      } catch (error62) {
+        if (done === 0) throw error62;
+        throw new ToolError(
+          `${describeError(error62, "write")} Partly applied: ${done} of ${steps.length} changes were already made on this category, and its synced channels follow them. Read list_channel_permissions, then repeat the call.`
+        );
+      }
+    }
+    return true;
+  }
+  await channel.edit({ permissionOverwrites: next, reason });
+  return true;
+}
+
+// src/tools/channels/permission-changes.ts
 async function applyPermissionChanges(requested, changes, options) {
   const guild = requested[0]?.guild;
   if (!guild) throw new ToolError("No channel given.");
@@ -117105,66 +117175,6 @@ Changed and kept: ${written.join(", ") || "none"}.` + (unchanged.length > 0 ? ` 
     );
   }
   return { written, ...unchanged.length > 0 ? { already_as_requested: unchanged } : {} };
-}
-function toValues(entry) {
-  const values = {};
-  for (const name of Object.keys(import_discord61.PermissionFlagsBits)) {
-    const bit = import_discord61.PermissionFlagsBits[name];
-    if (entry.allow & bit) values[name] = true;
-    else if (entry.deny & bit) values[name] = false;
-    else values[name] = null;
-  }
-  return values;
-}
-async function writeChannel(channel, changes, reason) {
-  const current = channel.permissionOverwrites.cache.map((overwrite) => ({
-    id: overwrite.id,
-    type: overwrite.type,
-    allow: overwrite.allow.bitfield,
-    deny: overwrite.deny.bitfield
-  }));
-  const merged = new Map(current.map((overwrite) => [overwrite.id, overwrite]));
-  for (const change of changes) {
-    if (change.reset) {
-      merged.delete(change.id);
-      continue;
-    }
-    const allow = new import_discord61.PermissionsBitField(change.allow).bitfield;
-    const deny = new import_discord61.PermissionsBitField(change.deny).bitfield;
-    const before = merged.get(change.id);
-    merged.set(change.id, {
-      id: change.id,
-      type: change.type,
-      // Same meaning as editing one overwrite: listed permissions move to allow or deny, the others stay.
-      allow: ((before?.allow ?? 0n) | allow) & ~deny,
-      deny: ((before?.deny ?? 0n) | deny) & ~allow
-    });
-  }
-  const next = [...merged.values()];
-  const differs = (entry) => !current.some((old) => old.id === entry.id && old.allow === entry.allow && old.deny === entry.deny);
-  const removed = current.filter((old) => !merged.has(old.id));
-  if (!next.some(differs) && removed.length === 0) return false;
-  if (channel.type === import_discord61.ChannelType.GuildCategory) {
-    const steps = [
-      ...removed.map((old) => () => channel.permissionOverwrites.delete(old.id, reason)),
-      ...next.filter(differs).map(
-        (entry) => () => channel.permissionOverwrites.edit(entry.id, toValues(entry), { reason, type: entry.type })
-      )
-    ];
-    for (const [done, step] of steps.entries()) {
-      try {
-        await step();
-      } catch (error62) {
-        if (done === 0) throw error62;
-        throw new ToolError(
-          `${describeError(error62, "write")} Partly applied: ${done} of ${steps.length} changes were already made on this category, and its synced channels follow them. Read list_channel_permissions, then repeat the call.`
-        );
-      }
-    }
-    return true;
-  }
-  await channel.edit({ permissionOverwrites: next, reason });
-  return true;
 }
 
 // src/tools/channels/set-channel-permissions.ts

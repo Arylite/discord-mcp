@@ -3,6 +3,7 @@ import { ToolError } from "../../../tooling.js";
 import { COMMUNITY_ONLY_KINDS } from "../../channels/channel-kinds.js";
 import { hasCommunity } from "../../guilds/has-community.js";
 import { assertRoomBelow } from "../../roles/arrange-roles-below.js";
+import { roleKey } from "./role-key.js";
 import type { ApplyOptions, CategorySpec, ChannelSpec, Layout, RoleSpec } from "./schema.js";
 
 export interface Plan {
@@ -20,13 +21,10 @@ export function planLayout(guild: Guild, layout: Layout, options: ApplyOptions):
 
   const existingRoles = uniqueRoleNames(guild, layout);
   const wanted = layout.roles ?? [];
-  const newRoles = wanted.filter((role) => !existingRoles.has(role.name.toLowerCase()));
-  const reusedRoles = wanted.filter((role) => existingRoles.has(role.name.toLowerCase())).map((role) => role.name);
+  const newRoles = wanted.filter((role) => !existingRoles.has(roleKey(role.name)));
+  const reusedRoles = wanted.filter((role) => existingRoles.has(roleKey(role.name))).map((role) => role.name);
 
-  assertOverwriteRolesExist(
-    categories,
-    new Set([...existingRoles.keys(), ...newRoles.map((r) => r.name.toLowerCase())]),
-  );
+  assertOverwriteRolesExist(categories, new Set([...existingRoles.keys(), ...newRoles.map((r) => roleKey(r.name))]));
   assertWithinLimits(guild, categories, newRoles.length);
   const botTop = guild.members.me?.roles.highest.position;
   if (newRoles.length > 0 && botTop !== undefined) assertRoomBelow(newRoles.length, botTop, "the bot's highest role");
@@ -56,7 +54,7 @@ function assertOverwriteRolesExist(categories: CategorySpec[], knownRoles: Set<s
   const known = new Set([...knownRoles, "@everyone"]);
   for (const specs of categories.flatMap((c) => [c.permissions, ...c.channels.map((ch) => ch.permissions)])) {
     for (const overwrite of specs ?? []) {
-      if (!known.has(overwrite.role.toLowerCase())) {
+      if (!known.has(roleKey(overwrite.role))) {
         throw new ToolError(
           `A permission overwrite names the role "${overwrite.role}", which does not exist and is not in the layout.`,
         );
@@ -83,14 +81,14 @@ function assertWithinLimits(guild: Guild, categories: CategorySpec[], newRoles: 
 function uniqueRoleNames(guild: Guild, layout: Layout): Map<string, string> {
   const byName = new Map<string, string[]>();
   for (const role of guild.roles.cache.values()) {
-    const key = role.name.toLowerCase();
+    const key = roleKey(role.name);
     byName.set(key, [...(byName.get(key) ?? []), role.id]);
   }
   const used = new Set([
-    ...(layout.roles ?? []).map((role) => role.name.toLowerCase()),
+    ...(layout.roles ?? []).map((role) => roleKey(role.name)),
     ...layout.categories.flatMap((category) =>
       [category.permissions, ...category.channels.map((channel) => channel.permissions)].flatMap((list) =>
-        (list ?? []).map((overwrite) => overwrite.role.toLowerCase()),
+        (list ?? []).map((overwrite) => roleKey(overwrite.role)),
       ),
     ),
   ]);
