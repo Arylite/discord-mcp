@@ -33,7 +33,7 @@
     "prepublishOnly": "npm run build && npm run bundle",
     "setup:claude": "node scripts/setup.mjs claude",
     "setup:codex": "node scripts/setup.mjs codex",
-    "test": "npm run build && node --test test/",
+    "test": "npm run build && node --test",
     "coverage": "npm run build && node scripts/coverage.mjs",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
