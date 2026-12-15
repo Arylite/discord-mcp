@@ -4,23 +4,6 @@
   "description": "MCP server to create and manage a Discord server from an LLM",
   "type": "module",
   "main": "dist/index.js",
-  "bin": {
-    "discord-mcp": "dist/index.js"
-  },
-  "files": [
-    "dist",
-    "bundle",
-    "scripts/setup.mjs",
-    "skills",
-    "examples",
-    ".claude-plugin",
-    "manifest.json",
-    "server.json",
-    "LICENSE",
-    "SECURITY.md",
-    "CHANGELOG.md",
-    "docs"
-  ],
   "engines": {
     "node": ">=20"
   },
@@ -30,7 +13,6 @@
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build && npm run bundle",
     "setup:claude": "node scripts/setup.mjs claude",
     "setup:codex": "node scripts/setup.mjs codex",
     "test": "npm run build && node --test",
@@ -69,9 +51,5 @@
   "bugs": {
     "url": "https://github.com/Arylite/discord-mcp/issues"
   },
-  "mcpName": "io.github.Arylite/discord-mcp",
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  }
+  "private": true
 }

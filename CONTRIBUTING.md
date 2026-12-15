@@ -22,7 +22,7 @@ Node 20 or newer. There is no need for a Discord bot to run the checks: the test
 
 ## Releasing
 
-1. Bump the version in `package.json`, `manifest.json`, `server.json` and `.claude-plugin/*.json` (a test checks they match).
+1. Bump the version in `package.json`, `manifest.json` and `.claude-plugin/*.json` (a test checks they match).
 2. Update `CHANGELOG.md`.
 3. `npm run verify && npm run bundle` (also run `npm run smoke` against a throwaway server when Discord calls changed) and commit the refreshed `bundle/discord-mcp.mjs`.
-4. Tag `vX.Y.Z` and push the tag: the release workflow publishes to npm (repository secret `NPM_TOKEN`) and attaches the MCPB file to the GitHub release.
+4. Tag `vX.Y.Z` and push the tag: the release workflow verifies everything and attaches the MCPB file to a GitHub release.

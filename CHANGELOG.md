@@ -8,6 +8,6 @@
 - Guild allowlist (`DISCORD_ALLOWED_GUILDS`), confirmation mode for destructive tools, leveled logging, per-tool statistics.
 - Notice on tool results that contain user-written text.
 - Toolsets and presets (`core`, `moderation`, `community`), read-only mode.
-- Claude Code plugin and marketplace, MCPB manifest, MCP Registry manifest, Codex configuration.
+- Claude Code plugin and marketplace, MCPB manifest, Codex configuration.
 - `discord-server-admin` and `discord-moderation` skills.
 - Generated tool reference (`docs/TOOLS.md`), manual smoke test, release workflow.

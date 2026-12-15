@@ -27,9 +27,6 @@ test("every manifest carries the same version", () => {
   const version = json("package.json").version;
   assert.equal(json("manifest.json").version, version);
   assert.equal(json(".claude-plugin/plugin.json").version, version);
-  const server = json("server.json");
-  assert.equal(server.version, version);
-  for (const pkg of server.packages) assert.equal(pkg.version, version);
   for (const plugin of json(".claude-plugin/marketplace.json").plugins) assert.equal(plugin.version, version);
 });
 

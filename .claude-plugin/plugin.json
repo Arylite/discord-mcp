@@ -1,5 +1,5 @@
 {
-  "name": "discord",
+  "name": "discord-mcp",
   "version": "1.0.0",
   "description": "Create and manage a Discord server from Claude Code: channels, roles, messages, members, moderation, events and more.",
   "license": "MIT",

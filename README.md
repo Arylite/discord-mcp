@@ -1,12 +1,21 @@
 # discord-mcp
 
+[![CI](https://github.com/Arylite/discord-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Arylite/discord-mcp/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Arylite/discord-mcp?include_prereleases&sort=semver)](https://github.com/Arylite/discord-mcp/releases)
+[![License: MIT](https://img.shields.io/github/license/Arylite/discord-mcp)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A520-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
+[![MCP](https://img.shields.io/badge/MCP-server-5865F2)](https://modelcontextprotocol.io)
+[![Discord API coverage](https://img.shields.io/badge/Discord%20API%20coverage-100%25-brightgreen)](#api-coverage)
+[![Last commit](https://img.shields.io/github/last-commit/Arylite/discord-mcp)](https://github.com/Arylite/discord-mcp/commits/main)
+
 An MCP server that lets an LLM create and run a Discord server: channels, roles, permissions, messages, threads, members, moderation, AutoMod, events, webhooks, emojis, slash commands, onboarding and more. It works out of the box with Claude Code, Codex CLI, Claude Desktop and any other MCP client (stdio transport).
 
 - **Over 220 tools** covering **100% of the Discord REST operations a bot token can call** (checked by `npm run coverage` against the official route list). Two raw tools reach anything Discord adds later. The full list is in [docs/TOOLS.md](docs/TOOLS.md), generated from the code.
 - **Transparent result cache**: repeated reads are served from memory, concurrent identical reads share one request, and the cache clears itself after writes and when Discord reports a change.
 - **Small by choice**: pick toolsets or presets to keep the tool list short for clients that load every tool.
 - **Safe defaults**: read-only mode, a guild allowlist, optional confirmation of destructive tools, destructive tools annotated, `@everyone` pings blocked, dry-run prune, SSRF-guarded image downloads, and a notice on results that contain user-written text.
-- Ships a **Claude Code plugin + marketplace**, an **MCPB bundle**, an MCP Registry manifest and a skill that teaches the model how to administer a server well.
+- Ships a **Claude Code plugin + marketplace**, an **MCPB bundle** and skills that teaches the model how to administer a server well.
 
 ## Install
 
@@ -16,13 +25,13 @@ You need a bot first:
 2. In **Bot**, enable **Server Members Intent** and **Message Content Intent** (or set `DISCORD_PRIVILEGED_INTENTS=false` and accept that member lists and message text will be limited).
 3. Copy the bot token and invite the bot to your server with the permissions you want the model to have (`Administrator` is the simplest on a private test server). Scope: `bot`.
 
-Then pick one:
+**New here? Follow the step-by-step [Getting started](docs/GETTING_STARTED.md).** Otherwise pick one:
 
 ### Claude Code: plugin (recommended)
 
 ```text
 /plugin marketplace add Arylite/discord-mcp
-/plugin install discord@discord-mcp
+/plugin install discord-mcp@arylite
 ```
 
 Set the token in your environment before starting Claude Code (`DISCORD_TOKEN`). The plugin also adds the `discord-server-admin` skill. The repository includes a prebuilt single-file bundle (`bundle/discord-mcp.mjs`), so no `npm install` is needed.
@@ -48,10 +57,6 @@ or copy [examples/codex-config.toml](examples/codex-config.toml) into `~/.codex/
 ### Claude Desktop
 
 Pack the repository as an MCPB extension (`npx @anthropic-ai/mcpb pack`, uses [manifest.json](manifest.json)) and open the resulting file; Claude Desktop asks for the bot token and stores it securely. Or add it to `claude_desktop_config.json` like any stdio server (`command: node`, `args: [".../bundle/discord-mcp.mjs"]`, `env: { DISCORD_TOKEN }`).
-
-### MCP Registry / npm
-
-[server.json](server.json) describes the package for the official MCP Registry (`io.github.Arylite/discord-mcp`, matching `mcpName` in `package.json`). Pushing a `v*` tag runs the release workflow: verification, npm publish with provenance (needs an `NPM_TOKEN` repository secret), an MCPB file attached to the GitHub release. After that `npx discord-mcp` works.
 
 ## Configuration
 

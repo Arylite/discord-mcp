@@ -1,12 +1,12 @@
 {
-  "name": "discord-mcp",
+  "name": "arylite",
   "owner": {
     "name": "Arylite",
     "url": "https://github.com/Arylite"
   },
   "plugins": [
     {
-      "name": "discord",
+      "name": "discord-mcp",
       "source": "./",
       "description": "Create and manage a Discord server from Claude Code: channels, roles, messages, members, moderation, events and more.",
       "version": "1.0.0",
