@@ -7,6 +7,8 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { ChannelType, Collection, DiscordAPIError, OverwriteType } from "discord.js";
 import { GuildAllowlist, guardRest } from "../dist/access.js";
 import { ResultCache } from "../dist/cache.js";
+import { rankTools } from "../dist/catalog.js";
+import { MEMBER_DEPENDENT_TOOLS } from "../dist/invalidation.js";
 import { createLogger } from "../dist/logger.js";
 import { isNonPublicAddress, urlToDataUri } from "../dist/media.js";
 import { Metrics } from "../dist/metrics.js";
@@ -15,11 +17,13 @@ import { Resolvers } from "../dist/resolvers.js";
 import { createServer } from "../dist/server.js";
 import { describeError } from "../dist/tooling.js";
 import { planLayout } from "../dist/tools/builder/layout/plan.js";
+import { copyPermissions } from "../dist/tools/channels/copy-permissions.js";
 import { applyChannelOrder } from "../dist/tools/channels/order.js";
 import { applyPermissionChanges } from "../dist/tools/channels/permission-changes.js";
 import { resolveOverwrites } from "../dist/tools/channels/shared.js";
 import { planStructure } from "../dist/tools/channels/structure.js";
 import { childrenOf } from "../dist/tools/channels/sync.js";
+import { changeRoleForMembers } from "../dist/tools/roles/bulk-role.js";
 import { serializeWebhook } from "../dist/tools/webhooks/shared.js";
 
 const id = (n) => String(n).padStart(18, "0");
@@ -516,4 +520,92 @@ test("the allowlist also covers application commands, leaving a guild and changi
   await assert.rejects(() => call("/invites/abc123", "DELETE"), /not allowed/);
   await call("/invites/abc123", "GET");
   await call(`/applications/${id(9)}/guilds/${id(2)}/commands`);
+});
+
+test("member events only drop the cached reads that depend on members", async () => {
+  const cache = new ResultCache(60_000);
+  for (const name of ["list_members", "list_channels", "get_role_member_counts", "list_roles"]) {
+    await cache.getOrCompute(`${name}:{}`, 60_000, async () => name);
+  }
+  cache.clearTools(MEMBER_DEPENDENT_TOOLS);
+  assert.equal(cache.stats().entries, 1);
+  assert.equal(await cache.getOrCompute("list_channels:{}", 60_000, async () => "new"), "list_channels");
+});
+
+test("search finds the tool people mean with their own words", () => {
+  const entries = [
+    "edit_guild",
+    "get_audit_log",
+    "list_channel_permissions",
+    "create_emoji",
+    "ban_member",
+    "get_guild_info",
+    "edit_channel",
+    "set_forum_tags",
+    "list_forum_tags",
+    "edit_stage_instance",
+  ].map((name) => ({
+    tool: { name, title: name.replaceAll("_", " "), description: "", args: [], access: "read" },
+    toolset: "core",
+    summary: "",
+  }));
+  const top = (query) => rankTools(entries, query, 3).map((entry) => entry.tool.name);
+  assert.equal(top("change server icon")[0], "edit_guild");
+  assert.equal(top("who deleted this message")[0], "get_audit_log");
+  assert.ok(top("who can see this channel").includes("list_channel_permissions"));
+  assert.ok(top("rename a category").includes("edit_channel"));
+  assert.ok(!top("forum tags").includes("edit_stage_instance"));
+});
+
+test("copy_channel_permissions replaces exactly, or merges, onto the targets", async () => {
+  const role = (n) => ({ id: id(n), name: `Role ${n}` });
+  const source = fakeChannel(100, ChannelType.GuildText, null, [
+    overwrite(id(1), 0n, 1024n),
+    overwrite(id(76), 1024n, 0n),
+  ]);
+  const makeTarget = (n) => {
+    const channel = fakeChannel(n, ChannelType.GuildText, null, [
+      overwrite(id(1), 2048n, 0n),
+      overwrite(id(77), 1024n, 0n),
+    ]);
+    channel.edit = async (data) => {
+      channel.sent = data.permissionOverwrites.map((o) => [o.id, o.allow, o.deny]);
+    };
+    return channel;
+  };
+  const replaced = makeTarget(101);
+  const merged = makeTarget(102);
+  fakeGuild([source, replaced, merged], { roles: [{ id: id(1), name: "@everyone" }, role(76), role(77)] });
+  await copyPermissions(source, [replaced], { mode: "replace", dryRun: false, reason: undefined });
+  assert.deepEqual(replaced.sent, [
+    [id(1), 0n, 1024n],
+    [id(76), 1024n, 0n],
+  ]);
+  await copyPermissions(source, [merged], { mode: "merge", dryRun: false, reason: undefined });
+  assert.deepEqual(merged.sent, [
+    [id(1), 0n, 1024n],
+    [id(77), 1024n, 0n],
+    [id(76), 1024n, 0n],
+  ]);
+});
+
+test("a role can be given to many members, reporting each one", async () => {
+  const added = [];
+  const members = {
+    [id(80)]: { roles: { cache: new Map(), add: async (_r) => added.push(id(80)) } },
+    [id(81)]: { roles: { cache: new Map([[id(90), {}]]), add: async () => assert.fail("already has it") } },
+  };
+  const resolve = { member: async (userId) => members[userId] ?? Promise.reject(new Error("Unknown Member")) };
+  const result = await changeRoleForMembers(
+    resolve,
+    undefined,
+    { id: id(90) },
+    [id(80), id(81), id(82), id(80)],
+    "add",
+    { dryRun: false, reason: undefined },
+  );
+  assert.deepEqual(result.changed, [id(80)]);
+  assert.deepEqual(result.already, [id(81)]);
+  assert.equal(result.failed.length, 1);
+  assert.equal(added.length, 1);
 });

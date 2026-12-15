@@ -9,6 +9,9 @@ Ids are 17-20 digit strings. Read them from list/get tools, never guess. `guild_
 | Task | Tools and notes |
 | --- | --- |
 | Understand the server | `get_guild_info`, `list_channels`, `list_roles`, `list_members` / `search_members`, `get_audit_log` |
+| Who can see or use what | `get_channel_access` (one channel, every role), `get_role_access` (one role, every channel), `list_channel_permissions` (the raw overwrites) |
+| Copy or re-sync permissions | `copy_channel_permissions` (replace or merge onto many channels), `edit_channel` with `sync_permissions: true` (back to the category's overwrites) |
+| Give or take a role for many members | `add_role_to_members`, `remove_role_from_members` (up to 100, with `dry_run`) |
 | Scaffold a whole layout | `create_roles` then `create_channel_structure` (categories with channels, `kind` text/voice/category/announcement/forum/stage) |
 | Move or reorder | `edit_channel` (`parent_id`, `position`), `reorder_channels`, `reorder_roles` |
 | Copy a channel | `clone_channel` (keeps settings and overwrites) |

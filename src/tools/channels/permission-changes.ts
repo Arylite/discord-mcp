@@ -16,7 +16,8 @@ interface Options {
   readonly reason: string | undefined;
 }
 
-type Change = OverwriteInput & { reset?: boolean | undefined };
+/** `exact` sets the overwrite to exactly this allow/deny instead of merging with what the channel has. */
+export type Change = OverwriteInput & { reset?: boolean | undefined; exact?: boolean | undefined };
 
 /**
  * Applies every overwrite to every channel. Discord itself carries category changes to synced children.
@@ -35,6 +36,7 @@ export async function applyPermissionChanges(
   const resolved = resolveOverwrites(guild, changes).map((overwrite, index) => ({
     ...overwrite,
     reset: changes[index]?.reset === true,
+    exact: changes[index]?.exact === true,
   }));
   const ids = resolved.map((overwrite) => overwrite.id);
   if (new Set(ids).size !== ids.length) {

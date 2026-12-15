@@ -7,7 +7,7 @@ export const snowflake = z.string().refine((value) => /^\d{17,20}$/.test(value),
 
 export const guildIdField = snowflake
   .optional()
-  .describe("Guild (server) id. Optional if the bot is in a single guild or DISCORD_GUILD_ID is set.");
+  .describe("Guild id; optional when the bot is in one guild or DISCORD_GUILD_ID is set.");
 
 /** A channel id, or the exact name of a channel when it is unambiguous. */
 export const channelRef = z.string().min(1).max(100).describe("Channel id, or exact channel name when unambiguous.");

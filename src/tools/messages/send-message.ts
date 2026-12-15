@@ -19,8 +19,19 @@ export const sendMessageTool = ({ resolve }: ToolContext) =>
       file_urls: z.array(z.url()).max(10).optional().describe("Public URLs to attach as files."),
       reply_to_message_id: snowflake.optional(),
       allow_everyone_mention: z.boolean().default(false),
+      silent: z.boolean().default(false).describe("Send without notifying anyone."),
+      suppress_embeds: z.boolean().default(false).describe("Do not unfurl links in the message."),
     },
-    handler: async ({ channel_id, content, embeds, file_urls, reply_to_message_id, allow_everyone_mention }) => {
+    handler: async ({
+      channel_id,
+      content,
+      embeds,
+      file_urls,
+      reply_to_message_id,
+      allow_everyone_mention,
+      silent,
+      suppress_embeds,
+    }) => {
       if (!content && !embeds?.length && !file_urls?.length) {
         throw new ToolError("Provide at least one of content, embeds or file_urls.");
       }
@@ -30,6 +41,10 @@ export const sendMessageTool = ({ resolve }: ToolContext) =>
         embeds: embeds?.map(toApiEmbed),
         files: file_urls ? await Promise.all(file_urls.map(downloadAsAttachment)) : undefined,
         reply: reply_to_message_id ? { messageReference: reply_to_message_id } : undefined,
+        flags: [
+          ...(silent ? ["SuppressNotifications" as const] : []),
+          ...(suppress_embeds ? ["SuppressEmbeds" as const] : []),
+        ],
         allowedMentions: { parse: allow_everyone_mention ? ["users", "roles", "everyone"] : ["users", "roles"] },
       });
       return serializeMessage(message);

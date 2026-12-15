@@ -2,7 +2,7 @@ import { ChannelType, type OverwriteType, PermissionFlagsBits, PermissionsBitFie
 import { describeError, ToolError } from "../../tooling.js";
 import type { PermissionOverwritable, ResolvedOverwrite } from "./shared.js";
 
-export type ResolvedChange = ResolvedOverwrite & { reset: boolean };
+export type ResolvedChange = ResolvedOverwrite & { reset: boolean; exact?: boolean };
 interface Overwrite {
   readonly id: string;
   readonly type: OverwriteType;
@@ -47,8 +47,8 @@ export async function writeChannel(
       id: change.id,
       type: change.type,
       // Same meaning as editing one overwrite: listed permissions move to allow or deny, the others stay.
-      allow: ((before?.allow ?? 0n) | allow) & ~deny,
-      deny: ((before?.deny ?? 0n) | deny) & ~allow,
+      allow: change.exact ? allow : ((before?.allow ?? 0n) | allow) & ~deny,
+      deny: change.exact ? deny : ((before?.deny ?? 0n) | deny) & ~allow,
     });
   }
   const next = [...merged.values()];

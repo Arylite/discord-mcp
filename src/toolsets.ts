@@ -56,7 +56,7 @@ export const TOOLSET_NAMES = Object.keys(TOOLSETS) as ToolsetName[];
 /** Named groups of toolsets, for clients that prefer a small tool list. */
 export const PRESETS = {
   core: ["guilds", "channels", "messages", "threads", "members", "roles", "system"],
-  moderation: ["guilds", "channels", "messages", "members", "roles", "automod", "voice", "system"],
+  moderation: ["guilds", "channels", "messages", "members", "roles", "automod", "voice", "invites", "system"],
   community: [
     "guilds",
     "channels",

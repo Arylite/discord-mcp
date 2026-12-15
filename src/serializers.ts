@@ -47,6 +47,8 @@ export function serializeMember(member: GuildMember) {
     bot: member.user.bot,
     role_ids: member.roles.cache.filter((role) => role.id !== member.guild.id).map((role) => role.id),
     joined_at: member.joinedAt?.toISOString() ?? null,
+    account_created_at: member.user.createdAt.toISOString(),
+    pending: member.pending,
     timed_out_until: member.communicationDisabledUntil?.toISOString() ?? null,
   };
 }

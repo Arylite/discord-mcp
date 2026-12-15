@@ -5,6 +5,7 @@ import { channelRef, reasonField, snowflake } from "../../schemas.js";
 import { serializeChannel } from "../../serializers.js";
 import { defineTool, ToolError } from "../../tooling.js";
 import { CHANNEL_KINDS } from "./channel-kinds.js";
+import { copyPermissions } from "./copy-permissions.js";
 import { applyForumSettings, forumSettings } from "./forum.js";
 import { assertCommunityIfNeeded, describeSetup } from "./shared.js";
 
@@ -25,6 +26,12 @@ export const editChannelTool = ({ resolve }: ToolContext) =>
       topic: z.string().max(1024).nullable().optional(),
       nsfw: z.boolean().optional(),
       parent_id: snowflake.nullable().optional(),
+      sync_permissions: z
+        .boolean()
+        .optional()
+        .describe(
+          "Give the channel exactly its category's overwrites again (re-sync). Applied after the move, if any.",
+        ),
       position: z
         .number()
         .int()
@@ -53,6 +60,7 @@ export const editChannelTool = ({ resolve }: ToolContext) =>
       rtc_region,
       video_quality,
       forum,
+      sync_permissions,
       ...rest
     }) => {
       const channel = await resolve.channel(channel_id);
@@ -79,6 +87,11 @@ export const editChannelTool = ({ resolve }: ToolContext) =>
               "Position counts among the channels of the same category; use reorder_channels to set the whole order.",
           );
         }
+      }
+      if (sync_permissions) {
+        const category = edited.parentId ? edited.guild.channels.cache.get(edited.parentId) : undefined;
+        if (!category) throw new ToolError("The channel has no category to sync with. The other changes were applied.");
+        await copyPermissions(category, [edited], { mode: "replace", dryRun: false, reason: rest.reason });
       }
       if (forum && edited.type === ChannelType.GuildForum) {
         const setup = await applyForumSettings(edited.guild, edited as ForumChannel, forum, rest.reason);

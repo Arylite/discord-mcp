@@ -101,7 +101,7 @@ All settings are environment variables. Empty values count as unset.
 | `system` | cache statistics, server statistics, cache clearing |
 | `raw` | `discord_api_get`, `discord_api_request` for any endpoint |
 
-Presets: `core` (guilds, channels, messages, threads, members, roles, system), `moderation` (guilds, channels, messages, members, roles, automod, voice, system) and `community` (core plus invites, emojis, events, webhooks). Example: `DISCORD_TOOLSETS=core,automod,events`. With on-demand loading you rarely need this; it limits what can be found, or what is listed with `DISCORD_EAGER_TOOLS`.
+Presets: `core` (guilds, channels, messages, threads, members, roles, system), `moderation` (guilds, channels, messages, members, roles, automod, voice, invites, system) and `community` (core plus invites, emojis, events, webhooks). Example: `DISCORD_TOOLSETS=core,automod,events`. With on-demand loading you rarely need this; it limits what can be found, or what is listed with `DISCORD_EAGER_TOOLS`.
 
 ## Performance
 
@@ -160,7 +160,8 @@ src/
   metrics.ts        per-tool call statistics
   config.ts         environment parsing (zod); empty values are treated as unset
   discord.ts        discord.js client, intents, cache limits
-  server.ts         toolsets and presets; builds the MCP server
+  server.ts         builds the MCP server (on-demand loading, search_tools)
+  toolsets.ts       toolsets, presets and their summaries
   tooling.ts        defineTool(): caching, invalidation, output formatting and errors around every tool
   cache.ts          TTL cache with request coalescing
   cache-policy.ts   which reads are cacheable and which writes keep the cache
@@ -180,7 +181,7 @@ test/               node:test suite
 
 ### Adding a tool
 
-Add a file in the toolset folder under `src/tools/` that exports a `defineTool(...)` factory and list it in that folder's `index.ts`, or create a new folder exporting a `ToolFactory` and register it in `TOOLSETS` in `src/server.ts`. The root of `src/` only holds code shared by every tool (cache, config, resolvers, serializers, schemas):
+Add a file in the toolset folder under `src/tools/` that exports a `defineTool(...)` factory and list it in that folder's `index.ts`, or create a new folder exporting a `ToolFactory` and register it in `TOOLSETS` in `src/toolsets.ts`. The root of `src/` only holds code shared by every tool (cache, config, resolvers, serializers, schemas):
 
 ```ts
 defineTool({

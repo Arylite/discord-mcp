@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.0
+
+New tools:
+- `get_channel_access` and `get_role_access`: who can see or use a channel, and what a role can reach, after base permissions and overwrites.
+- `copy_channel_permissions`: copy a channel or category's overwrites onto many channels (replace or merge, with `dry_run`). `edit_channel` gets `sync_permissions` to put a channel back in sync with its category.
+- `add_role_to_members` and `remove_role_from_members`: one role for up to 100 members, reporting who changed, who already had it and who failed.
+
+Better tools:
+- `get_audit_log`: filter by `action_type`, `target_id`, page with `before` and `after`, and each entry lists its changes.
+- `list_members`: filters (`bots`, `without_roles`, `role`, `joined_after`, `joined_before`), sorting by join date and paging by id; members show the account creation date and pending status.
+- AutoMod: keyword presets, member profile rules, mention raid protection, a custom block message and alert/timeout actions on create; `edit_automod_rule` now merges with the current rule instead of replacing the trigger settings, and can change actions, mention limit and exemptions. Rules show their action details.
+- Threads and forums: `create_thread` takes `applied_tags` (names or ids), private threads, `invitable` and slowmode; `edit_thread` takes tags, slowmode and auto-archive; `list_active_threads` can be limited to one channel and shows owner, creation time and tags.
+- `bulk_delete_messages` can delete exact `message_ids`; `send_message` gets `silent` and `suppress_embeds`; `edit_role` gets `add_permissions` and `remove_permissions`; `prune_members` gets `include_roles`.
+
+Search and size:
+- `search_tools` weighs rare words more, understands everyday synonyms (server for guild, private for permissions, who for audit) and ignores filler words. A set of 32 realistic questions now finds the right tool in the top 5 for 30 of them.
+- The `guild_id` description is shorter in every tool.
+- The result cache survives member joins, leaves and updates: they only drop the reads that depend on members.
+- The `moderation` preset now includes `invites`, which the raid playbook needs.
+
 ## 1.2.2
 
 - Security: every tool that takes a URL now downloads it through the guarded downloader. Before, discord.js fetched the URLs of emojis, stickers, event images, guild images, webhook avatars and message attachments itself, following redirects and reaching private addresses. The downloader also checks the address when connecting, which closes DNS names pointing to private ranges, and refuses IPv4 hidden in IPv6 and 100.64.0.0/10.

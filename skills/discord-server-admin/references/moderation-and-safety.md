@@ -56,7 +56,7 @@ A raid is a sudden wave of accounts joining and spamming. Act in this order, rep
 
 1. Stop the bleeding: `set_incident_actions` with `invites_disabled_until` and `dms_disabled_until` (ISO timestamp; Discord limits how far ahead it can be, about a day) to pause invites and DMs from members.
 2. Raise friction: `edit_guild` with `verification_level: "high"` (or `very_high` briefly), and `lock_channel` on the public channels being hit, or `edit_channel` with `slowmode_seconds`.
-3. Identify the wave: `list_members` (newest joins; needs the Server Members intent), `get_audit_log`, `read_messages` on hit channels. Group by join time, account age and message pattern; avoid acting on a pattern you have not verified.
+3. Identify the wave: `list_members` with `sort: "newest"` (and `joined_after`, `bots`, `without_roles` to narrow; needs the Server Members intent), `get_audit_log` (filter with `action_type`, page with `before`), `read_messages` on hit channels. Group by join time, account age and message pattern; avoid acting on a pattern you have not verified.
 4. Remove: `ban_members_bulk` (up to 200 ids per call) with `delete_message_seconds` to clear their messages, or `purge_user_messages` per channel. List the ids and count to the user and get a yes before banning.
 5. Clean up: `list_invites` and `delete_invite` for invites the raiders used (find them via the audit log), `unlock_channel` and restore the verification level only after things calm down. Re-enable invites/DMs by calling `set_incident_actions` with `null` values.
 6. Afterwards: summarize what was done, which invite or source the wave came from, and suggest AutoMod rules and a permanent verification level.

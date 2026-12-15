@@ -60,6 +60,18 @@ export class ResultCache {
     return value;
   }
 
+  /** Drops only the entries of the named tools (keys start with "tool_name:"). */
+  clearTools(tools: ReadonlySet<string>): void {
+    let dropped = false;
+    for (const key of this.entries.keys()) {
+      if (tools.has(key.slice(0, key.indexOf(":")))) {
+        this.entries.delete(key);
+        dropped = true;
+      }
+    }
+    if (dropped) this.invalidations++;
+  }
+
   clear(): void {
     if (this.entries.size > 0) this.invalidations++;
     this.entries.clear();
