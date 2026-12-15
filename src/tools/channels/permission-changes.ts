@@ -24,7 +24,10 @@ interface Options {
 
 type Change = OverwriteInput & { reset?: boolean | undefined };
 
-/** Applies every overwrite to every channel. Discord itself carries category changes to synced children. */
+/**
+ * Applies every overwrite to every channel. Discord itself carries category changes to synced children.
+ * `channels_written` lists the targets; `written` and `already_as_requested` say what actually changed.
+ */
 export async function applyPermissionChanges(
   requested: readonly GuildBasedChannel[],
   changes: readonly Change[],
@@ -51,8 +54,10 @@ export async function applyPermissionChanges(
     assertPermissionOverwritable(channel);
     plan.set(channel.id, { channel });
   }
+  const followers = new Set<string>();
   for (const channel of requested) {
     const { synced, custom } = childrenOf(channel);
+    for (const child of synced) followers.add(child.id);
     if (synced.length + custom.length === 0) continue;
     if (options.includeCustom) {
       for (const child of custom) if (!plan.has(child.id)) plan.set(child.id, { channel: child, via: channel.name });
@@ -65,6 +70,9 @@ export async function applyPermissionChanges(
         : { not_changed_because_they_have_own_overwrites: custom.map((child) => child.name) }),
     });
   }
+
+  // A synced channel listed next to its own category already follows it: writing it too would only race.
+  for (const id of followers) if (requested.some((channel) => channel.id === id)) plan.delete(id);
 
   const summary = {
     dry_run: options.dryRun,
@@ -101,13 +109,15 @@ async function writeAll(
     const outcomes = await Promise.allSettled(batch.map((channel) => writeChannel(channel, changes, reason)));
     outcomes.forEach((outcome, index) => {
       const name = batch[index]?.name ?? "?";
-      if (outcome.status === "rejected") failed.push(`${name}: ${describeError(outcome.reason, "read")}`);
+      if (outcome.status === "rejected") failed.push(`${name}: ${describeError(outcome.reason, "write")}`);
       else (outcome.value ? written : unchanged).push(name);
     });
   }
   if (failed.length > 0) {
     throw new ToolError(
-      `Some channels could not be changed:\n${failed.join("\n")}\nChanged and kept: ${written.join(", ") || "none"}.`,
+      `Some channels could not be changed:\n${failed.join("\n")}\n` +
+        `Changed and kept: ${written.join(", ") || "none"}.` +
+        (unchanged.length > 0 ? ` Already as requested: ${unchanged.join(", ")}.` : ""),
     );
   }
   return { written, ...(unchanged.length > 0 ? { already_as_requested: unchanged } : {}) };
@@ -170,9 +180,24 @@ async function writeChannel(
   // Discord only carries a category's change to its synced channels when the overwrites are sent one by
   // one (PUT/DELETE on /permissions/{id}); replacing the whole list (PATCH) leaves them behind.
   if (channel.type === ChannelType.GuildCategory) {
-    for (const old of removed) await channel.permissionOverwrites.delete(old.id, reason);
-    for (const entry of next.filter(differs)) {
-      await channel.permissionOverwrites.edit(entry.id, toValues(entry), { reason, type: entry.type });
+    const steps = [
+      ...removed.map((old) => () => channel.permissionOverwrites.delete(old.id, reason)),
+      ...next
+        .filter(differs)
+        .map(
+          (entry) => () => channel.permissionOverwrites.edit(entry.id, toValues(entry), { reason, type: entry.type }),
+        ),
+    ];
+    for (const [done, step] of steps.entries()) {
+      try {
+        await step();
+      } catch (error) {
+        if (done === 0) throw error;
+        throw new ToolError(
+          `${describeError(error, "write")} Partly applied: ${done} of ${steps.length} changes were already made on this ` +
+            "category, and its synced channels follow them. Read list_channel_permissions, then repeat the call.",
+        );
+      }
     }
     return true;
   }

@@ -9,7 +9,7 @@
       "name": "discord-mcp",
       "source": "./",
       "description": "Create and manage a Discord server from Claude Code: channels, roles, messages, members, moderation, events and more.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "productivity",
       "keywords": ["discord", "mcp", "community", "moderation"]
     }

@@ -373,3 +373,31 @@ test("a category's overwrites are sent one by one so Discord can carry them to s
     ["edit", id(72), true, OverwriteType.Role],
   ]);
 });
+
+test("a category that fails halfway says what was already applied", async () => {
+  const category = fakeChannel(81, ChannelType.GuildCategory);
+  let calls = 0;
+  category.permissionOverwrites.edit = async () => {
+    if (++calls === 2) throw new Error("boom");
+  };
+  fakeGuild([category], {
+    roles: [
+      { id: id(73), name: "A" },
+      { id: id(74), name: "B" },
+      { id: id(75), name: "C" },
+    ],
+  });
+  await assert.rejects(
+    () =>
+      applyPermissionChanges(
+        [category],
+        [
+          { role: "A", allow: ["ViewChannel"] },
+          { role: "B", allow: ["ViewChannel"] },
+          { role: "C", allow: ["ViewChannel"] },
+        ],
+        { includeCustom: false, dryRun: false, reason: undefined },
+      ),
+    /Partly applied: 1 of 3/,
+  );
+});

@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "discord-mcp",
   "display_name": "Discord",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Create and manage a Discord server from an LLM: channels, roles, messages, members, moderation, events and more.",
   "author": {
     "name": "Arylite",

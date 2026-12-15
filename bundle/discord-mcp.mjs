@@ -106294,10 +106294,7 @@ var Resolvers = class {
     const matches = guilds.flatMap(
       (guild) => [...guild.channels.cache.values()].filter((channel) => channel.name.toLowerCase() === wanted)
     );
-    return this.single(matches, "channel", name, (channel) => `${channel.id} (${import_discord4.ChannelType[channel.type]})`);
-  }
-  single(matches, kind, name, describe3) {
-    return exactlyOne(matches, kind, name, describe3);
+    return exactlyOne(matches, "channel", name, (channel) => `${channel.id} (${import_discord4.ChannelType[channel.type]})`);
   }
   async messageChannel(channelId) {
     const channel = await this.channel(channelId);
@@ -106326,7 +106323,7 @@ function exactlyOne(matches, kind, name, describe3) {
   );
 }
 function findRoleByName(guild, ref) {
-  const wanted = ref.replace(/^@(?!everyone$)/, "").toLowerCase();
+  const wanted = ref.replace(/^@(?!everyone$)/i, "").toLowerCase();
   if (wanted === "@everyone") return guild.roles.everyone;
   const matches = [...guild.roles.cache.values()].filter((role) => role.name.toLowerCase() === wanted);
   return exactlyOne(matches, "role", ref, (role) => role.id);
@@ -115434,12 +115431,12 @@ async function removeNewestFirst(items, remove) {
 }
 function rolledBack(error62, removed, total, what) {
   return new ToolError(
-    `Creation failed: ${describeError(error62, "read")}
+    `Creation failed: ${describeError(error62, "write")}
 Rolled back: removed ${removed} of ${total} ${what} created before the failure.`
   );
 }
 function partiallyApplied(error62, applied, next) {
-  return new ToolError(`${describeError(error62, "read")}
+  return new ToolError(`${describeError(error62, "write")}
 Already applied and kept: ${applied}. ${next}`);
 }
 
@@ -116129,7 +116126,7 @@ function planLayout(guild, layout, options) {
   );
   assertWithinLimits(guild, categories, newRoles.length);
   const botTop = guild.members.me?.roles.highest.position;
-  if (newRoles.length > 0 && botTop) assertRoomBelow(newRoles.length, botTop, "the bot's highest role");
+  if (newRoles.length > 0 && botTop !== void 0) assertRoomBelow(newRoles.length, botTop, "the bot's highest role");
   return { categories, newRoles, reusedRoles, existingRoles, downgraded };
 }
 function downgradeKinds(guild, categories, options, downgraded) {
@@ -117054,8 +117051,10 @@ async function applyPermissionChanges(requested, changes, options) {
     assertPermissionOverwritable(channel);
     plan.set(channel.id, { channel });
   }
+  const followers = /* @__PURE__ */ new Set();
   for (const channel of requested) {
     const { synced, custom: custom2 } = childrenOf(channel);
+    for (const child of synced) followers.add(child.id);
     if (synced.length + custom2.length === 0) continue;
     if (options.includeCustom) {
       for (const child of custom2) if (!plan.has(child.id)) plan.set(child.id, { channel: child, via: channel.name });
@@ -117066,6 +117065,7 @@ async function applyPermissionChanges(requested, changes, options) {
       ...options.includeCustom ? { also_applied_to_channels_with_own_overwrites: custom2.map((child) => child.name) } : { not_changed_because_they_have_own_overwrites: custom2.map((child) => child.name) }
     });
   }
+  for (const id of followers) if (requested.some((channel) => channel.id === id)) plan.delete(id);
   const summary = {
     dry_run: options.dryRun,
     channels_written: [...plan.values()].map(
@@ -117093,7 +117093,7 @@ async function writeAll(channels, changes, reason) {
     const outcomes = await Promise.allSettled(batch.map((channel) => writeChannel(channel, changes, reason)));
     outcomes.forEach((outcome, index) => {
       const name = batch[index]?.name ?? "?";
-      if (outcome.status === "rejected") failed.push(`${name}: ${describeError(outcome.reason, "read")}`);
+      if (outcome.status === "rejected") failed.push(`${name}: ${describeError(outcome.reason, "write")}`);
       else (outcome.value ? written : unchanged).push(name);
     });
   }
@@ -117101,7 +117101,7 @@ async function writeAll(channels, changes, reason) {
     throw new ToolError(
       `Some channels could not be changed:
 ${failed.join("\n")}
-Changed and kept: ${written.join(", ") || "none"}.`
+Changed and kept: ${written.join(", ") || "none"}.` + (unchanged.length > 0 ? ` Already as requested: ${unchanged.join(", ")}.` : "")
     );
   }
   return { written, ...unchanged.length > 0 ? { already_as_requested: unchanged } : {} };
@@ -117145,9 +117145,21 @@ async function writeChannel(channel, changes, reason) {
   const removed = current.filter((old) => !merged.has(old.id));
   if (!next.some(differs) && removed.length === 0) return false;
   if (channel.type === import_discord61.ChannelType.GuildCategory) {
-    for (const old of removed) await channel.permissionOverwrites.delete(old.id, reason);
-    for (const entry of next.filter(differs)) {
-      await channel.permissionOverwrites.edit(entry.id, toValues(entry), { reason, type: entry.type });
+    const steps = [
+      ...removed.map((old) => () => channel.permissionOverwrites.delete(old.id, reason)),
+      ...next.filter(differs).map(
+        (entry) => () => channel.permissionOverwrites.edit(entry.id, toValues(entry), { reason, type: entry.type })
+      )
+    ];
+    for (const [done, step] of steps.entries()) {
+      try {
+        await step();
+      } catch (error62) {
+        if (done === 0) throw error62;
+        throw new ToolError(
+          `${describeError(error62, "write")} Partly applied: ${done} of ${steps.length} changes were already made on this category, and its synced channels follow them. Read list_channel_permissions, then repeat the call.`
+        );
+      }
     }
     return true;
   }
@@ -117159,7 +117171,7 @@ async function writeChannel(channel, changes, reason) {
 var setChannelPermissionsTool = ({ resolve }) => defineTool({
   name: "set_channel_permissions",
   title: "Set permission overwrites",
-  description: "Set permission overwrites on many channels and categories in ONE call: every listed overwrite (role by id or name, or member_id) is applied to every listed channel. For each target, listed permissions are allowed or denied and the others are left as they are; set reset to remove that target's overwrite. Categories: a channel whose overwrites equal its category's is 'synced', and Discord applies later category changes to synced channels by itself (Permission Syncing in the docs), so editing a category already changes them. Channels with their own overwrites are not reached; the reply lists both groups. Set include_custom_channels to also apply the same overwrites to those, which overrides their own setup. Use dry_run to see what would change. Prefer this single call over repeating it per channel or per role.",
+  description: "Set permission overwrites on many channels and categories in ONE call: every listed overwrite (role by id or name, or member_id) is applied to every listed channel. For each target, listed permissions are allowed or denied and the others are left as they are; set reset to remove that target's overwrite. Categories: a channel whose overwrites equal its category's is 'synced', and Discord applies later category changes to synced channels by itself (Permission Syncing in the docs), so editing a category already changes them. Channels with their own overwrites are not reached; the reply lists both groups. Set include_custom_channels to also apply the same overwrites to those, which overrides their own setup. The reply lists what was written, what was already as requested and any failure (with what was kept). Use dry_run to see what would change. Prefer this single call over repeating it per channel or per role.",
   access: "write",
   input: {
     channels: external_exports.array(channelRef).min(1).max(100).describe("Channels and categories to change (ids or names)."),
@@ -120647,7 +120659,7 @@ var INSTRUCTIONS = 'Discord tools are loaded on demand to keep the tool list sho
 function createServer(base, options = {}) {
   const lazy2 = options.lazy === true;
   const server = new McpServer(
-    { name: "discord-mcp", version: "1.1.0" },
+    { name: "discord-mcp", version: "1.2.0" },
     lazy2 ? { instructions: INSTRUCTIONS, debouncedNotificationMethods: ["notifications/tools/list_changed"] } : {}
   );
   const { config: config2 } = base;

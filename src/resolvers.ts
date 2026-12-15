@@ -64,11 +64,7 @@ export class Resolvers {
     const matches = guilds.flatMap((guild) =>
       [...guild.channels.cache.values()].filter((channel) => channel.name.toLowerCase() === wanted),
     );
-    return this.single(matches, "channel", name, (channel) => `${channel.id} (${ChannelType[channel.type]})`);
-  }
-
-  private single<T extends { id: string }>(matches: T[], kind: string, name: string, describe: (item: T) => string): T {
-    return exactlyOne(matches, kind, name, describe);
+    return exactlyOne(matches, "channel", name, (channel) => `${channel.id} (${ChannelType[channel.type]})`);
   }
 
   async messageChannel(channelId: string): Promise<GuildTextBasedChannel> {
@@ -111,7 +107,7 @@ export function exactlyOne<T extends { id: string }>(
 
 /** A role by exact name (case-insensitive; "@everyone" is the guild's everyone role); duplicates are an error. */
 export function findRoleByName(guild: Guild, ref: string): Role {
-  const wanted = ref.replace(/^@(?!everyone$)/, "").toLowerCase();
+  const wanted = ref.replace(/^@(?!everyone$)/i, "").toLowerCase();
   if (wanted === "@everyone") return guild.roles.everyone;
   const matches = [...guild.roles.cache.values()].filter((role) => role.name.toLowerCase() === wanted);
   return exactlyOne(matches, "role", ref, (role) => role.id);

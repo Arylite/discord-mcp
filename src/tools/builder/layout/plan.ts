@@ -29,7 +29,7 @@ export function planLayout(guild: Guild, layout: Layout, options: ApplyOptions):
   );
   assertWithinLimits(guild, categories, newRoles.length);
   const botTop = guild.members.me?.roles.highest.position;
-  if (newRoles.length > 0 && botTop) assertRoomBelow(newRoles.length, botTop, "the bot's highest role");
+  if (newRoles.length > 0 && botTop !== undefined) assertRoomBelow(newRoles.length, botTop, "the bot's highest role");
   return { categories, newRoles, reusedRoles, existingRoles, downgraded };
 }
 

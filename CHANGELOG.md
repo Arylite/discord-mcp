@@ -1,9 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - Tools are loaded on demand: the client sees only `search_tools`; the model searches by keyword and the matching tools are added to its list. No toolset to choose or enable. `DISCORD_TOOLSETS` stays as an optional limit on what can be found, and `DISCORD_EAGER_TOOLS=true` lists every tool at startup for clients that do not refresh their tool list.
-
 - Permissions: `set_channel_permissions` now sends all the changes of a channel in one edit, a few channels at a time, and reports which channels changed, which were already as requested and which failed. Overwrites carry their type (role or member), a role name shared by two roles is an error that lists the ids (also in `import_server`), and the same role or member twice, or a permission both allowed and denied, is refused. On a category the overwrites are written one by one, which is what makes Discord carry them to the channels synced with it (verified on a real server).
 - Fixes from a code review: channels of guilds outside `DISCORD_ALLOWED_GUILDS` can no longer be read through the cache, `dry_run` works when confirmation is required, batch failures keep Discord's field details and say what was applied or undone, roles are checked for room before being created, `get_server_health` uses the role member counts instead of fetching every member, `reorder_channels` numbers text-like and voice-like channels separately, `search_tools` ranks by word prefix and shorter names first, one notification per search instead of one per tool, and `npm run build` cleans `dist/`.
 

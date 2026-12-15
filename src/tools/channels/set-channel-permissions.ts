@@ -12,7 +12,7 @@ export const setChannelPermissionsTool = ({ resolve }: ToolContext) =>
     description:
       "Set permission overwrites on many channels and categories in ONE call: every listed overwrite (role by id or name, or member_id) is applied to every listed channel. For each target, listed permissions are allowed or denied and the others are left as they are; set reset to remove that target's overwrite. " +
       "Categories: a channel whose overwrites equal its category's is 'synced', and Discord applies later category changes to synced channels by itself (Permission Syncing in the docs), so editing a category already changes them. Channels with their own overwrites are not reached; the reply lists both groups. Set include_custom_channels to also apply the same overwrites to those, which overrides their own setup. " +
-      "Use dry_run to see what would change. Prefer this single call over repeating it per channel or per role.",
+      "The reply lists what was written, what was already as requested and any failure (with what was kept). Use dry_run to see what would change. Prefer this single call over repeating it per channel or per role.",
     access: "write",
     input: {
       channels: z.array(channelRef).min(1).max(100).describe("Channels and categories to change (ids or names)."),

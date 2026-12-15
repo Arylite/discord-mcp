@@ -18,11 +18,11 @@ export async function removeNewestFirst<T>(
 /** The error a batch tool throws after undoing its work: Discord's own details, then what was undone. */
 export function rolledBack(error: unknown, removed: number, total: number, what: string): ToolError {
   return new ToolError(
-    `Creation failed: ${describeError(error, "read")}\nRolled back: removed ${removed} of ${total} ${what} created before the failure.`,
+    `Creation failed: ${describeError(error, "write")}\nRolled back: removed ${removed} of ${total} ${what} created before the failure.`,
   );
 }
 
 /** The error a tool throws when a later step failed after an earlier one already changed Discord. */
 export function partiallyApplied(error: unknown, applied: string, next: string): ToolError {
-  return new ToolError(`${describeError(error, "read")}\nAlready applied and kept: ${applied}. ${next}`);
+  return new ToolError(`${describeError(error, "write")}\nAlready applied and kept: ${applied}. ${next}`);
 }

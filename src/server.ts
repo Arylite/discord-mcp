@@ -31,15 +31,13 @@ const INSTRUCTIONS =
   '"forum tags", "permissions"): the best matches are added to your tool list and can be called right away. ' +
   "Search again whenever you need something else. Prefer one search with several keywords over many searches.";
 
-const _DEFAULT_LIMIT = 8;
-
 export function createServer(
   base: ServerContext,
   options: ServerOptions = {},
 ): { server: McpServer; toolNames: string[] } {
   const lazy = options.lazy === true;
   const server = new McpServer(
-    { name: "discord-mcp", version: "1.1.0" },
+    { name: "discord-mcp", version: "1.2.0" },
     lazy ? { instructions: INSTRUCTIONS, debouncedNotificationMethods: ["notifications/tools/list_changed"] } : {},
   );
   const { config } = base;
