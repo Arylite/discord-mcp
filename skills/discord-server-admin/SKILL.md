@@ -34,7 +34,7 @@ Always start read-only, and reuse what exists instead of creating duplicates:
 ## Permissions in few calls
 
 - `set_channel_permissions` takes many channels and many overwrites at once. Build the whole matrix (which roles can see or write where) and send it in one call instead of one call per channel and role. Use `reset` to remove an overwrite.
-- A category's overwrites are not inherited by its channels through the API. A channel is "synced" when its overwrites equal its category's. By default the tool also updates the synced channels of a category you change, and lists the channels that have their own overwrites and were left alone. Read that list: those channels may still be open to people you meant to exclude. Use `apply_to_children: "all"` to force every channel, or `"none"` to change only the category.
+- Editing the overwrites of a category changes every channel inside it that is "synced" (its overwrites equal the category's): Discord applies the change to them by itself. Channels with their own overwrites are not reached. The reply of `set_channel_permissions` lists both groups; read the second one, because those channels may still be open to people you meant to exclude. Set `include_custom_channels: true` only when you intend to overwrite their own setup. Editing a channel directly detaches it from its category.
 - `list_channel_permissions` on a category shows which channels are synced and which are custom; on a channel it shows whether it follows its category. Check this before editing a category.
 
 ## Finish what you start

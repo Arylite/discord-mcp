@@ -196,6 +196,16 @@ Handler arguments are typed from `input`. Return plain data (it is formatted and
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions and the release checklist, [SECURITY.md](SECURITY.md) for the security policy and [CHANGELOG.md](CHANGELOG.md).
 
+## Updating
+
+The server keeps nothing on disk: no database, no cache file, no logs (logs go to stderr). The only things that belong to you are your settings, and they live in the client:
+
+- Claude Code plugin: `/plugin marketplace update arylite`, then update `discord-mcp`. The bot token and options you entered are stored by Claude Code and survive updates; the plugin folder itself is replaced, which is why nothing is written there. Restart the session to load the new version.
+- Claude Desktop (MCPB): install the new `.mcpb` over the old one; your settings stay.
+- Manual setups: pull and rebuild (`git pull && npm ci && npm run build`); the environment variables are unchanged.
+
+Compatibility rules: environment variables and plugin options are never renamed or made mandatory in a minor release, and a tool whose inputs change is listed in the [changelog](CHANGELOG.md).
+
 ## License
 
 MIT

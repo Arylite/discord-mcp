@@ -16,7 +16,7 @@ export function isSyncedWith(category: PermissionOverwritable, channel: Permissi
 }
 
 export interface CategoryChildren {
-  /** Children whose overwrites equal the category's: they follow it when it changes. */
+  /** Children whose overwrites equal the category's: Discord applies category changes to them. */
   readonly synced: PermissionOverwritable[];
   /** Children with their own overwrites: a change on the category does not reach them. */
   readonly custom: PermissionOverwritable[];

@@ -9,14 +9,15 @@ import {
 import { childrenOf } from "./sync.js";
 
 interface Options {
-  readonly children: "synced" | "all" | "none";
+  /** Also apply to category children that have their own overwrites. */
+  readonly includeCustom: boolean;
   readonly dryRun: boolean;
   readonly reason: string | undefined;
 }
 
 type Change = OverwriteInput & { reset?: boolean | undefined };
 
-/** Applies every overwrite to every channel, extending categories to their children as requested. */
+/** Applies every overwrite to every channel. Discord itself carries category changes to synced children. */
 export async function applyPermissionChanges(
   requested: readonly GuildBasedChannel[],
   changes: readonly Change[],
@@ -42,18 +43,21 @@ export async function applyPermissionChanges(
   for (const channel of requested) {
     const { synced, custom } = childrenOf(channel);
     if (synced.length + custom.length === 0) continue;
-    const followed = options.children === "all" ? [...synced, ...custom] : options.children === "synced" ? synced : [];
-    for (const child of followed) if (!plan.has(child.id)) plan.set(child.id, { channel: child, via: channel.name });
+    if (options.includeCustom) {
+      for (const child of custom) if (!plan.has(child.id)) plan.set(child.id, { channel: child, via: channel.name });
+    }
     categories.push({
       category: channel.name,
-      updated_children: followed.map((child) => child.name),
-      not_changed_children_with_own_overwrites: options.children === "all" ? [] : custom.map((child) => child.name),
+      follow_automatically: synced.map((child) => child.name),
+      ...(options.includeCustom
+        ? { also_applied_to_channels_with_own_overwrites: custom.map((child) => child.name) }
+        : { not_changed_because_they_have_own_overwrites: custom.map((child) => child.name) }),
     });
   }
 
   const summary = {
     dry_run: options.dryRun,
-    channels_changed: [...plan.values()].map(({ channel, via }) =>
+    channels_written: [...plan.values()].map(({ channel, via }) =>
       via ? `${channel.name} (via ${via})` : channel.name,
     ),
     ...(categories.length > 0 ? { categories } : {}),

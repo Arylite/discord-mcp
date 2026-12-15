@@ -5,7 +5,7 @@
 Tools stay general: they simplify talking to the Discord API and leave design decisions to the agent.
 
 - Names are accepted wherever a channel or role id was asked for (exact, case-insensitive, ambiguity is explained).
-- `set_channel_permissions` takes many channels and many overwrites in one call, extends a category change to the channels synced with it (`apply_to_children`), reports the channels that have their own overwrites, and supports `reset` and `dry_run`. `list_channel_permissions` shows role names and sync state.
+- `set_channel_permissions` takes many channels and many overwrites in one call, reports which channels of a category follow it (synced, per Discord's Permission Syncing) and which have their own overwrites (`include_custom_channels` to override them), and supports `reset` and `dry_run`. `list_channel_permissions` shows role names and sync state.
 - Forums are completed in one go (`forum` on `create_channel` / `edit_channel`: guidelines, tags, default reaction, sort order, layout, slowmode, required tag, first post) and `get_channel` reports what is still missing.
 - `create_channel_structure` validates everything first, accepts existing categories, per-channel limits, permissions and forum settings, and rolls back on failure.
 - `create_role(s)`: icons, position, rollback and `dry_run`; compact output unless `verbose`.
@@ -14,6 +14,7 @@ Tools stay general: they simplify talking to the Discord API and leave design de
 - `edit_guild`: boost progress bar, safety alerts channel, mutable features. `edit_guild_onboarding` takes typed prompts. `read_messages` filters by type; `delete_system_messages`. `execute_webhook`: link buttons and forum posts (`thread_name`). `edit_thread`: pin forum posts.
 - `delete_channel` reports what depends on the channel and has `dry_run`; `create_webhook` hides the URL unless `reveal_url`. `dry_run` on the other batch tools.
 - Errors never come back empty: they say whether Discord rejected the request (nothing changed) or whether the outcome is unknown, flatten Discord's field errors and hint at Community requirements.
+- Breaking for callers: `set_channel_permissions` now takes `channels` and `overwrites` lists instead of `channel_id`, `target_type` and `target_id`; `reorder_channels` takes `order`; `list_channels` returns a tree unless `layout: "flat"`.
 - Source layout: one folder per toolset and one file per tool.
 - Skill: no predefined layouts, permission and category rules, "finish what you start", recent Discord changes.
 

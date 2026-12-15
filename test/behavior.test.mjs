@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { ChannelType, Collection, DiscordAPIError } from "discord.js";
 import { Resolvers } from "../dist/resolvers.js";
@@ -111,4 +113,27 @@ test("errors always say what happened and whether anything changed", () => {
   assert.match(text, /type: Value must be one of/);
   assert.match(text, /enable_community_mode/);
   assert.match(text, /nothing was changed/);
+});
+
+function sourceFiles(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? sourceFiles(path) : path.endsWith(".ts") ? [path] : [];
+  });
+}
+
+test("the server keeps no state on disk, so updating it cannot lose anything", () => {
+  const writers = /\b(writeFile|appendFile|createWriteStream|mkdir|rename|unlink|rmSync)(Sync)?\(/;
+  for (const file of sourceFiles("src")) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), writers, `${file} writes to disk`);
+  }
+});
+
+test("updating the plugin never asks for new mandatory settings", () => {
+  const { userConfig } = JSON.parse(readFileSync(".claude-plugin/plugin.json", "utf8"));
+  const required = Object.entries(userConfig).filter(([, option]) => option.required);
+  assert.deepEqual(
+    required.map(([key]) => key),
+    ["discord_token"],
+  );
 });

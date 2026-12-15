@@ -1,5 +1,9 @@
 # Contributing
 
+## Compatibility
+
+The server stores nothing on disk. Do not rename environment variables or plugin options, and do not add a required plugin option, outside a major release; tests enforce the second rule. Call out changed tool inputs in the changelog.
+
 ## Setup
 
 ```bash
