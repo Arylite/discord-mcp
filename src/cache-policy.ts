@@ -42,8 +42,7 @@ export const CACHE_POLICY: Readonly<Record<string, CachePolicy>> = {
   get_cache_stats: "none",
   get_server_stats: "none",
   clear_cache: "none",
-  list_toolsets: "none",
-  enable_toolsets: "none",
+  search_tools: "none",
   get_gateway_info: "none",
   // Reference data that Discord changes rarely.
   list_voice_regions: HOUR,

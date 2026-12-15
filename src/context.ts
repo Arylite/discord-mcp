@@ -6,19 +6,31 @@ import type { Metrics } from "./metrics.js";
 import type { Resolvers } from "./resolvers.js";
 import type { Tool } from "./tooling.js";
 
-export interface ToolsetInfo {
+export interface CatalogHit {
   readonly name: string;
-  readonly enabled: boolean;
-  readonly tools: number;
-  readonly summary: string;
+  readonly toolset: string;
+  readonly access: string;
+  readonly description: string;
+  readonly arguments: readonly string[];
+  /** True when this call added the tool to the client's tool list. */
+  readonly newly_loaded: boolean;
 }
 
-/** Lets a tool inspect and extend the set of tools the server exposes (dynamic mode). */
-export interface ToolsetController {
-  list(): ToolsetInfo[];
-  readonly presets: Readonly<Record<string, readonly string[]>>;
-  /** Accepts toolset and preset names; throws for unknown ones. */
-  enable(names: readonly string[]): { already_enabled: string[]; added_tools: string[] };
+export interface CatalogSearch {
+  readonly query: string;
+  /** Exact tool names to load, in addition to the keyword search. */
+  readonly names: readonly string[];
+  readonly limit: number;
+  /** Add the matches to the client's tool list. */
+  readonly load: boolean;
+}
+
+/** Finds tools by keyword and exposes them to the client on demand. */
+export interface ToolCatalog {
+  search(request: CatalogSearch): CatalogHit[];
+  /** One line per toolset, for hints when a search finds nothing. */
+  overview(): { name: string; tools: number; summary: string }[];
+  readonly total: number;
 }
 
 /** Everything a tool module needs; passed explicitly instead of using globals. */
@@ -29,7 +41,7 @@ export interface ToolContext {
   readonly cache: ResultCache;
   readonly logger: Logger;
   readonly metrics: Metrics;
-  readonly toolsets: ToolsetController;
+  readonly catalog: ToolCatalog;
 }
 
 /** A tool module exports one of these. */

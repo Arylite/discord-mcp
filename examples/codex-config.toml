@@ -7,6 +7,7 @@ env_vars = ["DISCORD_TOKEN"]
 startup_timeout_sec = 30
 
 [mcp_servers.discord.env]
+DISCORD_EAGER_TOOLS = "true"  # list tools at startup: the client may not refresh its list after search_tools
 DISCORD_TOOLSETS = "guilds,channels,messages,members,roles"  # fewer tools = less context; omit for all
 # DISCORD_GUILD_ID = "123456789012345678"
 # DISCORD_READ_ONLY = "true"

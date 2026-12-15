@@ -13,7 +13,7 @@ An MCP server that lets an LLM create and run a Discord server: channels, roles,
 
 - **Over 220 tools** covering **100% of the Discord REST operations a bot token can call** (checked by `npm run coverage` against the official route list). Two raw tools reach anything Discord adds later. The full list is in [docs/TOOLS.md](docs/TOOLS.md), generated from the code.
 - **Transparent result cache**: repeated reads are served from memory, concurrent identical reads share one request, and the cache clears itself after writes and when Discord reports a change.
-- **Small by choice**: pick toolsets or presets to keep the tool list short for clients that load every tool.
+- **Small tool list**: the client sees one tool, `search_tools`; the model finds the tools it needs by keyword and they are loaded on demand. Nothing to configure.
 - **Safe defaults**: read-only mode, a guild allowlist, optional confirmation of destructive tools, destructive tools annotated, `@everyone` pings blocked, dry-run prune, SSRF-guarded image downloads, and a notice on results that contain user-written text.
 - Ships a **Claude Code plugin + marketplace**, an **MCPB bundle** and skills that teaches the model how to administer a server well.
 
@@ -52,7 +52,7 @@ Or by hand: `claude mcp add discord -e DISCORD_TOKEN=your-token -- node /path/to
 DISCORD_TOKEN=your-token node scripts/setup.mjs codex
 ```
 
-or copy [examples/codex-config.toml](examples/codex-config.toml) into `~/.codex/config.toml`. Codex loads every tool of a server, so start with `DISCORD_TOOLSETS=core` instead of all of them.
+or copy [examples/codex-config.toml](examples/codex-config.toml) into `~/.codex/config.toml`. Codex may not refresh its tool list when tools are added, so the example sets `DISCORD_EAGER_TOOLS=true` (all tools listed at startup) with a limited `DISCORD_TOOLSETS`.
 
 ### Claude Desktop
 
@@ -66,12 +66,12 @@ All settings are environment variables. Empty values count as unset.
 | --- | --- | --- |
 | `DISCORD_TOKEN` | required | Bot token. |
 | `DISCORD_GUILD_ID` | | Default guild for tools that take `guild_id`. If unset and the bot is in one guild, that guild is used. |
-| `DISCORD_DYNAMIC_TOOLSETS` | `false` | Start with the `core` preset (or `DISCORD_TOOLSETS`) plus `list_toolsets` and `enable_toolsets`; the model enables other groups when it needs them. Keeps the tool list, and the context it uses, short. Needs a client that refreshes tools when the list changes (Claude Code does). |
 | `DISCORD_READ_ONLY` | `false` | Expose only tools that never change Discord. |
 | `DISCORD_ALLOWED_GUILDS` | | Comma-separated guild ids. The server refuses every request that targets another guild and removes the raw API and guild-creation tools. |
 | `DISCORD_REQUIRE_CONFIRM` | `false` | Destructive tools only describe what they would do until called again with `confirm: true`. |
 | `DISCORD_LOG_LEVEL` | `info` | `silent`, `error`, `info` or `debug` (debug logs every tool call with its duration). Logs go to stderr. |
-| `DISCORD_TOOLSETS` | `all` | Comma-separated toolsets and presets to expose, see below. |
+| `DISCORD_EAGER_TOOLS` | `false` | List every tool at startup instead of loading on demand. Only for clients that ignore tool list updates (use with `DISCORD_TOOLSETS` to keep the list short). |
+| `DISCORD_TOOLSETS` | all | Optional limit on which tool groups can be found (toolset names or presets `core`, `moderation`, `community`). Not needed for a short tool list: tools are loaded on demand. |
 | `DISCORD_PRIVILEGED_INTENTS` | `true` | Request the Server Members and Message Content intents. |
 | `DISCORD_CACHE_TTL_SECONDS` | `30` | Default lifetime of cached reads. `0` disables the cache. |
 | `DISCORD_MAX_OUTPUT_CHARS` | `50000` | Longer results are truncated (lists are cut on item boundaries). |
@@ -101,7 +101,7 @@ All settings are environment variables. Empty values count as unset.
 | `system` | cache statistics, server statistics, cache clearing |
 | `raw` | `discord_api_get`, `discord_api_request` for any endpoint |
 
-Presets: `core` (guilds, channels, messages, threads, members, roles, system), `moderation` (guilds, channels, messages, members, roles, automod, voice, system) and `community` (core plus invites, emojis, events, webhooks). Example: `DISCORD_TOOLSETS=core,automod,events`.
+Presets: `core` (guilds, channels, messages, threads, members, roles, system), `moderation` (guilds, channels, messages, members, roles, automod, voice, system) and `community` (core plus invites, emojis, events, webhooks). Example: `DISCORD_TOOLSETS=core,automod,events`. With on-demand loading you rarely need this; it limits what can be found, or what is listed with `DISCORD_EAGER_TOOLS`.
 
 ## Performance
 

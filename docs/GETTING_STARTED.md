@@ -62,7 +62,7 @@ Without the extension, add the server by hand to `claude_desktop_config.json` (S
     "discord": {
       "command": "node",
       "args": ["C:\\path\\to\\discord-mcp\\bundle\\discord-mcp.mjs"],
-      "env": { "DISCORD_TOKEN": "paste-the-token-here", "DISCORD_TOOLSETS": "core" }
+      "env": { "DISCORD_TOKEN": "paste-the-token-here" }
     }
   }
 }
@@ -85,8 +85,7 @@ node scripts/setup.mjs claude     # or: node scripts/setup.mjs codex
 
 ## Keeping it safe
 
-- Fewer tools means a shorter tool list and fewer surprises: `DISCORD_TOOLSETS=core` is a good default.
-- To keep the tool list short without losing anything, turn on "Load tools on demand" (`DISCORD_DYNAMIC_TOOLSETS=true`): the model starts with the core tools and enables other groups itself. [docs/TOOLS.md](TOOLS.md) lists what each group costs.
+- The tool list stays short on its own: the model starts with one tool, `search_tools`, and loads what it needs by keyword. If a tool the model just found does not appear, the client does not refresh its tool list when it changes; Claude Code does.
 - `DISCORD_READ_ONLY=true` exposes only tools that never change anything.
 - `DISCORD_ALLOWED_GUILDS=<id>` limits the server to specific guilds.
 - `DISCORD_REQUIRE_CONFIRM=true` makes destructive tools ask for an explicit confirmation first.

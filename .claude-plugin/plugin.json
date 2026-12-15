@@ -14,8 +14,7 @@
         "DISCORD_TOOLSETS": "${user_config.toolsets}",
         "DISCORD_READ_ONLY": "${user_config.read_only}",
         "DISCORD_ALLOWED_GUILDS": "${user_config.allowed_guilds}",
-        "DISCORD_REQUIRE_CONFIRM": "${user_config.require_confirm}",
-        "DISCORD_DYNAMIC_TOOLSETS": "${user_config.dynamic_toolsets}"
+        "DISCORD_REQUIRE_CONFIRM": "${user_config.require_confirm}"
       }
     }
   },
@@ -41,20 +40,14 @@
     },
     "toolsets": {
       "type": "string",
-      "title": "Toolsets",
-      "description": "Comma-separated toolsets or presets (core, moderation, community, all). Fewer toolsets means a shorter tool list.",
+      "title": "Limit tool groups",
+      "description": "Optional. Limit which tool groups can be found (names or presets such as core, moderation, community). Tools are loaded on demand either way.",
       "default": "all"
     },
     "read_only": {
       "type": "boolean",
       "title": "Read-only mode",
       "description": "Only expose tools that never change anything on Discord.",
-      "default": false
-    },
-    "dynamic_toolsets": {
-      "type": "boolean",
-      "title": "Load tools on demand",
-      "description": "Start with the core tools only; the model enables more groups when it needs them. Keeps the tool list short.",
       "default": false
     },
     "allowed_guilds": {

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `DISCORD_DYNAMIC_TOOLSETS` (plugin option "Load tools on demand"): start with the core tools and let the model enable other toolsets with `enable_toolsets`; `list_toolsets` shows what each holds. Off by default.
+- Tools are loaded on demand: the client sees only `search_tools`; the model searches by keyword and the matching tools are added to its list. No toolset to choose or enable. `DISCORD_TOOLSETS` stays as an optional limit on what can be found, and `DISCORD_EAGER_TOOLS=true` lists every tool at startup for clients that do not refresh their tool list.
 
 ## 1.1.0
 

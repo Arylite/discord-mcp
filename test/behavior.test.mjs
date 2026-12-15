@@ -144,16 +144,17 @@ test("updating the plugin never asks for new mandatory settings", () => {
   );
 });
 
-function dynamicServer(configOverrides = {}) {
+function lazyServer(configOverrides = {}) {
   const fake = { application: { id: "0" }, user: { id: "0" }, guilds: { cache: new Map() }, rest: {} };
-  return createServer({
+  const context = {
     client: fake,
-    config: { readOnly: false, toolsets: undefined, dynamicToolsets: true, maxOutputChars: 50_000, ...configOverrides },
+    config: { readOnly: false, toolsets: undefined, maxOutputChars: 50_000, ...configOverrides },
     resolve: {},
     cache: new ResultCache(0),
     logger: createLogger("silent"),
     metrics: new Metrics(),
-  });
+  };
+  return createServer(context, { lazy: true });
 }
 
 async function connectTo(server) {
@@ -163,33 +164,69 @@ async function connectTo(server) {
   return mcp;
 }
 
-test("dynamic mode starts with the core tools and enables more on request", async () => {
-  const { server, toolNames } = dynamicServer();
-  assert.ok(toolNames.includes("send_message") && toolNames.includes("enable_toolsets"));
-  assert.ok(!toolNames.includes("create_scheduled_events_bulk"));
+const search = async (mcp, args) =>
+  JSON.parse((await mcp.callTool({ name: "search_tools", arguments: args })).content[0].text);
+
+test("the real server lists only search_tools and loads what a keyword search finds", async () => {
+  const { server, toolNames } = lazyServer();
+  assert.deepEqual(toolNames, ["search_tools"]);
   const mcp = await connectTo(server);
-  const before = (await mcp.listTools()).tools.length;
-  const result = await mcp.callTool({ name: "enable_toolsets", arguments: { names: ["builder"] } });
-  assert.match(result.content[0].text, /create_scheduled_events_bulk/);
-  assert.ok((await mcp.listTools()).tools.length > before);
-  const listed = JSON.parse((await mcp.callTool({ name: "list_toolsets", arguments: {} })).content[0].text);
-  assert.equal(listed.toolsets.find((set) => set.name === "builder").enabled, true);
-  const unknown = await mcp.callTool({ name: "enable_toolsets", arguments: { names: ["nope"] } });
-  assert.equal(unknown.isError, true);
+  assert.deepEqual(
+    (await mcp.listTools()).tools.map((tool) => tool.name),
+    ["search_tools"],
+  );
+
+  const found = await search(mcp, { query: "ban members" });
+  const names = found.matches.map((match) => match.name);
+  assert.ok(names.includes("ban_member") && names.includes("ban_members_bulk"));
+  assert.ok(found.matches.every((match) => match.newly_loaded && match.arguments.length > 0));
+  const listed = (await mcp.listTools()).tools.map((tool) => tool.name);
+  assert.ok(listed.includes("ban_member"));
+  assert.ok(!listed.includes("create_scheduled_events_bulk"));
+
+  const again = await search(mcp, { query: "ban members" });
+  assert.ok(again.matches.every((match) => !match.newly_loaded));
 });
 
-test("dynamic mode still honours read-only mode and the guild allowlist", async () => {
-  const { server, toolNames } = dynamicServer({ readOnly: true, allowedGuilds: ["111111111111111111"] });
-  const mcp = await connectTo(server);
-  await mcp.callTool({ name: "enable_toolsets", arguments: { names: ["all".replace("all", "channels"), "raw"] } });
-  const names = (await mcp.listTools()).tools.map((tool) => tool.name);
-  assert.ok(names.includes("list_channels") && !names.includes("delete_channel"));
-  assert.ok(!names.includes("discord_api_get"));
-  assert.ok(toolNames.length > 0);
+test("search finds tools by exact name, by toolset and by singular or plural words", async () => {
+  const mcp = await connectTo(lazyServer().server);
+  assert.equal(
+    (await search(mcp, { query: "create_channel_structure", load: false })).matches[0].name,
+    "create_channel_structure",
+  );
+  assert.ok(
+    (await search(mcp, { query: "forum", load: false })).matches.some((match) => match.name === "set_forum_tags"),
+  );
+  assert.ok(
+    (await search(mcp, { query: "schedule events", load: false })).matches.some(
+      (match) => match.name === "create_scheduled_events_bulk",
+    ),
+  );
+  const exact = await search(mcp, { names: ["get_role"], load: true });
+  assert.equal(exact.matches[0].name, "get_role");
+  const none = await search(mcp, { query: "zzzz" });
+  assert.deepEqual(none.matches, []);
+  assert.ok(none.groups.length > 0);
 });
 
-test("without dynamic mode the meta tools are absent and everything is exposed", () => {
-  const { toolNames } = dynamicServer({ dynamicToolsets: false });
-  assert.ok(!toolNames.includes("enable_toolsets"));
-  assert.ok(toolNames.includes("create_scheduled_events_bulk"));
+test("browsing does not load, and read-only mode and the allowlist limit what can be found", async () => {
+  const { server } = lazyServer({ readOnly: true, allowedGuilds: ["111111111111111111"] });
+  const mcp = await connectTo(server);
+  const browse = await search(mcp, { query: "channel", load: false });
+  assert.ok(browse.matches.length > 0 && browse.matches.every((match) => !match.newly_loaded));
+  assert.deepEqual(
+    (await mcp.listTools()).tools.map((tool) => tool.name),
+    ["search_tools"],
+  );
+  assert.ok((await search(mcp, { query: "delete channel" })).matches.every((match) => match.access === "read"));
+  assert.deepEqual(
+    (await search(mcp, { query: "raw api request", load: false })).matches.filter((m) => m.toolset === "raw"),
+    [],
+  );
+});
+
+test("the toolsets setting still limits what can be found", async () => {
+  const mcp = await connectTo(lazyServer({ toolsets: ["roles"] }).server);
+  const found = await search(mcp, { query: "channel message ban role", limit: 20, load: false });
+  assert.ok(found.matches.length > 0 && found.matches.every((match) => match.toolset === "roles"));
 });

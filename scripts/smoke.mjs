@@ -29,7 +29,13 @@ const client = new Client({ name: "discord-mcp-smoke", version: "1.0.0" });
 const created = { channels: [], roles: [] };
 let failures = 0;
 
+const preloaded = new Set();
+
 async function call(name, args = {}) {
+  if (name !== "search_tools" && !preloaded.has(name)) {
+    await client.callTool({ name: "search_tools", arguments: { names: [name] } });
+    preloaded.add(name);
+  }
   const result = await client.callTool({ name, arguments: args });
   const text = result.content.filter((part) => part.type === "text").at(-1)?.text ?? "";
   if (result.isError) throw new Error(`${name}: ${text}`);

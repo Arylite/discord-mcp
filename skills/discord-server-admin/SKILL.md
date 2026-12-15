@@ -8,6 +8,10 @@ when_to_use: Also for questions like "why can't the bot do X on my server", "loc
 
 You drive a real Discord server with the `discord` MCP tools. Changes are visible to members immediately and many cannot be undone, so work in this order: inspect, plan, confirm, apply, verify.
 
+## 0. Finding the tools
+
+Tools are loaded on demand. At first only `search_tools` is listed: call it with a few English keywords for the task (several at once, such as "create channel category permissions") and the matching tools are added to your tool list. Search again when the task changes. If a tool you just found is not callable, tell the user their client has to refresh its tool list.
+
 ## 1. Inspect before changing anything
 
 Always start read-only, and reuse what exists instead of creating duplicates:

@@ -59,6 +59,10 @@ const confirmField = z
 /** A registered-ready tool with its input type erased. */
 export interface Tool {
   readonly name: string;
+  readonly title: string;
+  readonly description: string;
+  /** Argument names, required ones marked with a trailing `*`. */
+  readonly args: readonly string[];
   readonly access: Access;
   register(server: McpServer, runtime: ToolRuntime): void;
 }
@@ -66,6 +70,11 @@ export interface Tool {
 export function defineTool<Shape extends z.ZodRawShape>(spec: ToolSpec<Shape>): Tool {
   return {
     name: spec.name,
+    title: spec.title,
+    description: spec.description,
+    args: Object.entries(spec.input).map(([key, schema]) =>
+      (schema as z.ZodType).safeParse(undefined).success ? key : `${key}*`,
+    ),
     access: spec.access,
     register(server, runtime) {
       const needsConfirm = runtime.requireConfirm && spec.access === "destructive";

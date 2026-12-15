@@ -30856,7 +30856,7 @@ var require_lodash = __commonJS({
     }
     function createCompounder(callback) {
       return function(string4) {
-        return arrayReduce(words(deburr(string4).replace(reApos, "")), callback, "");
+        return arrayReduce(words2(deburr(string4).replace(reApos, "")), callback, "");
       };
     }
     function isObjectLike(value) {
@@ -30875,7 +30875,7 @@ var require_lodash = __commonJS({
     var snakeCase = createCompounder(function(result, word, index) {
       return result + (index ? "_" : "") + word.toLowerCase();
     });
-    function words(string4, pattern, guard) {
+    function words2(string4, pattern, guard) {
       string4 = toString(string4);
       pattern = guard ? void 0 : pattern;
       if (pattern === void 0) {
@@ -105778,7 +105778,7 @@ var envSchema = external_exports.object({
   DISCORD_READ_ONLY: external_exports.stringbool().default(false),
   DISCORD_PRIVILEGED_INTENTS: external_exports.stringbool().default(true),
   DISCORD_TOOLSETS: external_exports.string().optional(),
-  DISCORD_DYNAMIC_TOOLSETS: external_exports.stringbool().default(false),
+  DISCORD_EAGER_TOOLS: external_exports.stringbool().default(false),
   DISCORD_CACHE_TTL_SECONDS: external_exports.coerce.number().int().min(0).max(3600).default(30),
   DISCORD_ALLOWED_GUILDS: external_exports.string().optional(),
   DISCORD_REQUIRE_CONFIRM: external_exports.stringbool().default(false),
@@ -105822,7 +105822,7 @@ ${details}`);
     readOnly: values.DISCORD_READ_ONLY,
     privilegedIntents: values.DISCORD_PRIVILEGED_INTENTS,
     toolsets: parseToolsets(values.DISCORD_TOOLSETS),
-    dynamicToolsets: values.DISCORD_DYNAMIC_TOOLSETS,
+    eagerTools: values.DISCORD_EAGER_TOOLS,
     cacheTtlSeconds: values.DISCORD_CACHE_TTL_SECONDS,
     maxOutputChars: values.DISCORD_MAX_OUTPUT_CHARS
   };
@@ -106005,8 +106005,7 @@ var CACHE_POLICY = {
   get_cache_stats: "none",
   get_server_stats: "none",
   clear_cache: "none",
-  list_toolsets: "none",
-  enable_toolsets: "none",
+  search_tools: "none",
   get_gateway_info: "none",
   // Reference data that Discord changes rarely.
   list_voice_regions: HOUR,
@@ -106102,6 +106101,11 @@ var confirmField = external_exports.boolean().optional().describe("Set to true t
 function defineTool(spec) {
   return {
     name: spec.name,
+    title: spec.title,
+    description: spec.description,
+    args: Object.entries(spec.input).map(
+      ([key, schema]) => schema.safeParse(void 0).success ? key : `${key}*`
+    ),
     access: spec.access,
     register(server, runtime) {
       const needsConfirm = runtime.requireConfirm && spec.access === "destructive";
@@ -114364,6 +114368,34 @@ var EMPTY_COMPLETION_RESULT = {
   }
 };
 
+// src/catalog.ts
+function words(text) {
+  return text.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length > 1).map((word) => word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word);
+}
+function score(entry, query2) {
+  const name = new Set(words(entry.tool.name));
+  const title = new Set(words(entry.tool.title));
+  const toolset = new Set(words(entry.toolset));
+  const description = /* @__PURE__ */ new Set([...words(entry.tool.description), ...words(entry.summary)]);
+  let total = 0;
+  for (const word of query2) {
+    if (name.has(word)) total += 4;
+    else if (entry.tool.name.includes(word)) total += 2;
+    if (title.has(word)) total += 2;
+    if (toolset.has(word)) total += 2;
+    if (description.has(word)) total += 1;
+  }
+  return total;
+}
+function rankTools(entries, query2, limit) {
+  const wanted = words(query2);
+  const exact = query2.trim().toLowerCase().replaceAll(" ", "_");
+  return entries.map((entry) => ({
+    entry,
+    score: entry.tool.name === exact ? 1e3 : wanted.length === 0 ? 0 : score(entry, wanted)
+  })).filter(({ score: points }) => points > 0).sort((a, b) => b.score - a.score || a.entry.tool.name.localeCompare(b.entry.tool.name)).slice(0, limit).map(({ entry }) => entry);
+}
+
 // src/tools/system/clear-cache.ts
 var clearCacheTool = ({ cache }) => defineTool({
   name: "clear_cache",
@@ -114374,23 +114406,6 @@ var clearCacheTool = ({ cache }) => defineTool({
   handler: async () => {
     cache.clear();
     return "Cache cleared.";
-  }
-});
-
-// src/tools/system/enable-toolsets.ts
-var enableToolsetsTool = ({ toolsets }) => defineTool({
-  name: "enable_toolsets",
-  title: "Enable toolsets",
-  description: "Make more Discord tools available: give toolset names from list_toolsets, or a preset (core, moderation, community). The new tools appear in the tool list right after this call; if they do not, tell the user their client needs to refresh tools. Nothing on Discord changes.",
-  access: "read",
-  input: { names: external_exports.array(external_exports.string().min(1)).min(1).max(30) },
-  handler: async ({ names }) => {
-    try {
-      const { already_enabled, added_tools } = toolsets.enable(names.map((name) => name.trim().toLowerCase()));
-      return { added_tools, already_enabled };
-    } catch (error62) {
-      throw new ToolError(error62 instanceof Error ? error62.message : String(error62));
-    }
   }
 });
 
@@ -114414,14 +114429,29 @@ var getServerStatsTool = ({ cache, metrics }) => defineTool({
   handler: async () => ({ ...metrics.snapshot(), cache: cache.stats() })
 });
 
-// src/tools/system/list-toolsets.ts
-var listToolsetsTool = ({ toolsets }) => defineTool({
-  name: "list_toolsets",
-  title: "List toolsets",
-  description: "List the groups of Discord tools: which are enabled, how many tools each holds and what it is for. Only some are enabled at first to keep the tool list short; use enable_toolsets for the ones you need.",
+// src/tools/system/search-tools.ts
+var searchToolsTool = ({ catalog }) => defineTool({
+  name: "search_tools",
+  title: "Search Discord tools",
+  description: 'Find the Discord tools you need by keyword and add them to your tool list. Give a few English words about the task (e.g. "create channel", "ban member", "forum tags", "permissions"); the best matches are loaded and can be called right away. Search again whenever you need something else. If a loaded tool does not show up, tell the user their client needs to refresh the tool list.',
   access: "read",
-  input: {},
-  handler: async () => ({ toolsets: toolsets.list(), presets: toolsets.presets })
+  input: {
+    query: external_exports.string().max(200).default("").describe("Keywords describing what you want to do."),
+    names: external_exports.array(external_exports.string()).max(20).default([]).describe("Exact tool names to load (when you already know them, e.g. from the docs)."),
+    limit: external_exports.number().int().min(1).max(20).default(8).describe("Maximum number of matches."),
+    load: external_exports.boolean().default(true).describe("Add the matches to the tool list (false only to browse).")
+  },
+  handler: async ({ query: query2, names, limit, load }) => {
+    const matches = catalog.search({ query: query2, names, limit, load });
+    if (matches.length > 0) {
+      return { matches, tools_available: catalog.total };
+    }
+    return {
+      matches: [],
+      hint: "Nothing matched. Try other keywords, or pick from these groups:",
+      groups: catalog.overview()
+    };
+  }
 });
 
 // src/tools/system/index.ts
@@ -114430,7 +114460,7 @@ var systemTools = (context) => [
   getServerStatsTool(context),
   clearCacheTool(context)
 ];
-var dynamicToolsetTools = (context) => [listToolsetsTool(context), enableToolsetsTool(context)];
+var catalogTools = (context) => [searchToolsTool(context)];
 
 // src/tools/advanced/add-guild-member.ts
 var import_discord6 = __toESM(require_src(), 1);
@@ -120468,8 +120498,10 @@ var TOOLSET_SUMMARIES = {
 };
 
 // src/server.ts
-function createServer(base) {
-  const server = new McpServer({ name: "discord-mcp", version: "1.1.0" });
+var INSTRUCTIONS = 'Discord tools are loaded on demand to keep the tool list short. Only search_tools is listed at first. Call it with a few English keywords for what you want to do (for example "create channel", "ban member", "forum tags", "permissions"): the best matches are added to your tool list and can be called right away. Search again whenever you need something else. Prefer one search with several keywords over many searches.';
+function createServer(base, options = {}) {
+  const lazy2 = options.lazy === true;
+  const server = new McpServer({ name: "discord-mcp", version: "1.1.0" }, lazy2 ? { instructions: INSTRUCTIONS } : {});
   const { config: config2 } = base;
   const runtime = {
     cache: base.cache,
@@ -120479,41 +120511,55 @@ function createServer(base) {
     metrics: base.metrics
   };
   const toolNames = [];
-  const active = /* @__PURE__ */ new Set();
-  const toolsOf = (name) => TOOLSETS[name](context).filter((tool) => !config2.readOnly || tool.access === "read").filter((tool) => !(config2.allowedGuilds && TOOLS_BLOCKED_BY_ALLOWLIST.has(tool.name)));
-  const allowed = (name) => !(config2.allowedGuilds && TOOLSETS_BLOCKED_BY_ALLOWLIST.has(name));
-  const load = (name) => {
-    const tools = toolsOf(name);
-    for (const tool of tools) tool.register(server, runtime);
-    active.add(name);
-    toolNames.push(...tools.map((tool) => tool.name));
-    return tools.map((tool) => tool.name);
+  const loaded = /* @__PURE__ */ new Set();
+  const load = (tool) => {
+    if (loaded.has(tool.name)) return false;
+    tool.register(server, runtime);
+    loaded.add(tool.name);
+    toolNames.push(tool.name);
+    return true;
   };
-  const toolsets = {
-    list: () => TOOLSET_NAMES.filter(allowed).map((name) => ({
+  let entries = [];
+  const catalog = {
+    get total() {
+      return entries.length;
+    },
+    overview: () => TOOLSET_NAMES.map((name) => ({
       name,
-      enabled: active.has(name),
-      tools: toolsOf(name).length,
+      tools: entries.filter((entry) => entry.toolset === name).length,
       summary: TOOLSET_SUMMARIES[name]
-    })),
-    presets: Object.fromEntries(Object.entries(PRESETS).map(([name, members2]) => [name, [...members2]])),
-    enable: (requested) => {
-      const wanted = selectToolsets(requested).filter(allowed);
-      const already = wanted.filter((name) => active.has(name));
-      const added = wanted.filter((name) => !active.has(name)).flatMap(load);
-      return { already_enabled: already, added_tools: added };
+    })).filter((toolset) => toolset.tools > 0),
+    search: ({ query: query2, names, limit, load: shouldLoad }) => {
+      const byName = entries.filter((entry) => names.includes(entry.tool.name));
+      const ranked = rankTools(entries, query2, limit);
+      const picked = [...new Map([...byName, ...ranked].map((entry) => [entry.tool.name, entry])).values()];
+      return picked.map(({ tool, toolset }) => {
+        const newlyLoaded = shouldLoad && load(tool);
+        return {
+          name: tool.name,
+          toolset,
+          access: tool.access,
+          description: firstSentence(tool.description),
+          arguments: tool.args,
+          newly_loaded: newlyLoaded
+        };
+      });
     }
   };
-  const context = { ...base, toolsets };
-  const initial = config2.dynamicToolsets ? selectToolsets(config2.toolsets ?? ["core"]) : selectToolsets(config2.toolsets);
-  for (const name of initial.filter(allowed)) load(name);
-  if (config2.dynamicToolsets) {
-    for (const tool of dynamicToolsetTools(context)) {
-      tool.register(server, runtime);
-      toolNames.push(tool.name);
-    }
+  const context = { ...base, catalog };
+  entries = selectToolsets(config2.toolsets).filter((name) => !(config2.allowedGuilds && TOOLSETS_BLOCKED_BY_ALLOWLIST.has(name))).flatMap(
+    (name) => TOOLSETS[name](context).filter((tool) => !config2.readOnly || tool.access === "read").filter((tool) => !(config2.allowedGuilds && TOOLS_BLOCKED_BY_ALLOWLIST.has(tool.name))).map((tool) => ({ tool, toolset: name, summary: TOOLSET_SUMMARIES[name] }))
+  );
+  if (lazy2) {
+    for (const tool of catalogTools(context)) load(tool);
+  } else {
+    for (const { tool } of entries) load(tool);
   }
   return { server, toolNames };
+}
+function firstSentence(text) {
+  const sentence = text.split(/(?<=\.)\s/)[0] ?? text;
+  return sentence.length > 220 ? `${sentence.slice(0, 217)}...` : sentence;
 }
 
 // src/index.ts
@@ -120526,17 +120572,20 @@ async function main() {
   if (allowlist) guardRest(client, allowlist);
   const cache = new ResultCache(config2.cacheTtlSeconds * 1e3);
   invalidateOnChanges(client, cache);
-  const { server, toolNames } = createServer({
-    client,
-    config: config2,
-    cache,
-    logger: log,
-    metrics: new Metrics(),
-    resolve: new Resolvers(client, config2.defaultGuildId, allowlist)
-  });
+  const { server, toolNames } = createServer(
+    {
+      client,
+      config: config2,
+      cache,
+      logger: log,
+      metrics: new Metrics(),
+      resolve: new Resolvers(client, config2.defaultGuildId, allowlist)
+    },
+    { lazy: !config2.eagerTools }
+  );
   await server.connect(new StdioServerTransport());
   log.info(
-    `Serving ${toolNames.length} tools${config2.readOnly ? " (read-only mode)" : ""}, cache ${cache.enabled ? `${config2.cacheTtlSeconds}s` : "off"}${config2.allowedGuilds ? `, ${config2.allowedGuilds.length} allowed guild(s)` : ""}${config2.requireConfirm ? ", confirmation required for destructive tools" : ""}`
+    (config2.eagerTools ? `Serving ${toolNames.length} tools` : "Serving tools on demand (search_tools)") + `${config2.readOnly ? " (read-only mode)" : ""}, cache ${cache.enabled ? `${config2.cacheTtlSeconds}s` : "off"}${config2.allowedGuilds ? `, ${config2.allowedGuilds.length} allowed guild(s)` : ""}${config2.requireConfirm ? ", confirmation required for destructive tools" : ""}`
   );
   const shutdown = async () => {
     await server.close();

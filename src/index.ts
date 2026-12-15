@@ -22,17 +22,20 @@ async function main(): Promise<void> {
   const cache = new ResultCache(config.cacheTtlSeconds * 1000);
   invalidateOnChanges(client, cache);
 
-  const { server, toolNames } = createServer({
-    client,
-    config,
-    cache,
-    logger: log,
-    metrics: new Metrics(),
-    resolve: new Resolvers(client, config.defaultGuildId, allowlist),
-  });
+  const { server, toolNames } = createServer(
+    {
+      client,
+      config,
+      cache,
+      logger: log,
+      metrics: new Metrics(),
+      resolve: new Resolvers(client, config.defaultGuildId, allowlist),
+    },
+    { lazy: !config.eagerTools },
+  );
   await server.connect(new StdioServerTransport());
   log.info(
-    `Serving ${toolNames.length} tools` +
+    (config.eagerTools ? `Serving ${toolNames.length} tools` : "Serving tools on demand (search_tools)") +
       `${config.readOnly ? " (read-only mode)" : ""}` +
       `, cache ${cache.enabled ? `${config.cacheTtlSeconds}s` : "off"}` +
       `${config.allowedGuilds ? `, ${config.allowedGuilds.length} allowed guild(s)` : ""}` +

@@ -1,25 +1,44 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { ToolContext, ToolsetController } from "./context.js";
+import { type CatalogEntry, rankTools } from "./catalog.js";
+import type { CatalogHit, ToolCatalog, ToolContext } from "./context.js";
 import type { Tool, ToolRuntime } from "./tooling.js";
-import { dynamicToolsetTools } from "./tools/system/index.js";
+import { catalogTools } from "./tools/system/index.js";
 import {
-  PRESETS,
   selectToolsets,
   TOOLS_BLOCKED_BY_ALLOWLIST,
   TOOLSET_NAMES,
   TOOLSET_SUMMARIES,
   TOOLSETS,
   TOOLSETS_BLOCKED_BY_ALLOWLIST,
-  type ToolsetName,
 } from "./toolsets.js";
 
 export { TOOLSET_NAMES };
 
-/** What a caller of createServer provides; the toolset controller is built here. */
-export type ServerContext = Omit<ToolContext, "toolsets">;
+/** What a caller of createServer provides; the tool catalog is built here. */
+export type ServerContext = Omit<ToolContext, "catalog">;
 
-export function createServer(base: ServerContext): { server: McpServer; toolNames: string[] } {
-  const server = new McpServer({ name: "discord-mcp", version: "1.1.0" });
+export interface ServerOptions {
+  /**
+   * Expose only `search_tools` at first and add tools as they are found (what the real server does).
+   * Without it every tool is registered immediately, which is what the docs and coverage scripts need.
+   */
+  readonly lazy?: boolean;
+}
+
+const INSTRUCTIONS =
+  "Discord tools are loaded on demand to keep the tool list short. Only search_tools is listed at first. " +
+  'Call it with a few English keywords for what you want to do (for example "create channel", "ban member", ' +
+  '"forum tags", "permissions"): the best matches are added to your tool list and can be called right away. ' +
+  "Search again whenever you need something else. Prefer one search with several keywords over many searches.";
+
+const _DEFAULT_LIMIT = 8;
+
+export function createServer(
+  base: ServerContext,
+  options: ServerOptions = {},
+): { server: McpServer; toolNames: string[] } {
+  const lazy = options.lazy === true;
+  const server = new McpServer({ name: "discord-mcp", version: "1.1.0" }, lazy ? { instructions: INSTRUCTIONS } : {});
   const { config } = base;
   const runtime: ToolRuntime = {
     cache: base.cache,
@@ -29,50 +48,64 @@ export function createServer(base: ServerContext): { server: McpServer; toolName
     metrics: base.metrics,
   };
   const toolNames: string[] = [];
-  const active = new Set<ToolsetName>();
+  const loaded = new Set<string>();
 
-  const toolsOf = (name: ToolsetName): Tool[] =>
-    TOOLSETS[name](context)
-      .filter((tool) => !config.readOnly || tool.access === "read")
-      .filter((tool) => !(config.allowedGuilds && TOOLS_BLOCKED_BY_ALLOWLIST.has(tool.name)));
-  const allowed = (name: ToolsetName) => !(config.allowedGuilds && TOOLSETS_BLOCKED_BY_ALLOWLIST.has(name));
-
-  const load = (name: ToolsetName): string[] => {
-    const tools = toolsOf(name);
-    for (const tool of tools) tool.register(server, runtime);
-    active.add(name);
-    toolNames.push(...tools.map((tool) => tool.name));
-    return tools.map((tool) => tool.name);
+  const load = (tool: Tool): boolean => {
+    if (loaded.has(tool.name)) return false;
+    tool.register(server, runtime);
+    loaded.add(tool.name);
+    toolNames.push(tool.name);
+    return true;
   };
 
-  const toolsets: ToolsetController = {
-    list: () =>
-      TOOLSET_NAMES.filter(allowed).map((name) => ({
+  let entries: CatalogEntry[] = [];
+  const catalog: ToolCatalog = {
+    get total() {
+      return entries.length;
+    },
+    overview: () =>
+      TOOLSET_NAMES.map((name) => ({
         name,
-        enabled: active.has(name),
-        tools: toolsOf(name).length,
+        tools: entries.filter((entry) => entry.toolset === name).length,
         summary: TOOLSET_SUMMARIES[name],
-      })),
-    presets: Object.fromEntries(Object.entries(PRESETS).map(([name, members]) => [name, [...members]])),
-    enable: (requested) => {
-      const wanted = selectToolsets(requested).filter(allowed);
-      const already = wanted.filter((name) => active.has(name));
-      const added = wanted.filter((name) => !active.has(name)).flatMap(load);
-      return { already_enabled: already, added_tools: added };
+      })).filter((toolset) => toolset.tools > 0),
+    search: ({ query, names, limit, load: shouldLoad }) => {
+      const byName = entries.filter((entry) => names.includes(entry.tool.name));
+      const ranked = rankTools(entries, query, limit);
+      const picked = [...new Map([...byName, ...ranked].map((entry) => [entry.tool.name, entry])).values()];
+      return picked.map(({ tool, toolset }): CatalogHit => {
+        const newlyLoaded = shouldLoad && load(tool);
+        return {
+          name: tool.name,
+          toolset,
+          access: tool.access,
+          description: firstSentence(tool.description),
+          arguments: tool.args,
+          newly_loaded: newlyLoaded,
+        };
+      });
     },
   };
-  const context: ToolContext = { ...base, toolsets };
+  const context: ToolContext = { ...base, catalog };
 
-  // In dynamic mode start small (core unless toolsets were chosen) and let the model enable more.
-  const initial = config.dynamicToolsets
-    ? selectToolsets(config.toolsets ?? ["core"])
-    : selectToolsets(config.toolsets);
-  for (const name of initial.filter(allowed)) load(name);
-  if (config.dynamicToolsets) {
-    for (const tool of dynamicToolsetTools(context)) {
-      tool.register(server, runtime);
-      toolNames.push(tool.name);
-    }
+  entries = selectToolsets(config.toolsets)
+    .filter((name) => !(config.allowedGuilds && TOOLSETS_BLOCKED_BY_ALLOWLIST.has(name)))
+    .flatMap((name) =>
+      TOOLSETS[name](context)
+        .filter((tool) => !config.readOnly || tool.access === "read")
+        .filter((tool) => !(config.allowedGuilds && TOOLS_BLOCKED_BY_ALLOWLIST.has(tool.name)))
+        .map((tool) => ({ tool, toolset: name, summary: TOOLSET_SUMMARIES[name] })),
+    );
+
+  if (lazy) {
+    for (const tool of catalogTools(context)) load(tool);
+  } else {
+    for (const { tool } of entries) load(tool);
   }
   return { server, toolNames };
+}
+
+function firstSentence(text: string): string {
+  const sentence = text.split(/(?<=\.)\s/)[0] ?? text;
+  return sentence.length > 220 ? `${sentence.slice(0, 217)}...` : sentence;
 }

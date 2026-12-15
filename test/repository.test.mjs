@@ -93,7 +93,7 @@ test("every tool has an access level reflected in its annotations and a real des
 });
 
 test("the skill only names tools that exist", () => {
-  const known = new Set(allToolNames());
+  const known = new Set([...allToolNames(), "search_tools"]);
   const root = "skills/discord-server-admin";
   const files = [
     join(root, "SKILL.md"),
